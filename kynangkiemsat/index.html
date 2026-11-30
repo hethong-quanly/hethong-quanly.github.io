@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>
+        (function(){try{var t=localStorage.getItem('knks-theme');if(t!=='dark'&&t!=='light')t=(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;var l=localStorage.getItem('knks_lang');if(l==='en'||l==='vi')document.documentElement.lang=l;}catch(e){}})();
+    </script>
+    <script src="theme.js"></script>
+    <script src="knks-i18n.js"></script>
+    <meta name="theme-color" content="#1e5a8a">
+    <meta name="description" content="Bộ kỹ năng nghiệp vụ Kiểm sát: tính thời hạn, tra cứu văn bản, mẫu văn bản, ẩn danh, OCR.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kỹ năng Kiểm sát">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <title>Kỹ năng Kiểm sát - VKSND TPCT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        proc: {
+                            blue: '#1d4ed8',
+                            neon: '#06b6d4',
+                            gold: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #5da9d9; --sky-light: #a8d4f0; --sky-dark: #1e5a8a;
+            --bronze: #c9952e; --bronze-light: #e8c675;
+            --plum: #7b2d42; --plum-dark: #5a1f30; --plum-light: #a84560;
+            --taskbar-height: 42px;
+            --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-500: #14b8a6; --teal-600: #0d9488;
+            --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1; --slate-400: #94a3b8; --slate-500: #64748b;
+            --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b;
+            --bg-body: #eef7f9;
+            --proc-blue: #6b8acb; --proc-dark: #4c6aa8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            color: var(--slate-800); min-height: 100vh;
+            background-color: var(--bg-body);
+            background-image:
+                linear-gradient(rgba(238, 247, 249, 0.84), rgba(238, 247, 249, 0.9)),
+                url("static/tru-so-vksnd.jpg");
+            background-size: cover;
+            background-position: center 38%;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+        }
+
+        /* ===== LANDING PAGE - GLASS CORE + CONCENTRIC WAVES ===== */
+        #landing-page {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a2a58;
+            overflow: hidden;
+        }
+        #landing-page .hq-photo {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center 38%;
+            pointer-events: none;
+        }
+        #landing-page .hq-veil {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(6,22,48,.38) 0%, rgba(6,22,48,.22) 40%, rgba(6,22,48,.58) 100%);
+        }
+        body.landing-locked {
+            overflow: hidden;
+        }
+
+        /* Lưới công nghệ mờ siêu mảnh */
+        .tech-grid {
+            opacity: 0.22;
+            background-image: 
+                radial-gradient(rgba(232, 198, 117, 0.14) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px, 96px 96px, 96px 96px;
+            background-position: center center;
+        }
+
+        /* Sóng tròn đồng tâm lan tỏa (Concentric Ping Rings) */
+        @keyframes ping-ring {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+        }
+        .ping-ring {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%; pointer-events: none;
+            animation: ping-ring 3.5s ease-out infinite;
+        }
+        .ping-ring:nth-child(1) { animation-delay: 0s; }
+        .ping-ring:nth-child(2) { animation-delay: 1.2s; }
+        .ping-ring:nth-child(3) { animation-delay: 2.4s; }
+
+        /* Kính mờ cao cấp cho Logo */
+        .glass-core {
+            position: relative;
+            background: transparent;
+            transition: all 0.5s ease-out;
+            overflow: hidden;
+        }
+        .glass-core:hover {
+            transform: scale(1.05);
+        }
+
+        /* Ping rings rõ hơn */
+        .ping-ring:nth-child(1) { border-width: 3px; border-color: rgba(232, 198, 117, 0.38); }
+        .ping-ring:nth-child(2) { border-width: 2px; border-color: rgba(125, 211, 252, 0.28); }
+        .ping-ring:nth-child(3) { border-width: 2px; border-color: rgba(232, 198, 117, 0.22); }
+
+        /* Dòng Viện — vàng in đậm 3D */
+        .vks-gold-3d {
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: clamp(12px, 3.3vw, 16px);
+            line-height: 1.55;
+            color: #ffe566;
+            text-shadow:
+                0 1px 0 #fff6c2,
+                1px 1px 0 #e8c675,
+                2px 2px 0 #c9952e,
+                3px 3px 0 #a67c1a,
+                4px 4px 0 #8a6414,
+                4px 6px 14px rgba(0,0,0,.5);
+            max-width: 92vw;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+        #landing-page .theme-switch:not(.compact) {
+            background: rgba(6, 21, 48, .72);
+            border-color: rgba(232, 198, 117, .38);
+        }
+        #landing-page .theme-switch:not(.compact) .theme-btn { color: #e8c675; }
+        #landing-page .theme-switch:not(.compact) .theme-btn[aria-pressed="true"] {
+            background: #1e5a8a; color: #fff;
+        }
+
+        /* ===== DASHBOARD - BENTO GRID ===== */
+        #dashboard-page {
+            display: none; opacity: 0; transition: opacity 0.5s ease;
+            padding: 20px 24px calc(var(--taskbar-height) + 30px);
+            max-width: 1280px; margin: 0 auto; min-height: 100vh;
+        }
+        #dashboard-page.visible-layout { display: flex; flex-direction: column; }
+
+        .header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 0 20px; flex-wrap: wrap; gap: 12px;
+        }
+        .header-left h1 {
+            font-size: clamp(18px,3vw,24px); font-weight: 800;
+            color: var(--slate-800); margin: 0; letter-spacing: 0.5px;
+        }
+        .header-left p {
+            font-size: 12px; color: var(--slate-400); margin: 4px 0 0;
+            font-weight: 500; letter-spacing: 0.5px;
+        }
+        .header-underline {
+            height: 3px; width: clamp(160px, 28vw, 360px);
+            background: linear-gradient(to right, transparent, var(--proc-blue), var(--proc-dark), var(--proc-blue), transparent);
+            margin: 10px 0 4px; border-radius: 2px;
+            position: relative;
+        }
+        .header-underline::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--proc-blue);
+            box-shadow: 0 0 8px var(--proc-blue), 0 0 16px rgba(107,138,203,0.5);
+        }
+
+        .bento-grid {
+            display: grid; grid-template-columns: repeat(12, 1fr);
+            gap: 16px; flex: 1;
+        }
+        .span-4 { grid-column: span 4; }
+        .span-5 { grid-column: span 5; }
+        .span-7 { grid-column: span 7; }
+        .span-12 { grid-column: span 12; }
+
+        .bento-card {
+            background: #fff; border: 1px solid rgba(203,213,225,0.45);
+            border-radius: 24px; padding: 20px 20px 18px;
+            box-shadow: 0 4px 20px -2px rgba(148,163,184,0.08), 0 2px 8px -1px rgba(148,163,184,0.04);
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 150px; position: relative; overflow: hidden;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(148,163,184,0.15), 0 8px 10px -6px rgba(148,163,184,0.1);
+        }
+        .bento-card.disabled {
+            cursor: not-allowed; pointer-events: none;
+            background: var(--slate-50); border-style: dashed;
+            border-color: var(--slate-300); opacity: 0.7;
+        }
+        .bento-card.disabled:hover { transform: none; box-shadow: 0 4px 20px -2px rgba(148,163,184,0.08); }
+
+        .bento-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+        .bento-card-badge {
+            display: inline-flex; padding: 3px 10px; font-size: 10px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase; border-radius: 20px; white-space: nowrap;
+        }
+        .badge-teal { background: var(--teal-50); color: var(--teal-600); }
+        .badge-amber { background: #fffbeb; color: #b45309; }
+        .badge-purple { background: #faf5ff; color: #7e22ce; }
+        .badge-emerald { background: #ecfdf5; color: #047857; }
+        .badge-slate { background: #f1f5f9; color: #64748b; }
+
+        .bento-card-title {
+            font-size: 15px; font-weight: 800; color: var(--slate-800);
+            margin: 10px 0 6px; line-height: 1.3;
+        }
+        .bento-card-desc { font-size: 12px; color: var(--slate-400); line-height: 1.5; margin: 0; }
+        .bento-card-footer {
+            margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--slate-100);
+            font-size: 11px; color: var(--slate-400); display: flex; align-items: center; gap: 6px; font-weight: 500;
+        }
+        .bento-card.accent-vip {
+            border-color: rgba(245,158,11,0.35);
+            background: linear-gradient(135deg,#fff,#fffbeb);
+        }
+
+        /* Bento animations */
+        @keyframes draw-path { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+        .anim-chart-path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw-path 3s ease-out infinite alternate; }
+        @keyframes pulse-dot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.6; } }
+        .anim-pulse-dot { animation: pulse-dot 1.5s infinite ease-in-out; }
+        @keyframes grow-bar { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
+        .bar-a1 { animation: grow-bar 1.2s ease-out infinite alternate; transform-origin: bottom; }
+        .bar-a2 { animation: grow-bar 1.6s ease-out infinite alternate; transform-origin: bottom; }
+        .bar-a3 { animation: grow-bar 1s ease-out infinite alternate; transform-origin: bottom; }
+        .bar-a4 { animation: grow-bar 1.4s ease-out infinite alternate; transform-origin: bottom; }
+        @keyframes laser-scan { 0%,100% { transform: translateY(0); } 50% { transform: translateY(38px); } }
+        .anim-scan-line { animation: laser-scan 2s ease-in-out infinite; }
+        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .anim-spin-slow { animation: spin-slow 12s linear infinite; transform-origin: center; }
+        @keyframes pulse-glow { 0%,100% { filter: drop-shadow(0 0 1px rgba(139,92,246,0.4)); } 50% { filter: drop-shadow(0 0 6px rgba(139,92,246,0.8)); } }
+        .anim-ai-glow { animation: pulse-glow 2s infinite ease-in-out; }
+        @keyframes rotate-ring { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .anim-rotate-ring { animation: rotate-ring 8s linear infinite; transform-origin: 24px 24px; }
+        @keyframes spin-clock { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .anim-spin-clock { animation: spin-clock 12s linear infinite; transform-origin: 12px 12px; }
+        @keyframes expand-node { 0%,100% { transform: scale(0.9); } 50% { transform: scale(1.1); } }
+        .anim-node-pulse { animation: expand-node 2.5s infinite ease-in-out; transform-origin: center; }
+        @keyframes slide-cover { 0%,100% { width: 0%; } 50% { width: 100%; } }
+        .anim-censor-bar { animation: slide-cover 2.5s ease-in-out infinite; }
+        @keyframes soft-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .anim-soft-pulse { animation: soft-pulse 2s infinite ease-in-out; }
+        @keyframes arrow-bounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+        .anim-arrow-bounce { animation: arrow-bounce 1.2s infinite ease-in-out; }
+        @keyframes icon-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .anim-icon-bounce { animation: icon-bounce 1.5s infinite ease-in-out; }
+        @keyframes radar-pulse { 0% { r: 2px; opacity: 1; } 100% { r: 28px; opacity: 0; } }
+        .anim-radar-pulse { animation: radar-pulse 2s cubic-bezier(0.1,0.8,0.3,1) infinite; }
+
+        .bento-illust { width: 56px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        /* Site Footer */
+        .site-footer {
+            text-align: center; padding: 30px 20px 40px;
+            border-top: 1px solid var(--slate-200); margin-top: 28px;
+        }
+        .site-footer .footer-author { font-size: 12px; font-weight: 600; color: var(--slate-500, #64748b); margin: 0; letter-spacing: .02em; }
+        .site-footer .footer-author span { color: var(--teal-600); font-weight: 700; }
+        .site-footer .footer-unit { font-size: 10.5px; color: var(--slate-500); opacity: .75; margin: 4px 0 0; }
+        .site-footer .footer-copy { font-size: 11px; color: var(--slate-400); letter-spacing: .2px; margin: 2px 0 0; }
+
+        /* ===== OS WORKSPACE ===== */
+        #os-workspace {
+            display: none; position: fixed; top: 0; left: 0; right: 0;
+            bottom: var(--taskbar-height); z-index: 500; background: #fff;
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        #os-workspace.visible { display: block; opacity: 1; }
+        #os-workspace iframe { width: 100%; height: 100%; border: none; background: #fff; }
+        .os-loading {
+            position: fixed; top: 0; left: 0; right: 0; bottom: var(--taskbar-height);
+            z-index: 550; display: none; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.85); backdrop-filter: blur(2px);
+        }
+        .os-loading.visible { display: flex; }
+        .os-loading-spinner {
+            width: 48px; height: 48px; border: 4px solid var(--sky-light);
+            border-top-color: var(--sky-dark); border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .os-window-header {
+            position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+            display: none; align-items: center; padding: 8px 16px;
+            background: linear-gradient(135deg, var(--sky-dark), var(--plum-dark));
+            color: #fff; font-size: 13px; font-weight: 700; gap: 10px; height: 44px;
+        }
+        .os-window-header.visible { display: flex; }
+        .os-window-header .win-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .os-window-header .win-close { cursor: pointer; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.15); font-size: 16px; line-height: 1; transition: background 0.2s; }
+        .os-window-header .win-close:hover { background: rgba(255,50,50,0.4); }
+
+        .os-taskbar {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1001;
+            height: var(--taskbar-height);
+            background: linear-gradient(135deg, rgba(30,90,138,0.95), rgba(90,31,48,0.95));
+            backdrop-filter: blur(12px); display: none; align-items: center;
+            justify-content: space-between; padding: 0 16px;
+            border-top: 2px solid var(--bronze); box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+            font-size: 12px; color: var(--bronze-light); user-select: none;
+        }
+        .os-taskbar.visible { display: flex; }
+        .os-taskbar-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .os-taskbar-start {
+            display: flex; align-items: center; gap: 8px; padding: 5px 14px;
+            border-radius: 6px; background: rgba(255,255,255,0.1); color: #fff;
+            font-weight: 700; font-size: 13px; cursor: pointer; transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .os-taskbar-start:hover { background: rgba(255,255,255,0.2); }
+        .os-taskbar-breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 12px; color: rgba(255,255,255,0.7); flex: 1; overflow: hidden; }
+        .os-taskbar-breadcrumb .breadcrumb-item {
+            padding: 3px 7px; border-radius: 4px; cursor: pointer; font-weight: 600;
+            white-space: nowrap; transition: background 0.2s, color 0.2s; color: rgba(255,255,255,0.6);
+        }
+        .os-taskbar-breadcrumb .breadcrumb-item:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .os-taskbar-breadcrumb .breadcrumb-item.active { color: var(--bronze-light); cursor: default; }
+        .os-taskbar-breadcrumb .breadcrumb-sep { color: rgba(255,255,255,0.35); font-size: 14px; font-weight: 300; flex-shrink: 0; }
+        .os-taskbar-right { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255,255,255,0.7); min-width: 120px; justify-content: flex-end; flex-shrink: 0; }
+        .os-clock { font-weight: 600; color: #fff; font-size: 13px; letter-spacing: 0.5px; }
+
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(6, 1fr); }
+            .span-4, .span-5, .span-7, .span-12 { grid-column: span 4; }
+        }
+        @media (max-width: 640px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .span-4, .span-5, .span-7, .span-12 { grid-column: span 1; }
+            #dashboard-page { padding: 12px 12px calc(var(--taskbar-height) + 20px); }
+            .pwa-banner { flex-wrap: wrap; }
+            .pwa-banner-actions { width: 100%; }
+            .pwa-banner .btn-go { flex: 1; }
+            .header { align-items: flex-start; }
+            .btn-install { width: 100%; }
+        }
+
+        /* ===== PWA / APP ĐIỆN THOẠI ===== */
+        .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-install {
+            min-height: 44px; padding: 0 16px; border: none; border-radius: 12px;
+            background: linear-gradient(135deg, var(--sky-dark), var(--plum-dark));
+            color: #fff; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-install:active { transform: scale(0.98); }
+        .btn-dv { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--slate-200, #e2e8f0); background: rgba(255,255,255,.75); color: var(--slate-700, #334155); font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+        html[data-theme="dark"] .btn-dv { background: rgba(255,255,255,.06); color: #e2e8f0; border-color: rgba(255,255,255,.15); }
+        .header-dv { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--teal-600); }
+        body.is-standalone .btn-install { display: none; }
+        body.is-standalone .footer-privacy .lnk-app { display: none; }
+        .pwa-banner {
+            display: none; align-items: flex-start; gap: 12px; margin: 0 0 16px;
+            padding: 14px 16px; background: #fff; border: 1px solid rgba(30,90,138,0.18);
+            border-radius: 16px; box-shadow: 0 4px 20px -4px rgba(148,163,184,.12);
+        }
+        .pwa-banner.show { display: flex; }
+        .pwa-banner-text { flex: 1; min-width: 0; }
+        .pwa-banner-text strong { display: block; font-size: 14px; font-weight: 800; color: var(--slate-800); margin: 0 0 4px; }
+        .pwa-banner-text span { display: block; font-size: 12px; color: var(--slate-500); line-height: 1.5; }
+        .pwa-banner-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+        .pwa-banner .btn-go {
+            min-height: 44px; padding: 0 16px; border: none; border-radius: 12px;
+            background: var(--sky-dark); color: #fff; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        .pwa-banner .btn-x {
+            min-width: 44px; min-height: 44px; border: 1px solid var(--slate-200); background: #fff;
+            border-radius: 12px; color: var(--slate-500); font-size: 18px; cursor: pointer;
+        }
+        .bento-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .kind-chip {
+            display: inline-flex; padding: 3px 8px; font-size: 9px; font-weight: 800;
+            letter-spacing: 0.7px; text-transform: uppercase; border-radius: 20px; white-space: nowrap;
+        }
+        .kind-offline { background: var(--teal-50); color: var(--teal-600); }
+        .kind-online { background: #fff7ed; color: #c2410c; }
+        .kind-desktop { background: var(--slate-100); color: var(--slate-600); }
+        .bento-card.needs-net { opacity: 0.55; }
+        .net-dot {
+            display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600;
+            color: rgba(255,255,255,.8);
+        }
+        .net-dot .net-pip { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; }
+        .net-dot.off .net-pip { background: #f87171; }
+        .pwa-update { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10000; display: flex; align-items: center; gap: 10px; background: #0c2340; color: #fff; padding: 10px 12px 10px 16px; border-radius: 999px; box-shadow: 0 8px 28px rgba(0,0,0,.25); font-size: 14px; font-weight: 600; }
+        .pwa-update[hidden] { display: none; }
+        .pwa-update button { border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 800; background: #c9952e; color: #0c2340; cursor: pointer; }
+        .pwa-update button.x { background: transparent; color: #fff; padding: 4px 8px; font-size: 18px; }
+        .footer-privacy a { color: inherit; text-decoration: underline; }
+        .pwa-toast {
+            position: fixed; left: 50%; bottom: calc(var(--taskbar-height) + 16px + env(safe-area-inset-bottom));
+            transform: translateX(-50%) translateY(12px);
+            background: var(--slate-800); color: #fff; padding: 12px 16px; border-radius: 12px;
+            font-size: 13px; line-height: 1.45; max-width: min(92vw, 420px);
+            z-index: 1200; opacity: 0; pointer-events: none;
+            transition: opacity .2s ease, transform .2s ease;
+        }
+        .pwa-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .pwa-sheet {
+            display: none; position: fixed; inset: 0; z-index: 1300;
+            background: rgba(15,23,42,.45); align-items: flex-end; justify-content: center;
+        }
+        .pwa-sheet.show { display: flex; }
+        .pwa-sheet-card {
+            width: min(100%, 440px); background: #fff; border-radius: 20px 20px 0 0;
+            padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+        }
+        .pwa-sheet-card h3 { margin: 0 0 8px; font-size: 16px; color: var(--slate-800); }
+        .pwa-sheet-card p { margin: 0 0 10px; font-size: 13px; color: var(--slate-500); line-height: 1.5; }
+        .pwa-sheet-card ol { margin: 0; padding-left: 18px; color: var(--slate-600); font-size: 13px; line-height: 1.65; }
+        .pwa-sheet-card .btn-go { width: 100%; margin-top: 16px; min-height: 44px; border: none; border-radius: 12px;
+            background: var(--sky-dark); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        @media (display-mode: standalone) {
+            body { padding-top: env(safe-area-inset-top); }
+            .os-taskbar { padding-bottom: env(safe-area-inset-bottom); height: calc(var(--taskbar-height) + env(safe-area-inset-bottom)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pwa-banner, .pwa-toast { transition: none; }
+        }
+
+        /* ===== GIAO DIỆN SÁNG / TỐI ===== */
+        .theme-switch {
+            display: inline-flex; align-items: stretch; height: 44px; overflow: hidden;
+            border: 1px solid var(--slate-200); border-radius: 12px; background: #fff;
+        }
+        .theme-switch.compact { height: 28px; border-radius: 6px; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.12); }
+        .theme-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-width: 44px; padding: 0 12px; border: 0; background: transparent;
+            font: inherit; font-size: 12px; font-weight: 700; color: var(--slate-500); cursor: pointer;
+        }
+        .theme-switch.compact .theme-btn { min-width: 28px; padding: 0 8px; color: rgba(255,255,255,.75); }
+        .theme-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .theme-switch.compact .theme-btn svg { width: 14px; height: 14px; }
+        .theme-btn[aria-pressed="true"] { background: var(--sky-dark); color: #fff; }
+        .theme-switch.compact .theme-btn[aria-pressed="true"] { background: rgba(255,255,255,.18); color: #fff; }
+        .theme-fab {
+            position: absolute; top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right)); z-index: 30;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --slate-50: #121c26; --slate-100: #1a2836; --slate-200: #2c3d4e;
+            --slate-300: #3d5166; --slate-400: #7c8b9a; --slate-500: #93a4b3;
+            --slate-600: #c5d0db; --slate-700: #d5dee8; --slate-800: #e8eef4;
+            --bg-body: #0b141c;
+            --teal-50: #0f2a28; --teal-100: #134e4a;
+        }
+        html[data-theme="dark"] body {
+            background-color: var(--bg-body);
+            background-image:
+                linear-gradient(rgba(11, 20, 28, 0.78), rgba(11, 20, 28, 0.86)),
+                url("static/tru-so-vksnd.jpg");
+            background-size: cover;
+            background-position: center 38%;
+            background-repeat: no-repeat;
+            color: var(--slate-800);
+        }
+        html[data-theme="dark"] #landing-page {
+            background-color: #061830;
+        }
+        html[data-theme="dark"] #landing-page .hq-veil {
+            background: linear-gradient(180deg, rgba(6,16,32,.5) 0%, rgba(6,16,32,.32) 40%, rgba(6,16,32,.7) 100%);
+        }
+        html[data-theme="dark"] #landing-page h1 { color: #f4f7fb !important; }
+        html[data-theme="dark"] .bento-card {
+            background: #182430; border-color: rgba(148,163,184,.16);
+            box-shadow: 0 0 0 1px rgba(255,255,255,.04);
+        }
+        html[data-theme="dark"] .bento-card:hover {
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,.45);
+        }
+        html[data-theme="dark"] .bento-card.accent-vip {
+            background: linear-gradient(135deg, #182430, #2a2410);
+            border-color: rgba(201,149,46,.4);
+        }
+        html[data-theme="dark"] .badge-amber { background: #3a2a0a; color: #fbbf24; }
+        html[data-theme="dark"] .badge-purple { background: #2a1848; color: #c4b5fd; }
+        html[data-theme="dark"] .badge-emerald { background: #0f2f24; color: #6ee7b7; }
+        html[data-theme="dark"] .kind-online { background: #3a2410; color: #fdba74; }
+        html[data-theme="dark"] .kind-desktop { background: #1a2836; color: #94a3b8; }
+        html[data-theme="dark"] .pwa-banner {
+            background: #182430; border-color: rgba(148,163,184,.2);
+        }
+        html[data-theme="dark"] .pwa-banner .btn-x {
+            background: #15202b; border-color: #2c3d4e; color: #94a3b8;
+        }
+        html[data-theme="dark"] .pwa-sheet { background: rgba(0,0,0,.55); }
+        html[data-theme="dark"] .pwa-sheet-card { background: #182430; }
+        html[data-theme="dark"] #os-workspace,
+        html[data-theme="dark"] #os-workspace iframe { background: #0b141c; }
+        html[data-theme="dark"] .os-loading { background: rgba(11,20,28,.82); }
+        html[data-theme="dark"] .theme-switch:not(.compact) {
+            background: #15202b; border-color: #2c3d4e;
+        }
+        html[data-theme="dark"] .theme-switch:not(.compact) .theme-btn { color: #94a3b8; }
+        html[data-theme="dark"] .theme-switch:not(.compact) .theme-btn[aria-pressed="true"] {
+            background: #1e5a8a; color: #fff;
+        }
+        html[data-theme="dark"] .btn-install {
+            background: linear-gradient(135deg, #2a7ab8, #8a3a52);
+        }
+        html[data-theme="dark"] .pwa-banner .btn-go,
+        html[data-theme="dark"] .pwa-sheet-card .btn-go {
+            background: #2a7ab8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LANDING PAGE - NEURAL MODE ===== -->
+    <div id="landing-page" class="relative w-screen h-screen flex items-center justify-center select-none">
+        <div class="theme-fab">
+            <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+                <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <span data-i18n="theme.light">Sáng</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                    <span data-i18n="theme.dark">Tối</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LỚP NỀN TRỤ SỞ -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img class="hq-photo" src="static/tru-so-vksnd.jpg" alt="Trụ sở Viện kiểm sát nhân dân thành phố Cần Thơ" data-i18n-alt="landing.photoAlt">
+            <div class="hq-veil"></div>
+            <div class="absolute inset-0 tech-grid"></div>
+        </div>
+
+        <!-- TRUNG TÂM (ping rings chung tâm logo + logo + text) -->
+        <div class="relative z-10 flex flex-col items-center justify-center">
+            
+            <!-- LOGO TRONG KHUNG KÍNH MỜ + METALLIC SWEEP -->
+            <div class="relative w-[480px] h-[480px] flex items-center justify-center cursor-pointer group z-10" onclick="showTools()">
+                
+                <!-- VÒNG SÓNG LAN TỎA (CONCENTRIC PING) - absolute trong logo container, chung tâm -->
+                <div class="ping-ring w-[800px] h-[800px]"></div>
+                <div class="ping-ring w-[640px] h-[640px]"></div>
+                <div class="ping-ring w-[520px] h-[520px]"></div>
+
+                <!-- Bệ kính mờ logo -->
+                <div class="glass-core w-[340px] h-[340px] rounded-full flex items-center justify-center p-[30px] overflow-hidden">
+                    
+                    <!-- Logo chính -->
+                    <img class="w-[220px] h-[220px] object-contain relative z-20 transition-transform duration-500 ease-out group-hover:scale-[1.05]" 
+                         src="./static/logo_moi.png" 
+                         alt="Phù hiệu VKSND" data-i18n-alt="landing.logoAlt">
+
+                    <!-- Metallic Sweep - quét sáng khi hover -->
+                    <div class="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full -rotate-45 transition-transform duration-1000 ease-out group-hover:translate-x-full z-30"></div>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN VĂN BẢN -->
+            <div class="text-center mt-2 space-y-2">
+                                <h1 class="text-[29px] md:text-[34px] font-extrabold tracking-wide text-white" data-i18n-html="landing.h1.html">
+                    KỸ NĂNG <span class="bg-gradient-to-r from-proc-blue to-proc-neon bg-clip-text text-transparent">NGHIỆP VỤ</span>
+                </h1>
+                <p class="text-[12px] font-bold text-proc-neon tracking-widest uppercase animate-pulse pt-1" onclick="showTools()" style="cursor:pointer;" data-i18n="landing.tagline">
+                   ♥ PHỤC VỤ CÔNG TÁC KIỂM SÁT ♥
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="dashboard-page">
+        <div class="header">
+            <div class="header-left">
+                <h1 data-i18n="home.h1">KỸ NĂNG ỨNG DỤNG TRONG NGHIỆP VỤ KIỂM SÁT</h1>
+                <div class="header-underline"></div>
+            </div>
+            <div class="header-right">
+                <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+                    <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        <span data-i18n="theme.light">Sáng</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                        <span data-i18n="theme.dark">Tối</span>
+                    </button>
+                </div>
+                <button type="button" class="btn-dv" data-mo-don-vi title="Chọn đơn vị công tác" data-i18n="unit.btn" data-i18n-title="unit.btnTitle">Đơn vị công tác</button>
+                <button type="button" class="btn-install" id="btn-install" onclick="promptInstall()" data-i18n="install.btn">Cài đặt</button>
+            </div>
+        </div>
+        <div class="pwa-banner" id="pwa-banner" role="region" aria-label="Cài ứng dụng" data-i18n-aria="pwa.bannerAria">
+            <div class="pwa-banner-text">
+                <strong data-i18n="pwa.bannerTitle">Cài đặt app điện thoại</strong>
+                <span data-i18n="pwa.bannerDesc">Sử dụng tiện lợi, nhanh chóng, chính xác.</span>
+            </div>
+            <div class="pwa-banner-actions">
+                <button type="button" class="btn-go" id="pwa-go" onclick="promptInstall()" data-i18n="install.btn">Cài đặt</button>
+                <button type="button" class="btn-x" onclick="dismissPwaBanner()" aria-label="Đóng" data-i18n-aria="pwa.close">✕</button>
+            </div>
+        </div>
+        <div class="bento-grid" id="tools-grid"></div>
+        <footer class="site-footer" id="knks-ban-quyen">
+            <p class="footer-author">Thiên Phúc &copy; 2026</p>
+            <p class="footer-unit footer-privacy"><span class="lnk-app"><a href="cai-dat.html" data-i18n="footer.app">Tải ứng dụng</a> · </span><a href="privacy.html" data-i18n="footer.privacy">Quyền riêng tư</a></p>
+        </footer>
+    </div>
+
+    <!-- ===== OS WORKSPACE ===== -->
+    <div id="os-workspace">
+        <div class="os-window-header" id="os-window-header">
+            <span class="win-title" id="win-title">Kỹ năng</span>
+            <span class="win-close" onclick="closeTool()">✕</span>
+        </div>
+        <iframe id="tool-iframe" src="" title="Kỹ năng" allow="clipboard-read; clipboard-write"></iframe>
+    </div>
+    <div class="os-loading" id="os-loading"><div class="os-loading-spinner"></div></div>
+
+    <div class="os-taskbar" id="os-taskbar">
+        <div class="os-taskbar-left">
+            <div class="os-taskbar-start" onclick="closeTool()" data-i18n="taskbar.menu">⬥ Danh mục chính</div>
+            <div class="os-taskbar-breadcrumb" id="taskbar-breadcrumb"></div>
+        </div>
+        <div class="os-taskbar-right">
+            <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+                <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                </button>
+            </div>
+            <span class="net-dot" id="net-status"><span class="net-pip"></span><span id="net-label" data-i18n="net.online">Trực tuyến</span></span>
+            <span class="os-clock" id="os-clock">00:00</span>
+        </div>
+    </div>
+
+    <div class="pwa-toast" id="pwa-toast" role="status"></div>
+    <div class="pwa-update" id="pwa-update" role="alert" hidden><span data-i18n="pwa.update">Có bản mới</span><button type="button" onclick="location.reload()" data-i18n="pwa.reload">Tải lại</button><button type="button" class="x" aria-label="Đóng" data-i18n-aria="pwa.close" onclick="this.parentNode.hidden=true">×</button></div>
+    <div class="pwa-sheet" id="pwa-sheet" onclick="if(event.target===this) closeInstallSheet()">
+        <div class="pwa-sheet-card" role="dialog" aria-labelledby="pwa-sheet-title">
+            <h3 id="pwa-sheet-title" data-i18n="pwa.sheetTitle">Cài ra màn hình chính</h3>
+            <p data-i18n="pwa.sheetLead">Không cần cửa hàng ứng dụng. Lần đầu mở khi có mạng để tải sẵn công cụ HTML.</p>
+            <ol>
+                <li data-i18n-html="pwa.sheet1.html">Mở trang này bằng <strong>Safari</strong> (iPhone / iPad) hoặc <strong>Chrome</strong> (Android).</li>
+                <li data-i18n-html="pwa.sheet2.html">iPhone: bấm nút Chia sẻ (hình vuông có mũi tên lên) rồi chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+                <li data-i18n-html="pwa.sheet3.html">Android: <a href="cai-dat.html"><strong>tải ứng dụng Android (APK)</strong></a>, hoặc bấm <strong>Cài app</strong> trên banner / menu Chrome → Cài đặt ứng dụng.</li>
+                <li data-i18n-html="install.pcSheet.html">Máy tính (Windows / Mac): bấm biểu tượng <strong>Cài đặt</strong> ở cuối thanh địa chỉ Chrome / Edge, hoặc <a href="cai-dat.html#c-desktop"><strong>tải bộ cài Windows</strong></a>.</li>
+                <li data-i18n-html="pwa.sheet4.html">Mở icon <strong>KN Kiểm sát</strong> trên màn hình.</li>
+            </ol>
+            <button type="button" class="btn-go" onclick="closeInstallSheet()" data-i18n="pwa.gotIt">Đã hiểu</button>
+        </div>
+    </div>
+
+    <script>
+        var ILLUST = {
+            chartWave: '<svg viewBox="0 0 60 30" fill="none" style="width:60px;height:30px;"><path class="anim-chart-path" d="M5,25 Q15,5 30,18 T55,5" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/><circle class="anim-pulse-dot" cx="55" cy="5" r="3" fill="#14b8a6"/></svg>',
+            bars: '<div style="display:flex;align-items:flex-end;gap:2px;height:32px;width:40px;"><div class="bar-a1" style="width:7px;background:#c084fc;border-radius:2px 2px 0 0;height:14px;"></div><div class="bar-a2" style="width:7px;background:#a855f7;border-radius:2px 2px 0 0;height:28px;"></div><div class="bar-a3" style="width:7px;background:#c4b5fd;border-radius:2px 2px 0 0;height:20px;"></div><div class="bar-a4" style="width:7px;background:#9333ea;border-radius:2px 2px 0 0;height:32px;"></div></div>',
+            laser: '<div style="width:44px;height:44px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;overflow:hidden;position:relative;"><div style="position:absolute;top:6px;left:8px;right:8px;"><div style="height:3px;background:#cbd5e1;width:100%;margin-bottom:4px;border-radius:1px;"></div><div style="height:3px;background:#cbd5e1;width:80%;margin-bottom:4px;border-radius:1px;"></div><div style="height:3px;background:#cbd5e1;width:65%;border-radius:1px;"></div></div><div class="anim-scan-line" style="position:absolute;top:0;left:0;right:0;height:2px;background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></div></div>',
+            shield: '<svg viewBox="0 0 64 64" style="width:56px;height:56px;"><circle class="anim-spin-slow" cx="32" cy="32" r="26" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/><rect x="22" y="20" width="20" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M27 32l4 4 6-8" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+            aiNodes: '<svg viewBox="0 0 48 48" style="width:48px;height:48px;"><circle class="anim-rotate-ring" cx="24" cy="24" r="18" stroke="#e9d5ff" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/><circle class="anim-ai-glow" cx="24" cy="24" r="10" fill="#9333ea"/><path d="M20 22l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+            clockIcon: '<svg viewBox="0 0 24 24" style="width:40px;height:40px;" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><line class="anim-spin-clock" x1="12" y1="12" x2="12" y2="6" stroke-linecap="round"/></svg>',
+            mindmap: '<svg viewBox="0 0 60 40" style="width:48px;height:32px;" fill="none" stroke="#10b981" stroke-width="2"><circle class="anim-node-pulse" cx="14" cy="20" r="6" fill="#10b981"/><circle cx="44" cy="10" r="5" fill="#fff" stroke="#10b981"/><circle cx="44" cy="30" r="5" fill="#fff" stroke="#10b981"/><line x1="20" y1="20" x2="39" y2="10" stroke-dasharray="2,2"/><line x1="20" y1="20" x2="39" y2="30" stroke-dasharray="2,2"/></svg>',
+            censor: '<div style="width:48px;height:32px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;padding:6px;position:relative;overflow:hidden;"><div style="height:4px;background:#cbd5e1;width:100%;margin-bottom:4px;border-radius:1px;"></div><div style="height:4px;background:#cbd5e1;width:70%;border-radius:1px;position:relative;"><div class="anim-censor-bar" style="position:absolute;top:0;left:0;height:100%;background:#1e293b;border-radius:1px;"></div></div></div>',
+            rename: '<svg viewBox="0 0 24 24" style="width:36px;height:36px;" fill="none" stroke="#f97316" stroke-width="2"><path class="anim-soft-pulse" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>',
+            convert: '<div style="display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;"><span style="color:#0284c7;">DOCX</span><svg class="anim-arrow-bounce" viewBox="0 0 24 24" style="width:16px;height:16px;" fill="none" stroke="#14b8a6" stroke-width="2.5"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg><span style="color:#059669;">MD</span></div>',
+            scan: '<svg viewBox="0 0 24 24" style="width:36px;height:36px;" fill="none" stroke="#8b5cf6" stroke-width="2"><circle class="anim-icon-bounce" cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>',
+            radarPulse: '<svg viewBox="0 0 56 56" style="width:48px;height:48px;"><circle class="anim-radar-pulse" cx="28" cy="28" r="2" fill="rgba(20,184,166,0.3)"/><circle cx="28" cy="28" r="5" fill="#14b8a6"/></svg>',
+            gavel: '<svg viewBox="0 0 48 48" style="width:48px;height:48px" fill="none"><path d="M14 34h20" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/><rect x="18" y="30" width="12" height="4" rx="1" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/><rect x="28" y="12" width="14" height="5" rx="1.5" transform="rotate(35 35 14.5)" fill="#f8fafc" stroke="#0d9488" stroke-width="1.6"/><rect x="24" y="18" width="8" height="3.5" rx="1" transform="rotate(35 28 20)" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/><circle cx="16" cy="16" r="7" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/><path d="M16 12.5v7M12.5 16h7" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/></svg>',
+            barsCell: '<svg viewBox="0 0 48 48" style="width:48px;height:48px" fill="none"><rect x="8" y="8" width="32" height="32" rx="3" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/><path d="M16 8v32M24 8v32M32 8v32" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/></svg>',
+            scales: '<svg viewBox="0 0 48 48" style="width:48px;height:48px" fill="none"><path d="M24 10v24" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="10" r="2.4" fill="#0f766e"/><path d="M16 34h16" stroke="#0d9488" stroke-width="2" stroke-linecap="round"/><path d="M24 12l-10 10M24 12l10 10" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="14" cy="24" rx="6" ry="4" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.5"/><ellipse cx="34" cy="24" rx="6" ry="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/></svg>',
+            officeDesk: '<svg viewBox="0 0 48 48" style="width:48px;height:48px" fill="none"><rect x="8" y="14" width="20" height="14" rx="2" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/><path d="M12 18h12M12 22h8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/><rect x="26" y="20" width="14" height="18" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/><path d="M30 26h6M30 30h6M30 34h4" stroke="#0d9488" stroke-width="1.3" stroke-linecap="round"/><circle cx="16" cy="34" r="4" fill="#f8fafc" stroke="#0d9488" stroke-width="1.5"/></svg>',
+            lawBook: '<svg viewBox="0 0 48 48" style="width:48px;height:48px" fill="none"><path d="M10 12c4 0 7-2 14-2s10 2 14 2v26c-4 0-7-2-14-2s-10 2-14 2V12z" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/><path d="M24 10v26" stroke="#0f766e" stroke-width="1.5"/><path d="M14 18h6M14 22h5M28 18h6M28 22h5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/><circle cx="36" cy="36" r="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/><path d="M36 33.5v5M33.5 36h5" stroke="#0f766e" stroke-width="1.3" stroke-linecap="round"/></svg>',
+            stampClock: '<svg viewBox="0 0 48 48" style="width:48px;height:48px;" fill="none"><rect x="8" y="6" width="24" height="32" rx="3" fill="#f8fafc" stroke="#0d9488" stroke-width="1.8"/><path d="M13 14h14M13 20h10" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/><circle class="anim-icon-bounce" cx="34" cy="32" r="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/><path d="M34 27v5.5l3.5 2" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/></svg>'
+        };
+
+        var TOOLS = [
+            { id:'hoi-dap-nghiep-vu', span:'span-4', badge:'CỘNG ĐỒNG', badgeClass:'badge-amber', title:'Hỏi đáp nghiệp vụ', desc:'Phòng trao đổi nghiệp vụ: đặt câu hỏi, chia sẻ kinh nghiệm và trả lời đồng nghiệp trong ngành theo từng lĩnh vực hình sự, dân sự, hành chính, thi hành án, khiếu nại tố cáo.', illust:'<svg viewBox="0 0 48 48" style="width:48px;height:48px;" fill="none" stroke-width="2" stroke-linejoin="round"><path class="anim-soft-pulse" d="M6 10h24a3 3 0 013 3v12a3 3 0 01-3 3H16l-7 6v-6H6a3 3 0 01-3-3V13a3 3 0 013-3z" fill="#fef3c7" stroke="#d97706"/><path d="M36 18h6a3 3 0 013 3v11a3 3 0 01-3 3h-3v5l-6-5h-9a3 3 0 01-3-3v-1" stroke="#1e5a8a"/><path d="M12 19h12M12 23h7" stroke="#b45309" stroke-linecap="round"/></svg>', url:'hoi-dap.html', accent:'accent-vip', footer:'', mode:'online' },
+            { id:'kiem-sat-ban-an-chung', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Trợ lý ảo Kiểm sát văn bản tư pháp', desc:'Kiểm sát bản án hình sự, dân sự; quyết định thi hành án dân sự, hình sự; quyết định giải quyết khiếu nại, tố cáo.', illust:ILLUST.laser, url:'Tool/TroLyAoKiemSat/index.html', accent:'accent-vip', footer:'', mode:'offline', hidden:true },
+            { id:'kiem-sat-ban-an-nang-cao', extWarn:'udify.app (chatbot Dify)', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-amber', title:'Kiểm sát Bản án hình sự, dân sự', desc:'Bản nâng cấp tối ưu đặc biệt.', illust:ILLUST.shield, url:'https://udify.app/chat/Ho3TdpoYQ9OjTbIq', accent:'accent-vip', footer:'<span>Phiên bản chuyên biệt</span>', mode:'online', hidden:true },
+            { id:'soan-qd-phan-cong', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng tự động soạn thảo Quyết định phân công KSV – từ Thông báo thụ lý, Quyết định thi hành án (scan)', desc:'Tự động đọc và trích xuất thông tin từ Thông báo thụ lý, QĐ thi hành án hình sự/ dân sự và soạn thảo QĐ phân công KSV, trích thông tin để nhập sổ quản lý của khâu công tác.', illust:ILLUST.radarPulse, url:'Tool/SoanQdPhanCong/index.html', accent:'', footer:'', mode:'offline', hidden:true },
+            { id:'giai-quyet-kn-tc', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng giải quyết khiếu nại, tố cáo — thời hạn thụ lý, xác minh, giải quyết đơn', desc:'Tự động tính thời hạn thụ lý, xác minh, giải quyết đơn khiếu nại, tố cáo; kiểm sát hạn CQĐT/Tòa án; bảng tra cứu và quy trình kỹ năng theo BLTTHS, Luật Khiếu nại, Luật Tố cáo và QĐ 50/QĐ-VKSTC 2026. Có thêm Trợ lý ảo kiểm sát văn bản và Soạn QĐ phân công KSV.', illust:ILLUST.stampClock, url:'Tool/GiaiQuyetKnTc/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'kiem-sat-thads', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng kiểm sát thi hành án dân sự — thời hạn, hạ giá, phí THA', desc:'Tính hạn ra QĐ THA, xác minh, thẩm định giá, bán đấu giá, thu chi tiền; tính phí THA theo Thông tư 72/2026/TT-BTC; tính % hạ giá sau đấu giá không thành; phương pháp kiểm sát kê biên, giao tài sản theo Luật 106/2025, NĐ 151–152/2026. Có thêm Trợ lý ảo kiểm sát văn bản và Soạn QĐ phân công KSV.', illust:ILLUST.gavel, url:'Tool/KiemSatThads/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'kiem-sat-thahs', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng kiểm sát thi hành án hình sự — hồ sơ, chế độ, giảm án', desc:'Hồ sơ tạm giữ, tạm giam, phạm nhân; chế độ ăn, mặc, lễ Tết, căn tin, bếp ăn, lưu ký tiền; tính hạn QĐ THA, giảm án, tha tù theo Luật 127/2025, Luật 128/2025, NĐ 170–213/2026. Biểu mẫu nghiệp vụ theo Quyết định số 259/QĐ-VKSTC ngày 20/7/2023. Có thêm Trợ lý ảo kiểm sát văn bản và Soạn QĐ phân công KSV.', illust:ILLUST.barsCell, url:'Tool/KiemSatThahs/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'kiem-sat-an-hs', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng kiểm sát án hình sự — nguồn tin, phê chuẩn, xét xử', desc:'Toàn bộ quá trình THQCT, kiểm sát nguồn tin, phê chuẩn lệnh/QĐ CQĐT, điều tra, truy tố, xét xử theo Quy chế 06, Quy chế 09, BLTTHS, Luật Tổ chức VKSND và quy trình duyệt báo cáo đề xuất của VKSND hai cấp TP Cần Thơ. Biểu mẫu tố tụng theo Thông tư số 03/2026/TT-VKSTC ngày 09/02/2026. Có thêm Trợ lý ảo kiểm sát văn bản và Soạn QĐ phân công KSV.', illust:ILLUST.scales, url:'Tool/KiemSatAnHs/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'kiem-sat-an-ds', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng kiểm sát án dân sự — quy chế, biểu mẫu', desc:'Phương pháp kiểm sát, tính hạn tố tụng dân sự và bảng tra cứu theo Bộ luật Tố tụng dân sự (sửa bởi Luật 85/2025). Biểu mẫu theo Quyết định số 195/QĐ-VKSTC ngày 30/6/2026 (thay thế Quyết định số 410/QĐ-VKSTC ngày 25/11/2021): tải được 70 mẫu dân sự 01/DS–70/DS; mẫu hành chính, hòa giải, đối thoại chưa có tệp. Quy chế Quyết định 436 ngày 28/11/2025 chưa có toàn văn. Có thêm Trợ lý ảo kiểm sát văn bản và Soạn QĐ phân công KSV.', illust:ILLUST.scales, url:'Tool/KiemSatAnDs/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'nghiep-vu-van-phong', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng nghiệp vụ văn phòng — báo cáo, thống kê, văn thư lưu trữ, CNTT, thi đua, tài sản công', desc:'Chín mảng công tác Văn phòng: văn thư, lưu trữ, tài sản công, lịch trực bảo vệ, thống kê (156 chỉ tiêu, biểu mẫu HS/DS), CNTT, tham mưu báo cáo, thi đua khen thưởng, xây dựng cơ bản. Mục chỉ tiêu gồm điểm KPI theo Quyết định 287/QĐ-VKSTC năm 2026 (Bảng danh mục nhiệm vụ KPI dùng chung) (bản nâng cấp đánh giá nhiệm vụ) và biểu mẫu thống kê theo Quyết định số 358/QĐ-VKSTC ngày 23/9/2025. Tính hạn theo NĐ 30/2020, Luật Lưu trữ 2024, QĐ 358/QĐ-VKSTC ngày 23/9/2025, QĐ 274/2025, TT 05/2026.', illust:ILLUST.officeDesk, url:'Tool/NghiepVuVanPhong/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'co-so-van-ban-pl', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Cơ sở dữ liệu văn bản pháp luật — luật, án lệ, quy trình, rút kinh nghiệm', desc:'Tra cứu Bộ luật, Luật, Nghị định, Thông tư, Nghị quyết, Quyết định; quy trình nghiệp vụ hình sự, dân sự, hành chính; án lệ TANDTC; thông báo rút kinh nghiệm; nghị định, thông tư, nghị quyết, quy trình và rút kinh nghiệm đã tách hình sự, dân sự, tố tụng hành chính, kinh doanh thương mại, thi hành án. Bộ luật và Luật lấy theo chỉ mục Cổng vbpl ngày 14/4/2026, cộng văn bản ngành đã rà.', illust:ILLUST.lawBook, url:'Tool/CoSoVanBanPhapLuat/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'khoi-kien-cong-ich', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Kỹ năng khởi kiện công ích về Nghị quyết 205', desc:'Hướng dẫn nghiệp vụ, 32 biểu mẫu và soạn thảo theo Nghị quyết 205 và Thông tư liên tịch 09/2025: tiếp nhận, thu thập chứng cứ, kiến nghị, khởi kiện vụ án dân sự bảo vệ quyền lợi công ích. Cần mạng.', illust:ILLUST.scales, url:'https://hethong-quanly.github.io/nghiquyet205/', accent:'', footer:'', mode:'online' },
+            { id:'tinh-lai-suat', span:'span-4', badge:'PHƯƠNG PHÁP', badgeClass:'badge-teal', title:'Tính lãi suất', desc:'Tự động tính tiền lãi trong hạn, lãi quá hạn, lãi chậm trả trong giao dịch dân sự.', illust:ILLUST.chartWave, url:'Tool/App_tinh_lai_suat/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'tinh-an-phi', span:'span-4', badge:'PHƯƠNG PHÁP', badgeClass:'badge-teal', title:'Phương pháp tính án phí, lệ phí và phí THADS', desc:'Án phí, lệ phí Tòa án theo Nghị quyết 326/2016; phí thi hành án dân sự theo Thông tư 72/2026; mức chi phí tố tụng có công thức trong Pháp lệnh.', illust:ILLUST.bars, url:'Tool/App_DS/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'tinh-tuoi-thoi-han', span:'span-4', badge:'PHƯƠNG PHÁP', badgeClass:'badge-teal', title:'Tính tuổi — Tính thời hạn', desc:'Tự động tính tuổi của đối tượng, tính chính xác ngày tháng năm, giờ phút, kiểm soát chặt chẽ thời hạn tạm giữ, tạm giam tố tụng.', illust:ILLUST.clockIcon, url:'Data/TinhTuoiThoiHan.html', accent:'', footer:'', mode:'offline' },
+            { id:'notebook-lm', extWarn:'Google NotebookLM', span:'span-4', badge:'TRỢ LÝ ẢO', badgeClass:'badge-purple', title:'Hình sự & Tố tụng hình sự', desc:'Tra cứu Điều luật, hỗ trợ lập luận tố tụng dựa trên kho tri thức hiện hành.', illust:ILLUST.aiNodes, url:'https://notebooklm.google.com/notebook/af52b719-3125-4b4e-aaad-93432843b0ee', accent:'', newTab:true, footer:'<span>Nền tảng tri thức</span><span style="margin-left:auto;font-weight:700;color:#7e22ce;">notebookLM</span>', mode:'online', hidden:true },
+            { id:'huong-dan-so-do-tu-duy', span:'span-4', badge:'HƯỚNG DẪN', badgeClass:'badge-emerald', title:'Tạo sơ đồ tư duy', desc:'Thao tác chi tiết và bộ promt mẫu để tạo sơ đồ tư duy tự động.', illust:ILLUST.mindmap, url:'Data/HuongDan.html', accent:'', footer:'', mode:'offline' },
+            { id:'an-danh-tool', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Tự động che thông tin (ẩn danh) văn bản', desc:'Ẩn họ tên, CCCD, SĐT, địa chỉ, ngày sinh, số tài khoản… trong file Word/TXT ngay trên trình duyệt trước khi công bố hoặc giao cho AI. Tệp không gửi lên mạng.', illust:ILLUST.censor, url:'AnDanh/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'file-renamer-tool', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Tự động đổi tên file hàng loạt', desc:'Chuẩn hóa tên file (bỏ dấu, ký tự lạ, rút gọn) để AI dễ đọc, hoặc đánh số hàng loạt như số bút lục. Chạy trên trình duyệt, tải về .zip hoặc đổi tên trực tiếp (Chrome máy tính).', illust:ILLUST.rename, url:'Tool/FileRenamer/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'docx-to-md-tool', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Chuyển Word (.docx) sang Markdown', desc:'Chuyển .docx sang Markdown giữ tiêu đề, in đậm, danh sách, bảng — trước khi đưa cho AI. Chạy trên trình duyệt, không gửi tệp đi.', illust:ILLUST.convert, url:'Tool/DocxToMd/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'pdf-to-md-tool', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Chuyển PDF, ảnh scan sang Markdown (có OCR tiếng Việt)', desc:'Trích chữ từ PDF và nhận dạng chữ (OCR) cho bản scan, ảnh chụp ngay trên máy — xuất .md/.txt để đưa cho AI. Không gửi tệp lên mạng.', illust:ILLUST.scan, url:'Tool/PdfToMd/index.html', accent:'', footer:'', mode:'offline' }
+        ];
+
+        var isDashboardVisible=false, isInToolView=false, currentToolId=null, activeToolTitle='';
+        var landing=document.getElementById('landing-page');
+        var dashboard=document.getElementById('dashboard-page');
+        var osWorkspace=document.getElementById('os-workspace');
+        var osTaskbar=document.getElementById('os-taskbar');
+        var toolIframe=document.getElementById('tool-iframe');
+        var osLoading=document.getElementById('os-loading');
+        var winTitle=document.getElementById('win-title');
+        var osClock=document.getElementById('os-clock');
+        var breadcrumb=document.getElementById('taskbar-breadcrumb');
+        var toolsGrid=document.getElementById('tools-grid');
+        var deferredPrompt=null;
+        var toastTimer=null;
+
+        function isStandalone(){
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+        function isIos(){ return /iphone|ipad|ipod/i.test(navigator.userAgent || ''); }
+        function tr(k, vars){ return (window.KNKS_I18N && KNKS_I18N.t) ? KNKS_I18N.t(k, vars) : k; }
+        function kindMeta(mode){
+            if(mode==='online') return { label:tr('kind.online'), cls:'kind-online' };
+            if(mode==='desktop') return { label:tr('kind.desktop'), cls:'kind-desktop' };
+            return null;
+        }
+        function toolText(t, field){
+            var k='tool.'+t.id+'.'+field;
+            var v=tr(k);
+            return (v && v!==k) ? v : t[field];
+        }
+        function badgeText(badge){
+            if(badge==='KỸ NĂNG') return tr('badge.skill');
+            if(badge==='PHƯƠNG PHÁP') return tr('badge.method');
+            if(badge==='HƯỚNG DẪN') return tr('badge.guide');
+            if(badge==='TRỢ LÝ ẢO') return tr('badge.ai');
+            if(badge==='CỘNG ĐỒNG') return tr('badge.community');
+            return badge;
+        }
+        function showToast(msg){
+            var el=document.getElementById('pwa-toast');
+            if(!el) return;
+            el.textContent=msg; el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer=setTimeout(function(){ el.classList.remove('show'); }, 4200);
+        }
+        function updateOnlineUi(){
+            var on=navigator.onLine;
+            var net=document.getElementById('net-status');
+            var lab=document.getElementById('net-label');
+            if(net) net.classList.toggle('off', !on);
+            if(lab) lab.textContent=on ? tr('net.online') : tr('net.offline');
+            var cards=document.querySelectorAll('.bento-card[data-mode="online"]');
+            for(var i=0;i<cards.length;i++) cards[i].classList.toggle('needs-net', !on);
+        }
+        function showPwaBanner(){
+            if(isStandalone()) return;
+            if(localStorage.getItem('knks-pwa-dismiss')==='1') return;
+            var b=document.getElementById('pwa-banner');
+            if(b) b.classList.add('show');
+        }
+        function dismissPwaBanner(){
+            var b=document.getElementById('pwa-banner');
+            if(b) b.classList.remove('show');
+            try { localStorage.setItem('knks-pwa-dismiss','1'); } catch(e){}
+        }
+        function promptInstall(){
+            if(deferredPrompt){
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function(choice){
+                    deferredPrompt=null;
+                    if(choice && choice.outcome==='accepted') dismissPwaBanner();
+                });
+                return;
+            }
+            document.getElementById('pwa-sheet').classList.add('show');
+        }
+        function closeInstallSheet(){ document.getElementById('pwa-sheet').classList.remove('show'); }
+        function registerPwa(){
+            if(isStandalone()) document.body.classList.add('is-standalone');
+            window.addEventListener('beforeinstallprompt', function(e){
+                e.preventDefault(); deferredPrompt=e; showPwaBanner();
+            });
+            window.addEventListener('appinstalled', function(){ dismissPwaBanner(); deferredPrompt=null; });
+            if(isIos() && !isStandalone()) showPwaBanner();
+            if(!isStandalone() && window.matchMedia('(max-width: 900px)').matches) showPwaBanner();
+            if('serviceWorker' in navigator){
+                var swUrl=new URL('sw.js', location.href);
+                var scope=new URL('./', location.href);
+                var hadController=!!navigator.serviceWorker.controller, reloading=false;
+                navigator.serviceWorker.addEventListener('controllerchange', function(){
+                    if(!hadController || reloading){ hadController=true; return; }
+                    var u=document.getElementById('pwa-update'); if(u) u.hidden=false;
+                });
+                navigator.serviceWorker.register(swUrl.href, { scope: scope.href }).then(function(reg){
+                    setInterval(function(){ reg.update().catch(function(){}); }, 30*60*1000);
+                }).catch(function(){});
+            }
+            window.addEventListener('online', updateOnlineUi);
+            window.addEventListener('offline', updateOnlineUi);
+            updateOnlineUi();
+            window.addEventListener('knks-theme', notifyIframeTheme);
+        }
+        function notifyIframeTheme(){
+            try {
+                var t = document.documentElement.getAttribute('data-theme') || 'light';
+                if (toolIframe && toolIframe.contentWindow) toolIframe.contentWindow.postMessage({ knksTheme: t }, '*');
+            } catch (e) {}
+        }
+
+        function refreshLang(){
+            renderToolCards();
+            updateOnlineUi();
+            if(currentToolId){
+                var tool=null;
+                for(var i=0;i<TOOLS.length;i++){ if(TOOLS[i].id===currentToolId){ tool=TOOLS[i]; break; } }
+                if(tool){ activeToolTitle=toolText(tool,'title'); if(winTitle) winTitle.textContent=activeToolTitle; }
+            }
+            updateBreadcrumb();
+            updateClock();
+        }
+        window.addEventListener('knks-lang', refreshLang);
+        function init(){
+            renderToolCards(); startClock(); registerPwa();
+            var skip=isStandalone() || /(?:^|[?&])vao=1(?:&|$)/.test(location.search);
+            if(skip){
+                landing.style.display='none'; landing.style.opacity='0';
+                document.body.classList.remove('landing-locked');
+                dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); dashboard.style.opacity='1';
+                isDashboardVisible=true;
+            } else {
+                document.body.classList.add('landing-locked');
+            }
+        }
+
+        function fadeToDashboard(){
+            document.body.classList.remove('landing-locked');
+            landing.style.opacity='0';
+            setTimeout(function(){ landing.style.display='none'; dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; },500);
+        }
+        function fadeToLanding(){
+            if(isInToolView) closeToolInternal();
+            document.body.classList.add('landing-locked');
+            dashboard.style.opacity='0';
+            setTimeout(function(){ dashboard.style.display='none'; dashboard.classList.remove('visible-layout'); landing.style.display='flex'; setTimeout(function(){ landing.style.opacity='1'; },50); isDashboardVisible=false; },500);
+        }
+
+        function renderToolCards(){
+            var html='';
+            for(var i=0;i<TOOLS.length;i++){
+                var t=TOOLS[i];
+                if(t.hidden) continue;
+                var k=kindMeta(t.mode);
+                var netCls=(!navigator.onLine && t.mode==='online') ? ' needs-net' : '';
+                html+='<div class="bento-card '+t.span+' '+t.accent+netCls+'" data-tool-id="'+t.id+'" data-mode="'+(t.mode||'offline')+'" onclick="openTool(\''+t.id+'\')">';
+                html+='<div>';
+                html+='<div class="bento-card-top"><div>';
+                html+='<div class="bento-badges"><span class="bento-card-badge '+t.badgeClass+'">'+badgeText(t.badge)+'</span>';
+                if(k) html+='<span class="kind-chip '+k.cls+'">'+k.label+'</span>';
+                html+='</div>';
+                html+='<h3 class="bento-card-title">'+toolText(t,'title')+'</h3></div>';
+                html+='<div class="bento-illust">'+t.illust+'</div></div>';
+                html+='<p class="bento-card-desc">'+toolText(t,'desc')+'</p></div>';
+                if(t.footer) html+='<div class="bento-card-footer">'+t.footer+'</div>';
+                html+='</div>';
+            }
+            toolsGrid.innerHTML=html;
+        }
+
+        function confirmExternal(tool){
+            var k='knks-ext-ok-'+tool.id;
+            try { if(sessionStorage.getItem(k)==='1') return true; } catch(e){}
+            var ok=window.confirm(tr('confirm.ext',{name:tool.extWarn}));
+            if(ok){ try { sessionStorage.setItem(k,'1'); } catch(e){} }
+            return ok;
+        }
+        function showTools(){ fadeToDashboard(); }
+        function showLanding(){ fadeToLanding(); }
+
+        function openTool(toolId){
+            var tool=null;
+            for(var i=0;i<TOOLS.length;i++){ if(TOOLS[i].id===toolId){ tool=TOOLS[i]; break; } }
+            if(!tool) return;
+            if(tool.mode==='online' && !navigator.onLine){
+                showToast(tr('toast.needNet'));
+                return;
+            }
+            if(tool.extWarn && !confirmExternal(tool)) return;
+            if(tool.newTab){ window.open(tool.url,'_blank'); return; }
+            currentToolId=toolId; activeToolTitle=toolText(tool,'title'); isInToolView=true;
+            dashboard.style.opacity='0'; dashboard.style.display='none'; dashboard.classList.remove('visible-layout');
+            osLoading.classList.add('visible'); osWorkspace.style.display='block'; osTaskbar.classList.add('visible');
+            winTitle.textContent=tool.title; updateBreadcrumb(); toolIframe.src=tool.url;
+            toolIframe.onload=function(){ osLoading.classList.remove('visible'); osWorkspace.classList.add('visible'); notifyIframeTheme(); };
+            setTimeout(function(){ osLoading.classList.remove('visible'); osWorkspace.classList.add('visible'); },10000);
+            isDashboardVisible=false;
+        }
+        function closeTool(){ closeToolInternal(); dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; }
+        function closeToolInternal(){
+            isInToolView=false; currentToolId=null; osWorkspace.classList.remove('visible'); osWorkspace.style.display='none';
+            toolIframe.src=''; toolIframe.onload=null; osTaskbar.classList.remove('visible'); osLoading.classList.remove('visible'); updateBreadcrumb();
+        }
+
+        function updateBreadcrumb(){
+            var h='<span class="breadcrumb-item" onclick="closeTool()">'+tr('taskbar.home')+'</span><span class="breadcrumb-sep">›</span><span class="breadcrumb-item" onclick="closeTool()">'+tr('taskbar.main')+'</span>';
+            if(currentToolId) h+='<span class="breadcrumb-sep">›</span><span class="breadcrumb-item active">'+activeToolTitle+'</span>';
+            breadcrumb.innerHTML=h;
+        }
+        function startClock(){ updateClock(); setInterval(updateClock,1000); }
+        function updateClock(){
+            var n=new Date(), days=[tr('day.0'),tr('day.1'),tr('day.2'),tr('day.3'),tr('day.4'),tr('day.5'),tr('day.6')];
+            osClock.textContent=days[n.getDay()]+', '+String(n.getDate()).padStart(2,'0')+'/'+String(n.getMonth()+1).padStart(2,'0')+' '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+        }
+
+        window.addEventListener('message',function(e){});
+        setInterval(function(){ if(!isInToolView) return; try{ var d=toolIframe.contentDocument||toolIframe.contentWindow.document; if(d&&d.body){} }catch(e){} },2000);
+        document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isInToolView) closeTool(); });
+
+        init();
+    </script>
+    <script src="static/js/don-vi.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+HƯỚNG DẪN SỬ DỤNG — CÔNG CỤ ẨN DANH VĂN BẢN
+================================================
+
+Phạm vi: Dành cho Kiểm sát viên.
+Bản dùng: chạy ngay trên trình duyệt (điện thoại hoặc máy tính), không cần cài đặt.
+Mở tại: https://hethong-quanly.github.io/kynangkiemsat/AnDanh/index.html
+(hoặc trong ứng dụng Kỹ năng Kiểm sát, chọn thẻ tương ứng ở trang chủ)
+
+BẢO MẬT: tệp được xử lý ngay trên máy của bạn, KHÔNG gửi lên mạng.
+Sau lần mở đầu tiên có mạng, công cụ dùng được cả khi không có mạng.
+
+================================================
+CÁCH DÙNG
+================================================
+1. Bấm «Chọn tệp .docx / .txt», hoặc «Hoặc dán nội dung» rồi «Nhận diện văn bản đã dán».
+   Có thể bấm «Dùng văn bản mẫu» để thử.
+2. Công cụ tự đánh dấu họ tên, số CCCD/CMND, số điện thoại, ngày sinh, địa chỉ,
+   số tài khoản… Xem ở chế độ «Gốc đã đánh dấu» hoặc «Đã ẩn».
+3. Bỏ chọn mục không cần ẩn; thêm chuỗi cần ẩn ở ô «Thêm chuỗi cần ẩn» (mỗi dòng một chuỗi).
+4. Bấm «Tải văn bản đã ẩn» (giữ định dạng .docx với tệp Word) hoặc «Sao chép».
+5. Bấm «Xóa phiên» khi xong để xoá dữ liệu khỏi trang.
+
+Bản Windows (AnDanhTool.zip) vẫn có tại trang Tool/AnDanh/index.html cho máy không có trình duyệt mới.
+
+================================================
+LƯU Ý CHUNG
+================================================
+- Kết quả xử lý tự động cần được kiểm tra lại trước khi sử dụng.
+- Không dùng cho tài liệu thuộc bí mật nhà nước.
+- Góp ý, báo lỗi: 0939103666 · Email: mrphuc2009@gmail.com.

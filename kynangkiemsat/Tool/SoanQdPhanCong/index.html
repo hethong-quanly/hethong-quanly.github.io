@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="../../theme.js" data-knks-theme></script>
+<link rel="stylesheet" href="../../theme-tool.css" />
+
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soạn QĐ phân công KSV — Kỹ năng Kiểm sát</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#5da9d9; --sky-dark:#1e5a8a; --plum-dark:#5a1f30; --bronze:#c9952e; --bronze-light:#e8c675;
+      --navy:#0c2340; --paper:#fbf8f1; --ink:#1c2128; --muted:#5e6772; --line:#d9d2c5; --ok:#1f6b4a; --teal:#0d9488;
+      --bg:#eef7f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Be Vietnam Pro",Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    button:not(:disabled) { cursor:pointer; }
+    .hdr {
+      background: linear-gradient(135deg, var(--sky-dark), var(--plum-dark));
+      border-bottom: 3px solid var(--bronze); color:#fff;
+      padding: 14px 20px; display:flex; align-items:center; gap:12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .hdr-icon {
+      width:44px; height:44px; border-radius:12px; flex-shrink:0;
+      background: linear-gradient(135deg, var(--bronze), #e8a830);
+      display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;
+    }
+    .hdr h1 { margin:0; font-size:clamp(16px,2.4vw,22px); font-weight:800; }
+    .hdr h1 span { color: var(--bronze-light); }
+    .hdr p { margin:2px 0 0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.72); font-weight:600; }
+    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 56px; }
+    .kicker { font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--teal); text-transform:uppercase; }
+    .muted { color:var(--muted); font-size:13px; line-height:1.55; }
+    .card { background:#fff; border:1px solid rgba(203,213,225,.5); border-radius:16px; padding:16px; margin-top:14px; box-shadow:0 4px 20px -4px rgba(148,163,184,.12); }
+    .grid { display:grid; gap:8px; }
+    @media (min-width:720px) { .g2 { grid-template-columns:1fr 1fr; } }
+    .khau { border:1px solid #e2e8f0; background:#f8fafc; border-radius:12px; padding:12px; text-align:left; font:inherit; min-height:72px; }
+    .khau.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .khau small { display:block; opacity:.75; margin-top:4px; font-size:11px; }
+    label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:8px 0 4px; }
+    input, textarea, select { width:100%; min-height:42px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; font-size:14px; background:#f8fafc; }
+    textarea { min-height:132px; font-family:"Times New Roman",serif; line-height:1.5; }
+    .drop { border:2px dashed #cbd5e1; border-radius:14px; padding:8px; transition:border-color .2s, background .2s; }
+    .drop.on { border-color:var(--teal); background:#f0fdfa; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; padding:0 14px; border-radius:10px; border:1px solid transparent; font:inherit; font-weight:700; font-size:13px; }
+    .btn-primary { background:var(--navy); color:#fff; }
+    .btn-ghost { background:#fff; border-color:var(--line); }
+    .preview { white-space:pre-wrap; font-family:"Times New Roman",serif; font-size:13.5px; line-height:1.5; max-height:480px; overflow:auto; background:var(--paper); padding:16px; border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+    .ok { color:var(--ok); font-size:12px; font-weight:600; }
+    .note { background:#fff8e1; border:1px solid #ffe082; border-radius:12px; padding:12px 14px; font-size:13px; color:#6d4c00; line-height:1.55; margin-top:12px; }
+    .foot { text-align:center; margin-top:18px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">QĐ</div>
+    <div>
+      <h1 data-i18n-html="soanqd.h1.html">Soạn <span>Quyết định phân công KSV</span></h1>
+      <p data-i18n="common.runsBrowser">Chạy trên trình duyệt</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="muted" data-i18n="soanqd.lead">Dán, kéo thả hoặc tải Thông báo thụ lý / Quyết định thi hành án (kể cả chữ đã OCR từ bản scan). Công cụ trích trường, soạn QĐ phân công KSV (Mẫu 71/HS — Thông tư 03/2026/TT-VKSTC) và dòng sổ quản lý. Kiểm sát viên rà soát trước khi trình Viện trưởng ký.</p>
+    <div id="app"></div>
+    <p class="foot" data-i18n="soanqd.foot">Mẫu 71/HS — Thông tư 03/2026/TT-VKSTC · Công cụ hỗ trợ soạn thảo, không thay thế việc kiểm tra của lãnh đạo Viện.</p>
+  </div>
+  <!-- Trang độc lập dùng chung module với các trang kỹ năng (Tool/KiemSat*/ #troly, #soanqd) -->
+  <script src="../../static/js/knks-linh-vuc.js"></script>
+  <script src="../../static/js/tro-ly-ao.js"></script>
+  <script src="../../static/js/soan-qd-phan-cong.js"></script>
+  <script>KNKS.mountSoanQd(document.getElementById("app"), "tong-hop");</script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="../../theme.js" data-knks-theme></script>
+<link rel="stylesheet" href="../../theme-tool.css" />
+
+    <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương pháp tính án phí, lệ phí và phí THADS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f7f6; color: #333; }
+        .header { background-color: #0056b3; color: white; padding: 25px; text-align: center; border-bottom: 5px solid #d4af37; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { width: 120px; margin-bottom: 10px; }
+        fieldset { border: 2px solid #0056b3; padding: 20px; border-radius: 10px; margin-bottom: 25px; }
+        legend { color: #0056b3; font-weight: bold; font-size: 1.2em; padding: 0 10px; }
+        button { background-color: #0056b3; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; }
+        button:hover { background-color: #004494; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background-color: #e9ecef; }
+        .category { background-color: #0056b3; color: white; text-align: center; font-weight: bold; }
+        .category td { background-color: #0056b3; color: white; text-align: center; font-weight: bold; }
+        .sub-category { background-color: #d4edda; font-weight: bold; }
+        .stt-col { width: 40px; text-align: center; }
+        .stt-sub { width: 30px; text-align: center; color: #666; }
+        footer { margin-top: 40px; padding: 20px; text-align: center; border-top: 2px solid #0056b3; color: #555; font-size: 14px; }
+        .receipt { background-color: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 5px solid #0056b3; margin-top: 20px; }
+        .note { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; }
+        .banner { background: #f4f7fb; border: 1px solid #d5e3f5; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+        .banner ul { margin: 8px 0 0; padding-left: 18px; }
+        .src { font-size: 13px; line-height: 1.6; }
+        .src a { color: #0056b3; }
+        fieldset.sec-thads { border-color: #0b6b4a; }
+        fieldset.sec-thads legend { color: #0b6b4a; }
+        fieldset.sec-cptt { border-color: #8a5a00; }
+        fieldset.sec-cptt legend { color: #8a5a00; }
+        label.f { display: block; font-weight: 600; font-size: 14px; margin: 10px 0 4px; }
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+        select, input[type="number"], input[type="text"] { padding: 10px; width: 100%; margin-bottom: 8px; box-sizing: border-box; }
+        .checkbox-label { display: block; margin-bottom: 15px; font-size: 14px; color: #333; }
+        .checkbox-label input { width: auto; margin-right: 8px; }
+        details { margin-top: 10px; border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #f8f9fa; }
+        summary { cursor: pointer; font-weight: bold; color: #0056b3; font-size: 15px; }
+        details div { margin-top: 15px; font-size: 14px; line-height: 1.7; text-align: justify; }
+        details p { margin: 8px 0; }
+        details .indent { margin-left: 20px; }
+        details .indent2 { margin-left: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="../../static/logo_moi.png" alt="Logo Ngành" class="logo">
+        <h1 data-i18n="anphi.h1">Phương pháp tính án phí, lệ phí và phí THADS</h1>
+        <p>Công cụ hỗ trợ nghiệp vụ Kiểm sát - Bản quyền nội bộ</p>
+    </div>
+
+    <div class="container">
+        <div class="banner">
+            <strong data-i18n="anphi.lead">Ba khoản khác nhau, không cộng vào nhau.</strong>
+            <ul>
+                <li data-i18n-html="anphi.lead.court">Án phí, lệ phí Tòa án — Nghị quyết số 326/2016/UBTVQH14 ngày 30/12/2016 của Ủy ban Thường vụ Quốc hội, hiệu lực 01/01/2017. Trang thuộc tính Công báo không ghi văn bản sửa đổi, bổ sung hoặc thay thế. <a href="https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-326-2016-ubtvqh14-22191.htm" target="_blank" rel="noopener">Công báo</a>.</li>
+                <li data-i18n-html="anphi.lead.thads">Phí thi hành án dân sự — Thông tư số 72/2026/TT-BTC ngày 23/6/2026 của Bộ Tài chính, hiệu lực 01/7/2026, làm hết hiệu lực Thông tư 216/2016/TT-BTC và Thông tư 74/2019/TT-BTC kể từ ngày 01/7/2026 (khoản 2 Điều 8). Đây không phải án phí Tòa án. <a href="https://vanban.chinhphu.vn/?docid=218623&amp;pageid=27160" target="_blank" rel="noopener">Cổng Chính phủ</a> · <a href="https://congbao.chinhphu.vn/van-ban/thong-tu-so-72-2026-tt-btc-469864.htm" target="_blank" rel="noopener">Công báo</a>.</li>
+                <li data-i18n-html="anphi.lead.cptt">Chi phí tố tụng — Pháp lệnh Chi phí tố tụng, hợp nhất tại Văn bản hợp nhất số 150/VBHN-VPQH ngày 05/9/2025; sau đó sửa bởi Pháp lệnh số 04/2026/UBTVQH16 (thông qua 15/7/2026, hiệu lực 01/8/2026) và hợp nhất lại tại Văn bản hợp nhất số 121/2026/VBHN-PL-VPQH ngày 04/8/2026. Nghị định số 204/2025/NĐ-CP ngày 11/7/2025 quy định thủ tục lập dự toán, thanh toán kinh phí, không ấn định mức án phí hay phí thi hành án. <a href="https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-150-vbhn-vpqh-46197.htm" target="_blank" rel="noopener">150/VBHN-VPQH</a> · <a href="https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-121-2026-vbhn-pl-vpqh-470218/67474.htm" target="_blank" rel="noopener">121/2026/VBHN-PL-VPQH</a> · <a href="https://vanban.chinhphu.vn/?docid=214546&amp;pageid=27160" target="_blank" rel="noopener">Nghị định 204/2025/NĐ-CP</a>.</li>
+            </ul>
+        </div>
+
+        <h2 id="an-phi" data-i18n="anphi.sec.court">1. Án phí và lệ phí Tòa án</h2>
+        <fieldset>
+            <legend data-i18n="anphi.legend">Tính án phí Tòa án có giá ngạch</legend>
+            <form onsubmit="tinhAnPhi(event)">
+                <select id="loai_phi" style="padding: 10px; width: 100%; margin-bottom: 15px;">
+                    <option value="ds_co_gia_ngach">Án phí dân sự sơ thẩm</option>
+                    <option value="kdtm_co_gia_ngach">Án phí KDTM sơ thẩm</option>
+                    <option value="lao_dong_co_gia_ngach">Án phí Lao động sơ thẩm</option>
+                </select>
+                <input type="number" id="gia_tri" placeholder="Nhập số tiền (VNĐ)..." required style="padding: 10px; width: 100%; margin-bottom: 15px; box-sizing: border-box;">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="giam_50" value="on">
+                    <strong>Thuận tình ly hôn / Hòa giải thành trước khi mở phiên tòa</strong> (chỉ chịu 50% án phí – Điều 27 NQ 326/2016)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="rut_gon" value="on">
+                    <strong data-i18n="anphi.rutgon">Thủ tục rút gọn</strong>
+                    <span data-i18n="anphi.rutgon.note">— mức án phí bằng 50% mục A danh mục (khoản 2 Điều 6). Không tự gộp với ô Điều 27: nếu tích cả hai, công cụ lấy 50% biểu rồi mới tính phần 50% Điều 27.</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="tam_ung" value="on">
+                    <strong data-i18n="anphi.tamung">Tính thêm tạm ứng án phí sơ thẩm có giá ngạch</strong>
+                    <span data-i18n="anphi.tamung.note">— khoản 2 Điều 7: 50% án phí biểu, không thấp hơn án phí không có giá ngạch. Nếu đồng thời rút gọn: khoản 4 Điều 7 lấy 50% của mức tạm ứng khoản 2, không nhân thêm 50% của khoản 2 Điều 6 vào cùng một bước.</span>
+                </label>
+                <button type="submit">Tính toán ngay</button>
+            </form>
+
+            <div id="receiptBlock" class="receipt" style="display: none;">
+                <h4 style="color: #0056b3;">Biên lai tính phí chi tiết</h4>
+                <p><strong>Giá trị tranh chấp:</strong> <span id="receipt_gia_tri"></span> VNĐ</p>
+                <p><strong>Công thức áp dụng:</strong> <span id="receipt_cong_thuc"></span></p>
+                <p><strong>Án phí gốc:</strong> <span id="receipt_ket_qua_goc"></span> VNĐ</p>
+                <p id="receipt_rutgon_row" style="color: #8a5a00; display: none;"><strong data-i18n="anphi.rutgon.row">50% mức án phí vì thủ tục rút gọn (khoản 2 Điều 6):</strong> <span id="receipt_rutgon"></span> VNĐ</p>
+                <p id="receipt_giam_row" style="color: #d9534f; display: none;"><strong>Giảm 50% (Điều 27 NQ 326/2016):</strong> -<span id="receipt_so_giam"></span> VNĐ</p>
+                <hr>
+                <h3 style="color: #d9534f;">Tổng án phí phải nộp: <span id="receipt_ket_qua"></span> VNĐ</h3>
+                <p id="receipt_tamung_row" style="display: none;"><strong data-i18n="anphi.tamung.row">Tạm ứng án phí sơ thẩm:</strong> <span id="receipt_tamung"></span> VNĐ. <span id="receipt_tamung_note"></span></p>
+                <p style="font-size: 0.8em; color: #666;">* Áp dụng theo Nghị quyết 326/2016/UBTVQH14</p>
+            </div>
+        </fieldset>
+
+        <h2 id="phi-thads" data-i18n="anphi.sec.thads">2. Phí thi hành án dân sự</h2>
+        <p class="src" data-i18n-html="anphi.thads.lead">Không phải án phí Tòa án. Mức thu theo khoản 1 Điều 5 Thông tư số 72/2026/TT-BTC, tính trên số tiền, giá trị tài sản <strong>thực nhận</strong>. Thông tư không ấn định con số lương tối thiểu vùng: phải nhập mức lương tối thiểu tháng theo vùng nơi cơ quan thi hành án dân sự có trụ sở. Thông tư không quy định cách làm tròn; số hiển thị là kết quả công thức làm tròn đến đồng.</p>
+        <fieldset class="sec-thads">
+            <legend data-i18n="anphi.thads.legend">Tính phí thi hành án dân sự</legend>
+            <form onsubmit="tinhPhiThads(event)">
+                <label class="f" data-i18n="anphi.thads.base">Căn cứ xác định số tiền đưa vào biểu</label>
+                <select id="thads_base">
+                    <option value="k1" data-i18n="anphi.thads.base.k1">Khoản 1 Điều 5 — số tiền, giá trị tài sản thực nhận của người nộp phí</option>
+                    <option value="k2" data-i18n="anphi.thads.base.k2">Khoản 2 Điều 5 — phần thực nhận trong vụ chia tài sản, thừa kế, ly hôn, vừa quyền vừa nghĩa vụ</option>
+                    <option value="k3" data-i18n="anphi.thads.base.k3">Khoản 3 Điều 5 — toàn bộ số thực nhận của tất cả người được nhận chung</option>
+                </select>
+                <div class="grid2">
+                    <div>
+                        <label class="f" data-i18n="anphi.thads.amount">Số tiền, giá trị tài sản thực nhận (đồng)</label>
+                        <input type="number" id="thads_amount" min="0" step="1" required data-i18n-placeholder="anphi.thads.amount.ph" placeholder="Nhập số tiền thực nhận">
+                    </div>
+                    <div>
+                        <label class="f" data-i18n="anphi.thads.wage">Lương tối thiểu tháng theo vùng (đồng)</label>
+                        <input type="number" id="thads_wage" min="1" step="1" required data-i18n-placeholder="anphi.thads.wage.ph" placeholder="Mức nơi cơ quan thi hành án có trụ sở">
+                    </div>
+                </div>
+                <label class="f" data-i18n="anphi.thads.coef">Hệ số so với mức khoản 1</label>
+                <select id="thads_coef">
+                    <option value="full" data-i18n="anphi.thads.coef.full">100% mức khoản 1 (kể cả khoản 6 Điều 5: hết hạn tự nguyện và đã thu hoặc đã cưỡng chế)</option>
+                    <option value="one-third" data-i18n="anphi.thads.coef.third">1/3 mức khoản 1 — tự giao nhận, chưa ra hoặc chưa thực hiện quyết định cưỡng chế (khoản 4 Điều 5)</option>
+                    <option value="stop-before" data-i18n="anphi.thads.coef.stop0">Không thu — đình chỉ trước quyết định cưỡng chế (điểm a khoản 5 Điều 5)</option>
+                    <option value="stop-after" data-i18n="anphi.thads.coef.stop3">1/3 mức khoản 1 — đình chỉ sau quyết định cưỡng chế (điểm b khoản 5 Điều 5)</option>
+                </select>
+                <label class="f" data-i18n="anphi.thads.exempt">Không chịu phí hoặc được miễn</label>
+                <select id="thads_exempt">
+                    <option value="" data-i18n="anphi.thads.exempt.none">Không chọn — vẫn xét khoản 4 Điều 3 theo số tiền và lương vùng</option>
+                    <option value="d3-1" data-i18n="anphi.thads.ex.1">Khoản 1 Điều 3 — cấp dưỡng, bồi thường tính mạng, sức khỏe, danh dự, nhân phẩm, tinh thần, lương, trợ cấp, bảo hiểm xã hội</option>
+                    <option value="d3-2" data-i18n="anphi.thads.ex.2">Khoản 2 Điều 3 — kinh phí chính sách xã hội không vì mục đích kinh doanh</option>
+                    <option value="d3-3" data-i18n="anphi.thads.ex.3">Khoản 3 Điều 3 — hiện vật chỉ có ý nghĩa tinh thần, gắn với nhân thân</option>
+                    <option value="d3-5" data-i18n="anphi.thads.ex.5">Khoản 5 Điều 3 — thu hồi nợ vay cho Ngân hàng Chính sách xã hội đối với người nghèo, đối tượng chính sách</option>
+                    <option value="d3-6" data-i18n="anphi.thads.ex.6">Khoản 6 Điều 3 — trả lại khi Thủ trưởng cơ quan thi hành án chủ động ra quyết định theo điểm b khoản 2 Điều 33 Luật 106/2025/QH15</option>
+                    <option value="d3-7" data-i18n="anphi.thads.ex.7">Khoản 7 Điều 3 — thu được trước quyết định thi hành án hoặc thi hành trong thời hạn tự nguyện (khoản 1 Điều 36 Luật 106/2025/QH15)</option>
+                    <option value="d3-8" data-i18n="anphi.thads.ex.8">Khoản 8 Điều 3 — hình phạt tiền, tịch thu, án phí, lệ phí tòa án, sung quỹ, truy thu thuế và khoản nộp ngân sách nhà nước</option>
+                    <option value="d3-9" data-i18n="anphi.thads.ex.9">Khoản 9 Điều 3 — tiền, tài sản do Quản tài viên, doanh nghiệp quản lý, thanh lý thu được mà Chấp hành viên không ra quyết định cưỡng chế</option>
+                    <option value="d6a" data-i18n="anphi.thads.ex.6a">Miễn — điểm a khoản 1 Điều 6: người có công với cách mạng</option>
+                    <option value="d6b" data-i18n="anphi.thads.ex.6b">Miễn — điểm b khoản 1 Điều 6: hộ nghèo, hộ cận nghèo, người cao tuổi, người khuyết tật, bệnh dài ngày, đồng bào dân tộc thiểu số ở xã đặc biệt khó khăn</option>
+                </select>
+                <label class="f" data-i18n="anphi.thads.cut">Giảm phí (khoản 2 Điều 6) — chọn một trường hợp, không cộng các tỷ lệ</label>
+                <select id="thads_cut">
+                    <option value="0" data-i18n="anphi.thads.cut.0">Không giảm</option>
+                    <option value="80" data-i18n="anphi.thads.cut.80">Giảm 80% — điểm a khoản 2 Điều 6 (đã có quyết định chưa có điều kiện theo khoản 1 Điều 38 Luật 106/2025/QH15, sau xử lý được tài sản theo xác minh của người được thi hành án)</option>
+                    <option value="30" data-i18n="anphi.thads.cut.30">Giảm 30% — điểm b khoản 2 Điều 6 (xử lý được tài sản theo xác minh khi yêu cầu, không phải cưỡng chế có huy động lực lượng; không áp dụng cho tiền, tài sản đã được xác định trong bản án, quyết định)</option>
+                    <option value="20" data-i18n="anphi.thads.cut.20">Giảm 20% — điểm c khoản 2 Điều 6 (cùng trường hợp điểm b nhưng phải cưỡng chế có huy động lực lượng)</option>
+                </select>
+                <label class="f" data-i18n="anphi.thads.paid">Phí đã nộp các lần trước (đồng), nếu giao nhiều lần — khoản 3 Điều 7</label>
+                <input type="number" id="thads_paid" min="0" step="1" value="0">
+                <button type="submit" data-i18n="anphi.thads.btn">Tính phí thi hành án</button>
+            </form>
+            <div id="thadsReceipt" class="receipt" style="display:none; border-left-color:#0b6b4a;">
+                <h4 style="color:#0b6b4a;" data-i18n="anphi.thads.out">Kết quả phí thi hành án dân sự</h4>
+                <p id="thads_lines"></p>
+            </div>
+            <details>
+                <summary data-i18n="anphi.thads.sum">Biểu khoản 1 Điều 5 và các hệ số (bấm để xem)</summary>
+                <div>
+                    <p data-i18n="anphi.thads.t1">Từ trên 01 lần lương tối thiểu tháng theo vùng đến 5.000.000.000 đồng: 3% số thực nhận (điểm a).</p>
+                    <p data-i18n="anphi.thads.t2">Từ trên 5.000.000.000 đồng đến 7.000.000.000 đồng: 150.000.000 đồng + 2% phần vượt 5.000.000.000 đồng (điểm b).</p>
+                    <p data-i18n="anphi.thads.t3">Từ trên 7.000.000.000 đồng đến 10.000.000.000 đồng: 190.000.000 đồng + 1% phần vượt 7.000.000.000 đồng (điểm c).</p>
+                    <p data-i18n="anphi.thads.t4">Từ trên 10.000.000.000 đồng đến 15.000.000.000 đồng: 220.000.000 đồng + 0,5% phần vượt 10.000.000.000 đồng (điểm d).</p>
+                    <p data-i18n="anphi.thads.t5">Trên 15.000.000.000 đồng: 245.000.000 đồng + 0,01% phần vượt 15.000.000.000 đồng (điểm đ).</p>
+                    <p data-i18n="anphi.thads.t6">Không vượt quá 01 lần lương vùng: không chịu phí (khoản 4 Điều 3). Khoản 4 Điều 7: từng lần không vượt quá 01 lần lương nhưng tổng lũy kế lớn hơn thì thu trên tổng theo Điều 5 — hãy nhập tổng thực nhận đến thời điểm tính và số phí đã nộp.</p>
+                </div>
+            </details>
+        </fieldset>
+
+        <h2 id="chi-phi-to-tung" data-i18n="anphi.sec.cptt">3. Chi phí tố tụng</h2>
+        <p class="src" data-i18n-html="anphi.cptt.lead">Pháp lệnh không tính án phí (khoản 2 Điều 1). Chỉ những mức trong Danh mục kèm Pháp lệnh số 05/2024/UBTVQH15 là công thức theo người và ngày. Mức này giống nhau trong Văn bản hợp nhất 150/VBHN-VPQH và Văn bản hợp nhất 121/2026/VBHN-PL-VPQH. Pháp lệnh 04/2026/UBTVQH16 không sửa các mức đó. Đi lại, thuê phòng, lưu trú, dịch vụ, định giá, giám định, ủy thác tư pháp ra nước ngoài căn cứ hóa đơn, hợp đồng hoặc văn bản khác — Pháp lệnh không đưa công thức số.</p>
+        <fieldset class="sec-cptt">
+            <legend data-i18n="anphi.cptt.legend">Mức thù lao, phụ cấp có trong Danh mục</legend>
+            <form onsubmit="tinhChiPhiToTung(event)">
+                <label class="f" data-i18n="anphi.cptt.kind">Khoản trong Danh mục</label>
+                <select id="cptt_kind">
+                    <option value="200000|1" data-i18n="anphi.cptt.k1">Mục 1 — thù lao người được mời xem xét, thẩm định tại chỗ hoặc xem xét tại chỗ: 200.000 đồng/người/ngày</option>
+                    <option value="900000|2" data-i18n="anphi.cptt.k2">Mục 2 — phụ cấp xét xử Hội thẩm: 900.000 đồng/người/ngày</option>
+                    <option value="700000|3" data-i18n="anphi.cptt.k3">Mục 3 — thù lao bào chữa viên nhân dân: 700.000 đồng/người/ngày</option>
+                    <option value="200000|4" data-i18n="anphi.cptt.k4">Mục 4 — thù lao người làm chứng, người chứng kiến: 200.000 đồng/người/ngày</option>
+                    <option value="200000|5" data-i18n="anphi.cptt.k5">Mục 5 — thù lao tham gia phiên tòa, phiên họp: 200.000 đồng/người/ngày</option>
+                </select>
+                <div class="grid2">
+                    <div>
+                        <label class="f" data-i18n="anphi.cptt.people">Số người</label>
+                        <input type="number" id="cptt_people" min="1" step="1" value="1" required>
+                    </div>
+                    <div>
+                        <label class="f" data-i18n="anphi.cptt.days">Số ngày</label>
+                        <input type="number" id="cptt_days" min="1" step="1" value="1" required>
+                    </div>
+                </div>
+                <button type="submit" data-i18n="anphi.cptt.btn">Tính mức thù lao</button>
+            </form>
+            <div id="cpttReceipt" class="receipt" style="display:none; border-left-color:#8a5a00;"></div>
+
+            <h3 data-i18n="anphi.cptt.cap.h" style="margin-top:22px;">Trần mức giảm — Điều 12</h3>
+            <p class="src" data-i18n="anphi.cptt.cap.lead">Người thuộc khoản 1 Điều 8 được giảm tiền tạm ứng và chi phí xem xét, thẩm định tại chỗ, giám định, nhưng mức giảm không vượt quá 50% số họ phải nộp. Điều 12 không ấn định đúng 50%. Chỉ áp dụng khi đủ điều kiện Điều 6 (cơ quan, đơn vị công lập đối với xem xét, thẩm định tại chỗ; tổ chức giám định tư pháp công lập theo điểm b khoản 1 Điều 6).</p>
+            <form onsubmit="tinhTranGiam(event)">
+                <label class="f" data-i18n="anphi.cptt.cap.in">Số tiền tạm ứng hoặc chi phí người đó phải nộp (đồng)</label>
+                <input type="number" id="cptt_cap" min="0" step="1" required data-i18n-placeholder="anphi.cptt.cap.ph" placeholder="Số đã xác định theo hồ sơ, không phải mức Danh mục">
+                <button type="submit" data-i18n="anphi.cptt.cap.btn">Tính trần giảm 50%</button>
+            </form>
+            <div id="capReceipt" class="receipt" style="display:none; border-left-color:#8a5a00;"></div>
+
+            <h3 data-i18n="anphi.cptt.adv.h" style="margin-top:22px;">Tạm ứng và số phải thanh toán — Nghị định 204/2025/NĐ-CP</h3>
+            <p class="src" data-i18n="anphi.cptt.adv.lead">Nghị định không có biểu mức. Mức tạm ứng tối đa không vượt quá chi phí mà Hội đồng định giá hoặc tổ chức, cá nhân giám định đã tính trong hồ sơ (khoản 3 Điều 5; điểm c khoản 3 Điều 6). Nếu tạm ứng thấp hơn chi phí thì thanh toán phần thiếu; nếu tạm ứng cao hơn thì hoàn phần chênh trong tối đa 02 ngày làm việc kể từ ngày gửi hồ sơ thanh toán.</p>
+            <form onsubmit="tinhTamUng(event)">
+                <label class="f" data-i18n="anphi.cptt.adv.kind">Việc được tạm ứng</label>
+                <select id="cptt_adv_kind">
+                    <option value="dg" data-i18n="anphi.cptt.adv.dg">Định giá tài sản — Điều 5 Nghị định 204/2025/NĐ-CP</option>
+                    <option value="gd" data-i18n="anphi.cptt.adv.gd">Giám định — Điều 6 Nghị định 204/2025/NĐ-CP</option>
+                </select>
+                <div class="grid2">
+                    <div>
+                        <label class="f" data-i18n="anphi.cptt.adv.est">Chi phí đã tính trong hồ sơ tạm ứng (đồng)</label>
+                        <input type="number" id="cptt_est" min="0" step="1" required>
+                    </div>
+                    <div>
+                        <label class="f" data-i18n="anphi.cptt.adv.paid">Số đã tạm ứng (đồng)</label>
+                        <input type="number" id="cptt_adv_paid" min="0" step="1" value="0" required>
+                    </div>
+                </div>
+                <label class="f" data-i18n="anphi.cptt.adv.actual">Chi phí thực tế khi thanh toán (đồng). Để trống nếu chỉ xét trần tạm ứng.</label>
+                <input type="number" id="cptt_actual" min="0" step="1" placeholder="">
+                <button type="submit" data-i18n="anphi.cptt.adv.btn">Đối chiếu tạm ứng</button>
+            </form>
+            <div id="advReceipt" class="receipt" style="display:none; border-left-color:#8a5a00;"></div>
+            <details>
+                <summary data-i18n="anphi.cptt.time.sum">Thời hạn thủ tục trong Nghị định 204/2025/NĐ-CP (không phải công thức tiền)</summary>
+                <div>
+                    <p data-i18n="anphi.cptt.time.1">Hồ sơ thanh toán chưa đủ: thông báo trong 03 ngày kể từ ngày nhận hồ sơ; thanh toán trong 10 ngày kể từ ngày nhận hồ sơ đầy đủ, hợp lệ (khoản 3 Điều 4; khoản 6 Điều 5; khoản 6 Điều 6; khoản 3 Điều 7; điểm c khoản 2 Điều 8; khoản 3 Điều 9; khoản 3 Điều 11).</p>
+                    <p data-i18n="anphi.cptt.time.2">Hồ sơ đề nghị tạm ứng định giá: gửi trong 05 ngày làm việc kể từ ngày nhận yêu cầu định giá (khoản 1 Điều 5). Tạm ứng trong 10 ngày kể từ ngày nhận đủ hồ sơ (khoản 3 Điều 5).</p>
+                    <p data-i18n="anphi.cptt.time.3">Giám định hình sự: tổ chức, cá nhân gửi hồ sơ tạm ứng trong 05 ngày làm việc kể từ ngày nhận quyết định trưng cầu (điểm b khoản 1 Điều 6). Hồ sơ thanh toán định giá hoặc giám định: gửi trong 10 ngày kể từ ngày có kết quả (khoản 4 Điều 5; khoản 4 Điều 6).</p>
+                    <p data-i18n="anphi.cptt.time.4">Hội thẩm gửi hồ sơ thanh toán trong 10 ngày kể từ ngày kết thúc phiên tòa (khoản 1 Điều 7). Nghị định có hiệu lực kể từ ngày ký 11/7/2025 và chấm dứt hiệu lực Nghị định 81/2014/NĐ-CP (Điều 12).</p>
+                </div>
+            </details>
+        </fieldset>
+
+        <h2>Bảng Tra cứu đầy đủ (Nghị quyết 326)</h2>
+        <p class="note">(Ban hành kèm theo Nghị quyết số 326/2016/UBTVQH14 ngày 30 tháng 12 năm 2016)</p>
+
+        <table>
+            <tr><th class="stt-col">Stt</th><th>Tên án phí</th><th>Mức thu</th></tr>
+
+            <tr class="category"><td colspan="3">A. DANH MỤC ÁN PHÍ</td></tr>
+
+            <tr class="category"><td colspan="3">I. ÁN PHÍ HÌNH SỰ</td></tr>
+            <tr><td>1</td><td>Án phí hình sự sơ thẩm</td><td>200.000 đồng</td></tr>
+            <tr><td>2</td><td>Án phí hình sự phúc thẩm</td><td>200.000 đồng</td></tr>
+
+            <tr class="category"><td colspan="3">II. ÁN PHÍ DÂN SỰ</td></tr>
+
+            <tr><td>1</td><td><strong>Án phí dân sự sơ thẩm</strong></td><td></td></tr>
+
+            <tr><td>1.1</td><td>Đối với tranh chấp về dân sự, hôn nhân và gia đình, lao động không có giá ngạch</td><td>300.000 đồng</td></tr>
+            <tr><td>1.2</td><td>Đối với tranh chấp về kinh doanh, thương mại không có giá ngạch</td><td>3.000.000 đồng</td></tr>
+
+            <tr><td>1.3</td><td><strong>Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch</strong></td><td></td></tr>
+            <tr><td>a</td><td>Từ 6.000.000 đồng trở xuống</td><td>300.000 đồng</td></tr>
+            <tr><td>b</td><td>Từ trên 6.000.000 đồng đến 400.000.000 đồng</td><td>5% giá trị tài sản có tranh chấp</td></tr>
+            <tr><td>c</td><td>Từ trên 400.000.000 đồng đến 800.000.000 đồng</td><td>20.000.000 đồng + 4% của phần giá trị tài sản có tranh chấp vượt quá 400.000.000 đồng</td></tr>
+            <tr><td>d</td><td>Từ trên 800.000.000 đồng đến 2.000.000.000 đồng</td><td>36.000.000 đồng + 3% của phần giá trị tài sản có tranh chấp vượt 800.000.000 đồng</td></tr>
+            <tr><td>đ</td><td>Từ trên 2.000.000.000 đồng đến 4.000.000.000 đồng</td><td>72.000.000 đồng + 2% của phần giá trị tài sản có tranh chấp vượt 2.000.000.000 đồng</td></tr>
+            <tr><td>e</td><td>Từ trên 4.000.000.000 đồng</td><td>112.000.000 đồng + 0,1% của phần giá trị tài sản tranh chấp vượt 4.000.000.000 đồng</td></tr>
+
+            <tr><td>1.4</td><td><strong>Đối với tranh chấp về kinh doanh, thương mại có giá ngạch</strong></td><td></td></tr>
+            <tr><td>a</td><td>Từ 60.000.000 đồng trở xuống</td><td>3.000.000 đồng</td></tr>
+            <tr><td>b</td><td>Từ trên 60.000.000 đồng đến 400.000.000 đồng</td><td>5% của giá trị tranh chấp</td></tr>
+            <tr><td>c</td><td>Từ trên 400.000.000 đồng đến 800.000.000 đồng</td><td>20.000.000 đồng + 4% của phần giá trị tranh chấp vượt quá 400.000.000 đồng</td></tr>
+            <tr><td>d</td><td>Từ trên 800.000.000 đồng đến 2.000.000.000 đồng</td><td>36.000.000 đồng + 3% của phần giá trị tranh chấp vượt quá 800.000.000 đồng</td></tr>
+            <tr><td>đ</td><td>Từ trên 2.000.000.000 đồng đến 4.000.000.000 đồng</td><td>72.000.000 đồng + 2% của phần giá trị tranh chấp vượt 2.000.000.000 đồng</td></tr>
+            <tr><td>e</td><td>Từ trên 4.000.000.000 đồng</td><td>112.000.000 đồng + 0,1% của phần giá trị tranh chấp vượt 4.000.000.000 đồng</td></tr>
+
+            <tr><td>1.5</td><td><strong>Đối với tranh chấp về lao động có giá ngạch</strong></td><td></td></tr>
+            <tr><td>a</td><td>Từ 6.000.000 đồng trở xuống</td><td>300.000 đồng</td></tr>
+            <tr><td>b</td><td>Từ trên 6.000.000 đồng đến 400.000.000 đồng</td><td>3% giá trị tranh chấp, nhưng không thấp hơn 300.000 đồng</td></tr>
+            <tr><td>c</td><td>Từ trên 400.000.000 đồng đến 2.000.000.000 đồng</td><td>12.000.000 đồng + 2% của phần giá trị có tranh chấp vượt quá 400.000.000 đồng</td></tr>
+            <tr><td>d</td><td>Từ trên 2.000.000.000 đồng</td><td>44.000.000 đồng + 0,1% của phần giá trị có tranh chấp vượt 2.000.000.000 đồng</td></tr>
+
+            <tr><td>2</td><td><strong>Án phí dân sự phúc thẩm</strong></td><td></td></tr>
+            <tr><td>2.1</td><td>Đối với tranh chấp về dân sự, hôn nhân và gia đình, lao động</td><td>300.000 đồng</td></tr>
+            <tr><td>2.2</td><td>Đối với tranh chấp về kinh doanh, thương mại</td><td>2.000.000 đồng</td></tr>
+
+            <tr class="category"><td colspan="3">III. ÁN PHÍ HÀNH CHÍNH</td></tr>
+            <tr><td>1</td><td>Án phí hành chính sơ thẩm</td><td>300.000 đồng</td></tr>
+            <tr><td>2</td><td>Án phí hành chính phúc thẩm</td><td>300.000 đồng</td></tr>
+
+            <tr class="category"><td colspan="3">B. DANH MỤC LỆ PHÍ TÒA ÁN</td></tr>
+
+            <tr class="category"><td colspan="3">I. LỆ PHÍ GIẢI QUYẾT VIỆC DÂN SỰ</td></tr>
+            <tr><td>1</td><td>Lệ phí sơ thẩm giải quyết yêu cầu về dân sự, hôn nhân và gia đình, kinh doanh, thương mại, lao động</td><td>300.000 đồng</td></tr>
+            <tr><td>2</td><td>Lệ phí phúc thẩm giải quyết yêu cầu về dân sự, hôn nhân và gia đình, kinh doanh, thương mại, lao động</td><td>300.000 đồng</td></tr>
+
+            <tr class="category"><td colspan="3">II. LỆ PHÍ TÒA ÁN KHÁC</td></tr>
+
+            <tr><td>1</td><td><strong>Lệ phí yêu cầu công nhận và cho thi hành tại Việt Nam bản án, quyết định của Tòa án nước ngoài; phán quyết của trọng tài nước ngoài</strong></td><td></td></tr>
+            <tr><td>a</td><td>Lệ phí công nhận và cho thi hành tại Việt Nam bản án, quyết định của Tòa án nước ngoài; phán quyết của Trọng tài nước ngoài</td><td>3.000.000 đồng</td></tr>
+            <tr><td>b</td><td>Lệ phí kháng cáo quyết định của Tòa án về việc công nhận và cho thi hành tại Việt Nam bản án, quyết định của Tòa án nước ngoài; phán quyết của Trọng tài nước ngoài</td><td>300.000 đồng</td></tr>
+
+            <tr><td>2</td><td><strong>Lệ phí giải quyết yêu cầu liên quan đến việc Trọng tài thương mại Việt Nam giải quyết tranh chấp theo quy định của pháp luật về Trọng tài thương mại</strong></td><td></td></tr>
+            <tr><td>a</td><td>Lệ phí yêu cầu Tòa án chỉ định, thay đổi trọng tài viên</td><td>300.000 đồng</td></tr>
+            <tr><td>b</td><td>Lệ phí yêu cầu Tòa án xem xét lại phán quyết của Hội đồng trọng tài về thỏa thuận trọng tài, về thẩm quyền giải quyết vụ tranh chấp của Hội đồng trọng tài; đăng ký phán quyết trọng tài vụ việc</td><td>500.000 đồng</td></tr>
+            <tr><td>c</td><td>Lệ phí yêu cầu Tòa án áp dụng, thay đổi, hủy bỏ biện pháp khẩn cấp tạm thời liên quan đến trọng tài; yêu cầu Tòa án thu thập chứng cứ, triệu tập người làm chứng</td><td>800.000 đồng</td></tr>
+            <tr><td>d</td><td>Lệ phí kháng cáo quyết định của Tòa án liên quan đến trọng tài</td><td>500.000 đồng</td></tr>
+
+            <tr><td>3</td><td>Lệ phí nộp đơn yêu cầu mở thủ tục phá sản</td><td>1.500.000 đồng</td></tr>
+            <tr><td>4</td><td>Lệ phí xét tính hợp pháp của cuộc đình công</td><td>1.500.000 đồng</td></tr>
+            <tr><td>5</td><td>Lệ phí bắt giữ tàu biển</td><td>8.000.000 đồng</td></tr>
+            <tr><td>6</td><td>Lệ phí bắt giữ tàu bay</td><td>8.000.000 đồng</td></tr>
+            <tr><td>7</td><td>Lệ phí thực hiện ủy thác tư pháp của Tòa án nước ngoài tại Việt Nam</td><td>1.000.000 đồng</td></tr>
+            <tr><td>8</td><td>Lệ phí ủy thác tư pháp ra nước ngoài</td><td>200.000 đồng</td></tr>
+            <tr><td>9</td><td>Lệ phí cấp bản sao giấy tờ, sao chụp tài liệu tại Tòa án</td><td>1.500 đồng/trang A4</td></tr>
+        </table>
+
+        <h2 style="margin-top: 30px;">Ghi chú pháp lý</h2>
+        <details>
+            <summary>📜 Điều 27 Nghị quyết 326/2016/UBTVQH14 – Nghĩa vụ chịu án phí dân sự sơ thẩm trong một số loại việc cụ thể (bấm để xem toàn văn)</summary>
+            <div>
+                <p><strong>1.</strong> Đối với tranh chấp về đòi tài sản cho mượn, cho ở nhờ thì đương sự phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch. Trường hợp ngoài tranh chấp về đòi tài sản cho mượn, cho ở nhờ, đương sự còn có tranh chấp về bồi thường thiệt hại và yêu cầu Tòa án giải quyết, thì đương sự phải chịu án phí không có giá ngạch đối với tranh chấp về đòi tài sản cho mượn, cho ở nhờ và án phí có giá ngạch đối với yêu cầu bồi thường thiệt hại.</p>
+                <p><strong>2.</strong> Đối với tranh chấp về quyền sở hữu tài sản và tranh chấp về quyền sử dụng đất thì nghĩa vụ chịu án phí dân sự sơ thẩm được xác định như sau:</p>
+                <p class="indent">a) Trường hợp tranh chấp về quyền sở hữu tài sản và tranh chấp về quyền sử dụng đất mà Tòa án không xem xét giá trị, chỉ xem xét quyền sở hữu tài sản và tranh chấp về quyền sử dụng đất của ai thì đương sự phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án không có giá ngạch;</p>
+                <p class="indent">b) Trường hợp tranh chấp về quyền sở hữu tài sản và tranh chấp về quyền sử dụng đất mà Tòa án phải xác định giá trị của tài sản hoặc xác định quyền sở hữu, quyền sử dụng đất theo phần thì đương sự phải chịu án phí dân sự sơ thẩm như trường hợp vụ án có giá ngạch đối với phần giá trị mà mình được hưởng.</p>
+                <p><strong>3.</strong> Đối với tranh chấp về hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất vô hiệu thì nghĩa vụ chịu án phí dân sự sơ thẩm được xác định như sau:</p>
+                <p class="indent">a) Trường hợp một bên yêu cầu công nhận hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất và một bên yêu cầu tuyên bố hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất vô hiệu và đều không có yêu cầu gì khác; nếu Tòa án tuyên bố hợp đồng vô hiệu thì bên yêu cầu công nhận hợp đồng phải chịu án phí như đối với trường hợp vụ án dân sự không có giá ngạch; nếu Tòa án tuyên bố công nhận hợp đồng thì bên yêu cầu tuyên bố hợp đồng vô hiệu phải chịu án phí như đối với trường hợp vụ án dân sự không có giá ngạch;</p>
+                <p class="indent">b) Trường hợp một bên yêu cầu công nhận hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất và một bên yêu cầu tuyên bố hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất vô hiệu và có yêu cầu Tòa án giải quyết hậu quả của hợp đồng vô hiệu thì ngoài việc chịu án phí không có giá ngạch được quy định tại điểm a khoản 3 Điều này, người phải thực hiện nghĩa vụ về tài sản hoặc bồi thường thiệt hại phải chịu án phí như trường hợp vụ án dân sự có giá ngạch đối với giá trị tài sản phải thực hiện nghĩa vụ.</p>
+                <p><strong>4.</strong> Trường hợp tranh chấp hợp đồng mua bán tài sản, chuyển nhượng quyền sử dụng đất, một bên yêu cầu trả lại tiền, đặt cọc và phạt cọc, một bên chấp nhận trả số tiền cọc đã nhận và không chấp nhận phạt cọc, mà Tòa án chấp nhận phạt cọc thì bên không chấp nhận phạt cọc phải chịu án phí như trường hợp vụ án dân sự có giá ngạch đối với phần phạt cọc. Trường hợp Tòa án không chấp nhận phạt cọc thì bên yêu cầu phạt cọc phải chịu án phí như trường hợp vụ án dân sự có giá ngạch đối với phần phạt cọc.</p>
+                <p><strong>5.</strong> Đối với vụ án hôn nhân và gia đình thì nghĩa vụ chịu án phí dân sự sơ thẩm được xác định như sau:</p>
+                <p class="indent">a) Nguyên đơn phải chịu án phí dân sự sơ thẩm trong vụ án ly hôn không phụ thuộc vào việc Tòa án chấp nhận hay không chấp nhận yêu cầu của nguyên đơn. Trường hợp thuận tình ly hôn thì mỗi bên đương sự phải chịu 50% mức án phí;</p>
+                <p class="indent">b) Các đương sự trong vụ án hôn nhân và gia đình có tranh chấp về việc chia tài sản chung của vợ chồng thì ngoài việc chịu án phí dân sự sơ thẩm quy định tại điểm a khoản 1 Điều 24 của Nghị quyết này, còn phải chịu án phí đối với phần tài sản có tranh chấp như đối với vụ án dân sự có giá ngạch tương ứng với giá trị phần tài sản mà họ được chia;</p>
+                <p class="indent">c) Trường hợp vợ chồng yêu cầu người khác thực hiện nghĩa vụ về tài sản mà Tòa án chấp nhận yêu cầu của vợ, chồng, thì người có nghĩa vụ về tài sản phải chịu án phí dân sự sơ thẩm đối với giá trị phân tài sản mà họ phải thực hiện; nếu họ không thỏa thuận chia được với nhau mà gộp vào tài sản chung và có yêu cầu Tòa án giải quyết thì mỗi người phải chịu án phí dân sự tương ứng với giá trị phần tài sản mà họ được chia;</p>
+                <p class="indent">d) Trường hợp đương sự tự thỏa thuận phân chia tài sản chung của vợ chồng và yêu cầu Tòa án ghi nhận trong bản án, quyết định trước khi Tòa án tiến hành hòa giải thì đương sự không phải chịu án phí dân sự sơ thẩm đối với việc phân chia tài sản chung;</p>
+                <p class="indent">đ) Trường hợp Tòa án đã tiến hành hòa giải, tại phiên hòa giải đương sự không thỏa thuận việc phân chia tài sản chung của vợ chồng nhưng đến trước khi mở phiên tòa các bên đương sự tự thỏa thuận phân chia tài sản chung của vợ, chồng và yêu cầu Tòa án ghi nhận trong bản án, quyết định thì được xem là các bên đương sự thỏa thuận được với nhau về việc giải quyết vụ án trong trường hợp Tòa án hòa giải trước khi mở phiên tòa và phải chịu 50% mức án phí dân sự sơ thẩm tương ứng với giá trị phần tài sản mà họ được chia;</p>
+                <p class="indent">e) Trường hợp các đương sự có tranh chấp về việc chia tài sản chung và nghĩa vụ về tài sản chung của vợ chồng, Tòa án tiến hành hòa giải, các đương sự thống nhất thỏa thuận được về việc phân chia một số tài sản chung và nghĩa vụ về tai sản chung, còn một số tài sản chung và nghĩa vụ về tài sản chung không thỏa thuận được thì các đương sự vẫn phải chịu án phí đối với việc chia toàn bộ tài sản chung và nghĩa vụ về tài sản chung của vợ chồng.</p>
+                <p><strong>6.</strong> Đối với vụ án liên quan đến nghĩa vụ cấp dưỡng thì nghĩa vụ chịu án phí dân sự sơ thẩm được xác định như sau:</p>
+                <p class="indent">a) Người có nghĩa vụ cấp dưỡng định kỳ hoặc một lần theo quyết định của Tòa án phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch;</p>
+                <p class="indent">b) Trường hợp các đương sự thỏa thuận được với nhau về mức cấp dưỡng và phương thức cấp dưỡng trước khi mở phiên tòa nhưng có yêu cầu Tòa án ghi nhận trong bản án, quyết định thì người có nghĩa vụ cấp dưỡng phải chịu 50% mức án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch; trường hợp tại phiên tòa mới thỏa thuận được với nhau thì người có nghĩa vụ cấp dưỡng phải chịu mức án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch;</p>
+                <p class="indent">c) Trường hợp các đương sự thỏa thuận được với nhau về phương thức cấp dưỡng (kể cả một lần), nhưng không thỏa thuận được với nhau về mức cấp dưỡng thì người có nghĩa vụ cấp dưỡng phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch;</p>
+                <p class="indent">d) Trường hợp các đương sự không thỏa thuận được với nhau về phương thức cấp dưỡng nhưng thỏa thuận được với nhau về mức cấp dưỡng thì người có nghĩa vụ cấp dưỡng phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch;</p>
+                <p class="indent">đ) Trường hợp các đương sự có tranh chấp về cấp dưỡng (tranh chấp về mức cấp dưỡng và phương thức cấp dưỡng) và Tòa án quyết định mức cấp dưỡng và phương thức cấp dưỡng định, kỳ hàng tháng thì người có nghĩa vụ cấp dưỡng phải chịu án phí dân sự sơ thẩm như đối với trường hợp vụ án dân sự không có giá ngạch.</p>
+                <p><strong>7.</strong> Đối với vụ án liên quan đến chia tài sản chung, di sản thừa kế thì nghĩa vụ chịu án phí dân sự sơ thẩm được xác định như sau:</p>
+                <p class="indent">a) Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế. Đối với phần Tòa án bác đơn yêu cầu thì người yêu cầu chia tài sản chung, di sản thừa kế không phải chịu án phí dân sự sơ thẩm. Trường hợp Tòa án xác định tài sản chung, di sản thừa kế mà đương sự yêu cầu chia không phải là tài sản của họ thì đương sự phải chịu án phí dân sự sơ thẩm không có giá ngạch;</p>
+                <p class="indent">b) Trường hợp đương sự đề nghị chia tài sản chung, chia di sản thừa kế mà cần xem xét việc thực hiện nghĩa vụ về tài sản với bên thứ ba từ tài sản chung, di sản thừa kế đó thì:</p>
+                <p class="indent2">Đương sự phải chịu án phí dân sự sơ thẩm đối với phần tài sản họ được chia sau khi trừ đi giá trị tài sản thực hiện nghĩa vụ với bên thứ ba; các đương sự phải chịu một phần án phí ngang nhau đối với phần tài sản thực hiện nghĩa vụ với bên thứ ba theo quyết định của Tòa án.</p>
+                <p class="indent2">Người thứ ba là người có quyền lợi, nghĩa vụ liên quan không có yêu cầu độc lập hoặc có yêu cầu nhưng yêu cầu đó được Tòa án chấp nhận thì không phải chịu án phí đối với phần tài sản được nhận.</p>
+                <p class="indent2">Người thứ ba có yêu cầu độc lập nhưng yêu cầu đó không được Tòa án chấp nhận phải chịu án phí dân sự có giá ngạch đối với phần yêu cầu không được chấp nhận.</p>
+            </div>
+        </details>
+    </div>
+
+
+    <script>
+        function tinhAnPhi(event) {
+            event.preventDefault();
+
+            const loai = document.getElementById('loai_phi').value;
+            const giaTri = parseFloat(document.getElementById('gia_tri').value);
+            const giam50 = document.getElementById('giam_50').checked;
+
+            if (!giaTri || giaTri <= 0) {
+                alert('Vui lòng nhập giá trị tranh chấp hợp lệ.');
+                return;
+            }
+
+            let ketQua = 0;
+            let congThuc = '';
+
+            if (loai === 'ds_co_gia_ngach') {
+                if (giaTri <= 6000000) {
+                    ketQua = 300000;
+                    congThuc = 'Mức cố định: 300.000 đồng (từ 6.000.000 đồng trở xuống)';
+                } else if (giaTri <= 400000000) {
+                    ketQua = giaTri * 0.05;
+                    congThuc = '5% × ' + giaTri.toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 800000000) {
+                    ketQua = 20000000 + (giaTri - 400000000) * 0.04;
+                    congThuc = '20.000.000 + 4% × ' + (giaTri - 400000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 2000000000) {
+                    ketQua = 36000000 + (giaTri - 800000000) * 0.03;
+                    congThuc = '36.000.000 + 3% × ' + (giaTri - 800000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 4000000000) {
+                    ketQua = 72000000 + (giaTri - 2000000000) * 0.02;
+                    congThuc = '72.000.000 + 2% × ' + (giaTri - 2000000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else {
+                    ketQua = 112000000 + (giaTri - 4000000000) * 0.001;
+                    congThuc = '112.000.000 + 0,1% × ' + (giaTri - 4000000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                }
+            } else if (loai === 'kdtm_co_gia_ngach') {
+                if (giaTri <= 60000000) {
+                    ketQua = 3000000;
+                    congThuc = 'Mức cố định: 3.000.000 đồng (từ 60.000.000 đồng trở xuống)';
+                } else if (giaTri <= 400000000) {
+                    ketQua = giaTri * 0.05;
+                    congThuc = '5% × ' + giaTri.toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 800000000) {
+                    ketQua = 20000000 + (giaTri - 400000000) * 0.04;
+                    congThuc = '20.000.000 + 4% × ' + (giaTri - 400000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 2000000000) {
+                    ketQua = 36000000 + (giaTri - 800000000) * 0.03;
+                    congThuc = '36.000.000 + 3% × ' + (giaTri - 800000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else if (giaTri <= 4000000000) {
+                    ketQua = 72000000 + (giaTri - 2000000000) * 0.02;
+                    congThuc = '72.000.000 + 2% × ' + (giaTri - 2000000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else {
+                    ketQua = 112000000 + (giaTri - 4000000000) * 0.001;
+                    congThuc = '112.000.000 + 0,1% × ' + (giaTri - 4000000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                }
+            } else if (loai === 'lao_dong_co_gia_ngach') {
+                if (giaTri <= 6000000) {
+                    ketQua = 300000;
+                    congThuc = 'Mức cố định: 300.000 đồng (từ 6.000.000 đồng trở xuống)';
+                } else if (giaTri <= 400000000) {
+                    ketQua = Math.max(giaTri * 0.03, 300000);
+                    congThuc = '3% × ' + giaTri.toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng (không thấp hơn 300.000 đồng)';
+                } else if (giaTri <= 2000000000) {
+                    ketQua = 12000000 + (giaTri - 400000000) * 0.02;
+                    congThuc = '12.000.000 + 2% × ' + (giaTri - 400000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                } else {
+                    ketQua = 44000000 + (giaTri - 2000000000) * 0.001;
+                    congThuc = '44.000.000 + 0,1% × ' + (giaTri - 2000000000).toLocaleString('vi-VN') + ' = ' + ketQua.toLocaleString('vi-VN') + ' đồng';
+                }
+            }
+
+            const phiBieu = ketQua;
+            const rutGon = document.getElementById('rut_gon').checked;
+            let muc = phiBieu;
+            if (rutGon) {
+                muc = phiBieu * 0.5;
+                congThuc += ' → 50% mức án phí (khoản 2 Điều 6)';
+            }
+
+            const ketQuaGoc = muc;
+            let soGiam = 0;
+            ketQua = muc;
+
+            if (giam50) {
+                soGiam = ketQua * 0.5;
+                ketQua = ketQua * 0.5;
+                congThuc += ' → Giảm 50% (Điều 27 NQ 326/2016)';
+            }
+
+            document.getElementById('receipt_gia_tri').innerText = giaTri.toLocaleString('vi-VN');
+            document.getElementById('receipt_cong_thuc').innerText = congThuc;
+            document.getElementById('receipt_ket_qua_goc').innerText = Math.round(phiBieu).toLocaleString('vi-VN');
+            document.getElementById('receipt_ket_qua').innerText = Math.round(ketQua).toLocaleString('vi-VN');
+
+            const rutRow = document.getElementById('receipt_rutgon_row');
+            if (rutGon) {
+                document.getElementById('receipt_rutgon').innerText = Math.round(muc).toLocaleString('vi-VN');
+                rutRow.style.display = 'block';
+            } else {
+                rutRow.style.display = 'none';
+            }
+
+            if (giam50) {
+                document.getElementById('receipt_so_giam').innerText = Math.round(soGiam).toLocaleString('vi-VN');
+                document.getElementById('receipt_giam_row').style.display = 'block';
+            } else {
+                document.getElementById('receipt_giam_row').style.display = 'none';
+            }
+
+            const tamUng = document.getElementById('tam_ung').checked;
+            const tamRow = document.getElementById('receipt_tamung_row');
+            if (tamUng) {
+                const san = loai === 'kdtm_co_gia_ngach' ? 3000000 : 300000;
+                let tam = Math.max(phiBieu * 0.5, san);
+                var note = '<span data-i18n="anphi.tamung.note2">Khoản 2 Điều 7: 50% án phí biểu, không thấp hơn án phí không có giá ngạch</span> (' + vnd(san) + ' <span data-i18n="unit.vnd">đồng</span>).';
+                if (rutGon) {
+                    tam = tam * 0.5;
+                    note = '<span data-i18n="anphi.tamung.note4">Khoản 4 Điều 7: 50% mức tạm ứng khoản 2. Mức khoản 2 tính trên án phí biểu, chưa nhân 50% của khoản 2 Điều 6.</span>';
+                }
+                document.getElementById('receipt_tamung').innerText = Math.round(tam).toLocaleString('vi-VN');
+                document.getElementById('receipt_tamung_note').innerHTML = note;
+                tamRow.style.display = 'block';
+            } else {
+                tamRow.style.display = 'none';
+            }
+
+            document.getElementById('receiptBlock').style.display = 'block';
+        }
+
+        function vnd(n) {
+            return Math.round(n).toLocaleString('vi-VN');
+        }
+
+        function phiTheoBieu(amount) {
+            if (amount <= 5000000000) {
+                return { fee: amount * 3 / 100, key: 'a', text: '3% × ' + vnd(amount) };
+            }
+            if (amount <= 7000000000) {
+                var vuot = amount - 5000000000;
+                return { fee: 150000000 + vuot * 2 / 100, key: 'b', text: '150.000.000 + 2% × ' + vnd(vuot) };
+            }
+            if (amount <= 10000000000) {
+                var vuot7 = amount - 7000000000;
+                return { fee: 190000000 + vuot7 * 1 / 100, key: 'c', text: '190.000.000 + 1% × ' + vnd(vuot7) };
+            }
+            if (amount <= 15000000000) {
+                var vuot10 = amount - 10000000000;
+                return { fee: 220000000 + vuot10 * 5 / 1000, key: 'd', text: '220.000.000 + 0,5% × ' + vnd(vuot10) };
+            }
+            var vuot15 = amount - 15000000000;
+            return { fee: 245000000 + vuot15 * 1 / 10000, key: 'dd', text: '245.000.000 + 0,01% × ' + vnd(vuot15) };
+        }
+
+        function tinhPhiThads(event) {
+            event.preventDefault();
+            var amount = parseFloat(document.getElementById('thads_amount').value);
+            var wage = parseFloat(document.getElementById('thads_wage').value);
+            var paid = parseFloat(document.getElementById('thads_paid').value);
+            if (!isFinite(paid) || paid < 0) paid = 0;
+            if (!isFinite(amount) || amount <= 0) {
+                alert('Vui lòng nhập số tiền, giá trị tài sản thực nhận lớn hơn 0.');
+                return;
+            }
+            if (!isFinite(wage) || wage <= 0) {
+                alert('Vui lòng nhập mức lương tối thiểu tháng theo vùng. Thông tư không ấn định con số này.');
+                return;
+            }
+
+            var base = document.getElementById('thads_base').value;
+            var coef = document.getElementById('thads_coef').value;
+            var exempt = document.getElementById('thads_exempt').value;
+            var cut = parseInt(document.getElementById('thads_cut').value, 10) || 0;
+            var lines = [];
+            var baseCite = base === 'k2' ? 'Khoản 2 Điều 5' : (base === 'k3' ? 'Khoản 3 Điều 5' : 'Khoản 1 Điều 5');
+
+            function push(s) { lines.push('<p>' + s + '</p>'); }
+
+            function money(n) { return vnd(n) + ' <span data-i18n="unit.vnd">đồng</span>'; }
+            if (exempt) {
+                var exKey = {
+                    'd3-1': 'anphi.thads.z.1', 'd3-2': 'anphi.thads.z.2', 'd3-3': 'anphi.thads.z.3',
+                    'd3-5': 'anphi.thads.z.5', 'd3-6': 'anphi.thads.z.6', 'd3-7': 'anphi.thads.z.7',
+                    'd3-8': 'anphi.thads.z.8', 'd3-9': 'anphi.thads.z.9', 'd6a': 'anphi.thads.z.6a', 'd6b': 'anphi.thads.z.6b'
+                };
+                var exVi = {
+                    'd3-1': 'Không chịu phí theo khoản 1 Điều 3. Số phí: 0 đồng.',
+                    'd3-2': 'Không chịu phí theo khoản 2 Điều 3. Số phí: 0 đồng.',
+                    'd3-3': 'Không chịu phí theo khoản 3 Điều 3. Số phí: 0 đồng.',
+                    'd3-5': 'Không chịu phí theo khoản 5 Điều 3. Số phí: 0 đồng.',
+                    'd3-6': 'Không chịu phí theo khoản 6 Điều 3. Số phí: 0 đồng.',
+                    'd3-7': 'Không chịu phí theo khoản 7 Điều 3. Khoản 4 Điều 5 không lấy 1/3 đối với khoản này. Số phí: 0 đồng.',
+                    'd3-8': 'Không chịu phí theo khoản 8 Điều 3. Số phí: 0 đồng.',
+                    'd3-9': 'Không chịu phí theo khoản 9 Điều 3. Số phí: 0 đồng.',
+                    'd6a': 'Được miễn phí theo điểm a khoản 1 Điều 6. Số phí: 0 đồng.',
+                    'd6b': 'Được miễn phí theo điểm b khoản 1 Điều 6. Số phí: 0 đồng.'
+                };
+                push('<span data-i18n="' + exKey[exempt] + '">' + exVi[exempt] + '</span>');
+                push('<span data-i18n="anphi.thads.out.entered">Số thực nhận đã nhập</span>: ' + money(amount) + '. <span data-i18n="anphi.thads.out.else">Căn cứ số đưa vào biểu nếu không thuộc trường hợp này</span>: ' + baseCite + '.');
+            } else if (amount <= wage) {
+                push('<span data-i18n="anphi.thads.z.wage">Không chịu phí: số tiền, giá trị tài sản thực nhận không vượt quá 01 lần mức lương tối thiểu tháng theo vùng (khoản 4 Điều 3).</span>');
+                push(money(amount) + ' <span data-i18n="anphi.thads.out.notover">không vượt quá</span> ' + money(wage) + '.');
+            } else if (coef === 'stop-before') {
+                push('<span data-i18n="anphi.thads.z.stop">Không thu phí: đình chỉ thi hành án trước khi có quyết định cưỡng chế (điểm a khoản 5 Điều 5). Số phí: 0 đồng.</span>');
+            } else {
+                var bie = phiTheoBieu(amount);
+                var cite = {
+                    a: 'Điểm a khoản 1 Điều 5',
+                    b: 'Điểm b khoản 1 Điều 5',
+                    c: 'Điểm c khoản 1 Điều 5',
+                    d: 'Điểm d khoản 1 Điều 5',
+                    dd: 'Điểm đ khoản 1 Điều 5'
+                }[bie.key];
+                var heSo = 1;
+                var heSoKey = 'anphi.thads.h.full';
+                var heSoVi = 'Hệ số 100% mức khoản 1 (khoản 6 Điều 5 nếu đã hết hạn tự nguyện và cơ quan đã thu hoặc đã cưỡng chế).';
+                if (coef === 'one-third') {
+                    heSo = 1 / 3;
+                    heSoKey = 'anphi.thads.h.third';
+                    heSoVi = 'Hệ số 1/3 theo khoản 4 Điều 5.';
+                } else if (coef === 'stop-after') {
+                    heSo = 1 / 3;
+                    heSoKey = 'anphi.thads.h.after';
+                    heSoVi = 'Hệ số 1/3 theo điểm b khoản 5 Điều 5.';
+                }
+                var sauHeSo = bie.fee * heSo;
+                var giam = cut > 0 ? sauHeSo * cut / 100 : 0;
+                var phai = sauHeSo - giam;
+                var con = phai - paid;
+                push('<span data-i18n="anphi.thads.out.base">Căn cứ số đưa vào biểu</span>: ' + baseCite + '. <span data-i18n="anphi.thads.out.band">Bậc</span>: ' + cite + '.');
+                push('<span data-i18n="anphi.thads.out.f">Công thức mức khoản 1</span>: ' + bie.text + ' = ' + money(bie.fee) + '.');
+                push('<span data-i18n="' + heSoKey + '">' + heSoVi + '</span> <span data-i18n="anphi.thads.out.after">Sau hệ số</span>: ' + money(sauHeSo) + '.');
+                if (cut > 0) {
+                    var cutKey = cut === 80 ? 'anphi.thads.c80' : (cut === 30 ? 'anphi.thads.c30' : 'anphi.thads.c20');
+                    var cutVi = cut === 80 ? 'Giảm 80% (điểm a khoản 2 Điều 6)' : (cut === 30 ? 'Giảm 30% (điểm b khoản 2 Điều 6)' : 'Giảm 20% (điểm c khoản 2 Điều 6)');
+                    push('<span data-i18n="' + cutKey + '">' + cutVi + '</span>: ' + money(giam) + '. <span data-i18n="anphi.thads.out.aftercut">Số phí sau giảm</span>: ' + money(phai) + '.');
+                }
+                if (paid > 0 || con < 0) {
+                    push('<span data-i18n="anphi.thads.out.paid">Phí đã nộp các lần trước (khoản 3 Điều 7)</span>: ' + money(paid) + '.');
+                    if (con > 0) push('<span data-i18n="anphi.thads.out.due">Còn phải nộp lần này</span>: ' + money(con) + '.');
+                    else if (con < 0) push('<span data-i18n="anphi.thads.out.over">Số đã nộp lớn hơn số phí tính được</span>: ' + money(-con) + '. <span data-i18n="anphi.thads.out.refund">Khoản 7 Điều 7 chỉ bắt hoàn trả khi tổ chức thu phí xác định là thu nhầm.</span>');
+                    else push('<span data-i18n="anphi.thads.out.exact">Đã nộp đủ số phí tính được. Còn phải nộp lần này: 0 đồng.</span>');
+                } else {
+                    push('<span data-i18n="anphi.thads.out.pay">Số phí phải nộp</span>: ' + money(phai) + '.');
+                }
+            }
+
+            var box = document.getElementById('thads_lines');
+            box.innerHTML = lines.join('');
+            document.getElementById('thadsReceipt').style.display = 'block';
+        }
+
+        function tinhChiPhiToTung(event) {
+            event.preventDefault();
+            var parts = document.getElementById('cptt_kind').value.split('|');
+            var rate = parseInt(parts[0], 10);
+            var item = parts[1];
+            var people = parseInt(document.getElementById('cptt_people').value, 10);
+            var days = parseInt(document.getElementById('cptt_days').value, 10);
+            if (!people || people < 1 || !days || days < 1) {
+                alert('Vui lòng nhập số người và số ngày từ 1 trở lên.');
+                return;
+            }
+            var sum = rate * people * days;
+            document.getElementById('cpttReceipt').innerHTML =
+                '<p><span data-i18n="anphi.cptt.out.item">Mục</span> ' + item + ' <span data-i18n="anphi.cptt.out.sched">Danh mục một số chi phí tố tụng</span>: ' + vnd(rate) + ' <span data-i18n="unit.per">đồng/người/ngày</span> × ' + people + ' <span data-i18n="anphi.cptt.out.people">người</span> × ' + days + ' <span data-i18n="anphi.cptt.out.days">ngày</span> = ' + vnd(sum) + ' <span data-i18n="unit.vnd">đồng</span>.</p>' +
+                '<p data-i18n="anphi.cptt.out.src">Danh mục ban hành kèm Pháp lệnh số 05/2024/UBTVQH15, giữ nguyên trong Văn bản hợp nhất 150/VBHN-VPQH và Văn bản hợp nhất 121/2026/VBHN-PL-VPQH. Khoản này không gồm chi phí đi lại, thuê phòng, lưu trú.</p>';
+            document.getElementById('cpttReceipt').style.display = 'block';
+        }
+
+        function tinhTranGiam(event) {
+            event.preventDefault();
+            var n = parseFloat(document.getElementById('cptt_cap').value);
+            if (!isFinite(n) || n < 0) {
+                alert('Vui lòng nhập số tiền phải nộp từ 0 trở lên.');
+                return;
+            }
+            var tran = n * 0.5;
+            document.getElementById('capReceipt').innerHTML =
+                '<p><span data-i18n="anphi.cptt.cap.r1">Điều 12: mức giảm không vượt quá 50% của số phải nộp</span> (' + vnd(n) + ' <span data-i18n="unit.vnd">đồng</span>), <span data-i18n="anphi.cptt.cap.r2">tức không quá</span> ' + vnd(tran) + ' <span data-i18n="unit.vnd">đồng</span>.</p>' +
+                '<p><span data-i18n="anphi.cptt.cap.r3">Số còn phải nộp tối thiểu nếu giảm đủ trần</span>: ' + vnd(n - tran) + ' <span data-i18n="unit.vnd">đồng</span>. <span data-i18n="anphi.cptt.cap.r4">Mức giảm cụ thể do người có thẩm quyền quyết định, không mặc định bằng 50%.</span></p>';
+            document.getElementById('capReceipt').style.display = 'block';
+        }
+
+        function tinhTamUng(event) {
+            event.preventDefault();
+            var est = parseFloat(document.getElementById('cptt_est').value);
+            var adv = parseFloat(document.getElementById('cptt_adv_paid').value);
+            var actualRaw = document.getElementById('cptt_actual').value;
+            var kind = document.getElementById('cptt_adv_kind').value;
+            if (!isFinite(est) || est < 0 || !isFinite(adv) || adv < 0) {
+                alert('Vui lòng nhập chi phí đã tính và số đã tạm ứng từ 0 trở lên.');
+                return;
+            }
+            var citeKey = kind === 'gd' ? 'anphi.cptt.adv.cite6' : 'anphi.cptt.adv.cite5';
+            var citeVi = kind === 'gd' ? 'Điều 6 Nghị định 204/2025/NĐ-CP' : 'Điều 5 Nghị định 204/2025/NĐ-CP';
+            var html = '<p><span data-i18n="' + citeKey + '">' + citeVi + '</span>. <span data-i18n="anphi.cptt.adv.max">Mức tạm ứng tối đa không vượt quá chi phí đã tính trong hồ sơ</span>: ' + vnd(est) + ' <span data-i18n="unit.vnd">đồng</span>.</p>';
+            if (adv > est) {
+                html += '<p><span data-i18n="anphi.cptt.adv.overcap">Số đã tạm ứng vượt trần hồ sơ tạm ứng</span>: ' + vnd(adv) + ' <span data-i18n="unit.vnd">đồng</span>, <span data-i18n="anphi.cptt.adv.by">phần vượt</span> ' + vnd(adv - est) + ' <span data-i18n="unit.vnd">đồng</span>.</p>';
+            } else {
+                html += '<p><span data-i18n="anphi.cptt.adv.undercap">Số đã tạm ứng không vượt chi phí đã tính trong hồ sơ</span>: ' + vnd(adv) + ' <span data-i18n="unit.vnd">đồng</span>.</p>';
+            }
+            if (actualRaw !== '') {
+                var actual = parseFloat(actualRaw);
+                if (!isFinite(actual) || actual < 0) {
+                    alert('Chi phí thực tế không hợp lệ.');
+                    return;
+                }
+                if (actual > adv) {
+                    html += '<p><span data-i18n="anphi.cptt.adv.short">Phần còn phải thanh toán</span>: ' + vnd(actual - adv) + ' <span data-i18n="unit.vnd">đồng</span>.</p>';
+                } else if (adv > actual) {
+                    html += '<p><span data-i18n="anphi.cptt.adv.back">Phần tạm ứng vượt chi phí thực tế, phải hoàn trong tối đa 02 ngày làm việc kể từ ngày gửi hồ sơ thanh toán</span>: ' + vnd(adv - actual) + ' <span data-i18n="unit.vnd">đồng</span>.</p>';
+                } else {
+                    html += '<p data-i18n="anphi.cptt.adv.even">Tạm ứng bằng chi phí thực tế. Không phát sinh phần thiếu hoặc phần hoàn.</p>';
+                }
+            }
+            document.getElementById('advReceipt').innerHTML = html;
+            document.getElementById('advReceipt').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

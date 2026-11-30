@@ -1,0 +1,33 @@
+HƯỚNG DẪN SỬ DỤNG — ĐỔI TÊN FILE HÀNG LOẠT
+================================================
+
+Phạm vi: Dành cho Kiểm sát viên.
+Bản dùng: chạy ngay trên trình duyệt (điện thoại hoặc máy tính), không cần cài đặt.
+Mở tại: https://hethong-quanly.github.io/kynangkiemsat/Tool/FileRenamer/index.html
+(hoặc trong ứng dụng Kỹ năng Kiểm sát, chọn thẻ tương ứng ở trang chủ)
+
+BẢO MẬT: tệp được xử lý ngay trên máy của bạn, KHÔNG gửi lên mạng.
+Sau lần mở đầu tiên có mạng, công cụ dùng được cả khi không có mạng.
+
+================================================
+CÁCH DÙNG
+================================================
+1. Bấm «Chọn tệp» hoặc «Chọn thư mục».
+2. Chọn «Chế độ»:
+   - Chuẩn hoá tên: bỏ dấu tiếng Việt, ký tự đặc biệt, rút gọn theo «Độ dài tối đa».
+   - Đánh số: thêm «Tiền tố» (ví dụ BL), «Bắt đầu từ», «Số chữ số» — như số bút lục.
+   - Kết hợp cả hai.
+3. Xem bảng tên cũ → tên mới.
+4. Bấm «Tải các tệp đã đổi tên (.zip)» để nhận bản sao đã đổi tên (tệp gốc không bị thay đổi),
+   hoặc «Tải bảng đối chiếu (.csv)».
+5. Trên Chrome/Edge máy tính có thêm nút «Đổi tên trực tiếp trong thư mục» (cần cấp quyền thư mục).
+   Trên điện thoại chỉ tải được bản .zip.
+
+Bản Windows (FileRenamer.zip) vẫn có tại trang ban-may-tinh.html trong thư mục này.
+
+================================================
+LƯU Ý CHUNG
+================================================
+- Kết quả xử lý tự động cần được kiểm tra lại trước khi sử dụng.
+- Không dùng cho tài liệu thuộc bí mật nhà nước.
+- Góp ý, báo lỗi: 0939103666 · Email: mrphuc2009@gmail.com.

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trợ lý ảo Kiểm sát văn bản tư pháp — Kỹ năng Kiểm sát</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <script src="../../theme.js" data-knks-theme></script>
+  <style>
+:root { --sky-dark:#1e5a8a; --plum-dark:#5a1f30; --bronze:#c9952e; --bronze-light:#e8c675; --navy:#0c2340; --paper:#fbf8f1; --ink:#1c2128; --muted:#5e6772; --line:#d9d2c5; --ok:#1f6b4a; --teal:#0d9488; --crimson:#8b2332; --bg:#eef7f9; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Be Vietnam Pro",Arial,sans-serif; color:var(--ink); background:var(--bg); }
+button:not(:disabled) { cursor:pointer; }
+.hdr { background:linear-gradient(135deg,var(--sky-dark),var(--plum-dark)); border-bottom:3px solid var(--bronze); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.hdr-icon { width:44px; height:44px; border-radius:12px; flex-shrink:0; background:linear-gradient(135deg,var(--bronze),#e8a830); display:flex; align-items:center; justify-content:center; font-weight:800; }
+.hdr h1 { margin:0; font-size:clamp(16px,2.4vw,22px); font-weight:800; }
+.hdr h1 span { color:var(--bronze-light); }
+.hdr p { margin:2px 0 0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.72); font-weight:600; }
+.wrap { max-width:1240px; margin:0 auto; padding:20px 16px 56px; }
+.kicker { font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--teal); text-transform:uppercase; }
+.muted { color:var(--muted); font-size:13px; line-height:1.55; }
+.card { background:#fff; border:1px solid rgba(203,213,225,.5); border-radius:16px; padding:16px; margin-top:14px; box-shadow:0 4px 20px -4px rgba(148,163,184,.12); }
+.grid { display:grid; gap:10px; align-items:stretch; }
+@media (min-width:720px) { .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:1fr 1fr 1fr; } .g4 { grid-template-columns:1fr 1fr 1fr 1fr; } }
+.khau { border:1px solid #e2e8f0; background:#f8fafc; border-radius:12px; padding:12px; text-align:left; font:inherit; min-height:92px; height:100%; }
+.khau.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.khau small { display:block; opacity:.75; margin-top:4px; font-size:11px; }
+label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:8px 0 4px; }
+input, textarea { width:100%; min-height:42px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; font-size:14px; background:#f8fafc; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.chip { min-height:40px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:700; }
+.chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.tab { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:800; }
+.tab.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-weight:700; font-size:13px; }
+.hero { border:1px solid #e2e8f0; border-radius:14px; padding:14px; background:var(--paper); }
+.hero b { display:block; font-family:ui-monospace,Menlo,monospace; font-size:18px; color:var(--navy); margin:6px 0; }
+.hero .span { font-size:10px; font-weight:800; color:var(--bronze); }
+.pill { display:inline-flex; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; }
+.ok { background:#f0fdfa; color:var(--teal); } .soon { background:#fffbeb; color:#b45309; } .over { background:#fef2f2; color:var(--crimson); }
+.item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #f1f5f9; }
+.item:last-child { border-bottom:0; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; }
+td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+.step { display:flex; gap:12px; margin-top:12px; }
+.num { width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.foot { text-align:center; margin-top:18px; font-size:12px; color:var(--muted); }
+.hide { display:none; }
+.chk { display:flex; gap:8px; align-items:flex-start; font-size:12px; line-height:1.5; margin:8px 0; }
+.chk input { width:16px; height:16px; min-height:0; margin-top:2px; flex-shrink:0; }
+.teal { background:#f0fdfa; border-color:#99f6e4; }
+.msg { white-space:pre-wrap; border-radius:12px; padding:10px 12px; margin:8px 0; font-size:13px; line-height:1.55; }
+.msg.bot { background:#f8fafc; border:1px solid #e2e8f0; }
+.msg.me { background:var(--navy); color:#fff; margin-left:28px; }
+#chat { max-height:58vh; overflow:auto; min-height:280px; }
+@media print {
+  .hdr, .no-print, .foot { display:none !important; }
+  body { background:#fff; }
+  .card { box-shadow:none; }
+}
+</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">AI</div>
+    <div>
+      <h1 data-i18n-html="troly.h1.html">Trợ lý ảo <span>Kiểm sát văn bản tư pháp</span></h1>
+      <p data-i18n="common.runsBrowser">Chạy trên trình duyệt</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="muted" data-i18n="troly.lead">Kiểm sát bản án hình sự, dân sự; quyết định thi hành án dân sự, hình sự; quyết định giải quyết khiếu nại, tố cáo của cơ quan tư pháp. Xưng hô «bạn». Công cụ hỗ trợ — đối chiếu văn bản gốc trước khi kiến nghị, kháng nghị.</p>
+    <div id="app"></div>
+    <p class="foot" data-i18n="troly.foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
+  </div>
+  <!-- Trang độc lập dùng chung module với các trang kỹ năng (Tool/KiemSat*/ #troly, #soanqd) -->
+  <script src="../../static/js/knks-linh-vuc.js"></script>
+  <script src="../../static/js/tro-ly-ao.js"></script>
+  <script src="../../static/js/soan-qd-phan-cong.js"></script>
+  <script>KNKS.mountTroLy(document.getElementById("app"), "tong-hop");</script>
+</body>
+</html>

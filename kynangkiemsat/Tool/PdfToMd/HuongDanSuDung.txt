@@ -1,0 +1,28 @@
+HƯỚNG DẪN SỬ DỤNG — CHUYỂN PDF, ẢNH SCAN SANG MARKDOWN
+================================================
+
+Phạm vi: Dành cho Kiểm sát viên.
+Bản dùng: chạy ngay trên trình duyệt (điện thoại hoặc máy tính), không cần cài đặt.
+Mở tại: https://hethong-quanly.github.io/kynangkiemsat/Tool/PdfToMd/index.html
+(hoặc trong ứng dụng Kỹ năng Kiểm sát, chọn thẻ tương ứng ở trang chủ)
+
+BẢO MẬT: tệp được xử lý ngay trên máy của bạn, KHÔNG gửi lên mạng.
+Sau lần mở đầu tiên có mạng, công cụ dùng được cả khi không có mạng.
+
+================================================
+CÁCH DÙNG
+================================================
+1. Bấm «Chọn tệp»: PDF hoặc ảnh (JPG, PNG…), chọn được nhiều tệp.
+2. PDF có lớp chữ được trích ngay. Trang scan/ảnh chụp được nhận dạng chữ tiếng Việt (OCR)
+   khi bật «Tự nhận dạng chữ (OCR)»; bật thêm «OCR cả trang đã có lớp chữ» khi chữ trích ra bị lỗi phông.
+3. Lần đầu dùng OCR, ứng dụng tải bộ nhận dạng (~10 MB) rồi lưu lại để dùng khi không có mạng.
+4. Bấm «Dừng» để ngừng; «Sao chép», «Tải .txt» hoặc «Tải .md» để lấy kết quả.
+
+Mẹo: ảnh chụp thẳng, đủ sáng, chữ rõ cho kết quả tốt hơn. OCR có thể sai dấu — cần đọc lại.
+
+================================================
+LƯU Ý CHUNG
+================================================
+- Kết quả xử lý tự động cần được kiểm tra lại trước khi sử dụng.
+- Không dùng cho tài liệu thuộc bí mật nhà nước.
+- Góp ý, báo lỗi: 0939103666 · Email: mrphuc2009@gmail.com.

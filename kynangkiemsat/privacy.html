@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="./theme.js" data-knks-theme></script>
+<link rel="stylesheet" href="./theme-tool.css" />
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e5a8a" />
+  <title>Chính sách dữ liệu — Kỹ năng Kiểm sát</title>
+  <style>
+    :root { --sky-dark:#1e5a8a; --plum-dark:#5a1f30; --bronze:#c9952e; --bg:#eef7f9; --ink:#1e293b; --muted:#5e6772; --line:#d9d2c5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Be Vietnam Pro",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .hdr { background:linear-gradient(135deg,var(--sky-dark),var(--plum-dark)); border-bottom:3px solid var(--bronze); color:#fff; padding:16px 20px; }
+    .hdr h1 { margin:0; font-size:clamp(18px,2.6vw,24px); font-weight:800; }
+    .hdr p { margin:2px 0 0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.75; font-weight:600; }
+    .wrap { max-width:860px; margin:0 auto; padding:20px 16px 56px; }
+    .card { background:#fff; border:1px solid rgba(203,213,225,.6); border-radius:16px; padding:18px 20px; margin-top:14px; }
+    h2 { font-size:16px; margin:0 0 8px; color:var(--sky-dark); }
+    li { margin:4px 0; }
+    .warn { background:#fff8e1; border-color:#ffe082; }
+    a { color:var(--sky-dark); }
+    .foot { text-align:center; margin-top:18px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <h1 data-i18n="privacy.h1">Chính sách dữ liệu và quyền riêng tư</h1>
+    <p data-i18n="privacy.kicker">Kỹ năng Kiểm sát</p>
+  </header>
+  <div class="wrap">
+    <div class="card">
+      <h2 data-i18n="privacy.ctrl">Bên kiểm soát dữ liệu</h2>
+      <ul>
+        <li data-i18n-html="privacy.ctrl.html"><strong>Thiên Phúc</strong> © 2026 — bên kiểm soát dữ liệu của ứng dụng. Liên hệ: <a href="tel:0939103666">0939103666</a> · Email: <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 data-i18n="privacy.s1">1. Dữ liệu được lưu trên chính máy của bạn</h2>
+      <ul>
+        <li data-i18n-html="privacy.s1a.html">Phần mềm là trang web tĩnh (GitHub Pages), không yêu cầu đăng nhập. <strong>Không có máy chủ riêng thu thập dữ liệu</strong>, trừ nội dung bạn tự đăng ở <a href="#hoi-dap">Phòng hỏi đáp nghiệp vụ</a> (mục 3).</li>
+        <li data-i18n-html="privacy.s1b.html">Văn bản bạn dán hoặc tải lên để kiểm sát, trích xuất, soạn quyết định được <strong>xử lý ngay trong trình duyệt</strong> và không gửi đi đâu ở chế độ mặc định (dò từ khoá).</li>
+        <li data-i18n-html="privacy.s1c.html">Một số thông tin được lưu trong bộ nhớ trình duyệt (localStorage) để tiện dùng lại: sổ việc, tên Kiểm sát viên/người ký, giao diện sáng/tối, cài đặt AI (nếu bạn tự nhập). Bạn xoá bằng cách xoá dữ liệu trang web trong cài đặt trình duyệt.</li>
+        <li data-i18n-html="privacy.s1d.html"><strong>Đơn vị công tác</strong> (cấp Viện kiểm sát, tỉnh/thành, Viện khu vực) và họ tên, chức danh nếu bạn tự nhập ở màn hình chào: <strong>chỉ lưu trên máy này</strong> (localStorage <code>knks-don-vi</code>) để điền sẵn tên cơ quan trong mẫu văn bản; không gửi đi đâu, không gửi cho AI trừ khi nằm trong văn bản bạn tự gửi. Sửa hoặc xoá bằng nút «Đơn vị công tác» ở trang chủ.</li>
+        <li data-i18n="privacy.s1e">Khi cài thành ứng dụng (PWA), các trang được lưu tạm (cache) trên máy để mở nhanh hơn.</li>
+        <li data-i18n-html="privacy.s1f.html">Ứng dụng Android (tải APK tại trang <a href="cai-dat.html">Cài ứng dụng</a>) chỉ mở trang web này toàn màn hình; không xin quyền danh bạ, vị trí, máy ảnh hay bộ nhớ, không có quảng cáo, không thu thập dữ liệu.</li>
+        <li data-i18n="privacy.s1g">Các công cụ ẩn danh văn bản, đổi tên file, chuyển Word/PDF/ảnh sang Markdown (kể cả nhận dạng chữ OCR) chạy hoàn toàn trên máy của bạn; tệp không được gửi lên mạng.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h2 data-i18n="privacy.s2">2. AI là tuỳ chọn — dữ liệu sẽ được gửi ra nước ngoài</h2>
+      <ul>
+        <li data-i18n-html="privacy.s2a.html">Mục «Trợ lý ảo kiểm sát văn bản» có thể dùng thêm AI <strong>chỉ khi bạn tự bật</strong>, tự nhập API key của mình và tích ô xác nhận đã ẩn danh.</li>
+        <li data-i18n-html="privacy.s2b.html">Khi bật AI, nội dung văn bản và câu hỏi được gửi tới máy chủ của nhà cung cấp AI đặt <strong>ở nước ngoài</strong> (Groq — Hoa Kỳ; Google Gemini). Tác giả ứng dụng không kiểm soát việc lưu trữ của các nhà cung cấp này.</li>
+        <li data-i18n-html="privacy.s2c.html"><strong>Lượt AI miễn phí dùng chung</strong> (không cần key): yêu cầu đi qua máy chủ trung gian <strong>Cloudflare Worker</strong> do tác giả ứng dụng quản lý, rồi được chuyển tới <strong>Groq (Hoa Kỳ)</strong>. Máy chủ trung gian <strong>không lưu và không ghi log nội dung</strong> văn bản, câu hỏi, câu trả lời; chỉ đếm số lượt theo địa chỉ IP (8 lượt/phút, 40 lượt/ngày) để chống lạm dụng.</li>
+        <li data-i18n="privacy.s2d">Nếu bạn nhập key riêng, trình duyệt gọi thẳng nhà cung cấp bằng key của bạn (khi không gọi được thì mới chuyển qua máy chủ trung gian, kèm key, không lưu key).</li>
+        <li data-i18n-html="privacy.s2e.html"><strong>Google Gemini bản miễn phí</strong>: Google dùng dữ liệu gửi lên (văn bản, câu hỏi, câu trả lời) để huấn luyện và cải thiện sản phẩm; nhân viên Google có thể đọc. Groq công bố không dùng dữ liệu để huấn luyện.</li>
+        <li data-i18n="privacy.s2f">API key của bạn chỉ lưu trong trình duyệt của bạn, không được đưa lên GitHub. Không dùng chung máy khi đã lưu key.</li>
+        <li data-i18n-html="privacy.s2g.html"><strong>Báo cáo câu trả lời AI</strong>: dưới mỗi câu trả lời AI có nút «Báo cáo câu trả lời». Bạn chọn lý do, ghi chú rồi tự gửi qua Zalo, SMS hoặc gọi tới số 0939103666 hoặc gửi thư mrphuc2009@gmail.com. Ứng dụng không tự gửi gì và không có máy chủ thu báo cáo; nội dung báo cáo chỉ gồm lý do, ghi chú, lĩnh vực, thời điểm và đoạn trích (tối đa 600 ký tự) câu trả lời AI — không kèm văn bản bạn đã dán. Khi gửi qua Zalo/SMS, nội dung chịu chính sách của Zalo/nhà mạng.</li>
+        <li data-i18n-html="privacy.s2h.html">Các mục «Kiểm sát Bản án hình sự, dân sự» (chatbot udify.app) và «Hình sự & Tố tụng hình sự» (Google NotebookLM) là <strong>dịch vụ bên ngoài</strong>: mọi nội dung bạn nhập ở đó được gửi lên máy chủ của bên thứ ba.</li>
+      </ul>
+    </div>
+    <div class="card warn" id="hoi-dap">
+      <h2 data-i18n="privacy.hd.title">3. Phòng hỏi đáp nghiệp vụ (nội dung công khai)</h2>
+      <ul>
+        <li data-i18n-html="privacy.hd.a.html">Khi bạn đăng ở mục «Hỏi đáp nghiệp vụ», các dữ liệu sau được <strong>lưu trên máy chủ</strong> (cơ sở dữ liệu Supabase, đặt tại Singapore) để <strong>hiển thị công khai cho cộng đồng người dùng ứng dụng</strong>: lĩnh vực, tiêu đề và nội dung câu hỏi; nội dung câu trả lời; <strong>tên hiển thị và đơn vị do bạn tự nguyện nhập</strong> (có thể chọn «Gửi ẩn danh»); thời điểm đăng; số lượt «Hữu ích».</li>
+        <li data-i18n-html="privacy.hd.b.html"><strong>Báo cáo vi phạm</strong>: lý do bạn chọn, ghi chú (nếu có), bài bị báo cáo và thời điểm được lưu trên máy chủ để kiểm duyệt; báo cáo không hiển thị công khai. Bài có từ 3 báo cáo từ các máy khác nhau sẽ tự động ẩn.</li>
+        <li data-i18n-html="privacy.hd.c.html">Để chống gửi trùng (một máy chỉ báo cáo và bấm «Hữu ích» một lần cho mỗi bài), máy chủ lưu <strong>mã băm một chiều</strong> của địa chỉ IP kèm lượt báo cáo/bình chọn; không lưu IP gốc, không gắn với tên hay thiết bị của bạn.</li>
+        <li data-i18n-html="privacy.hd.d.html">Không cần tài khoản, không thu thập email, số điện thoại hay danh bạ. Danh sách bài bạn đã ẩn, đã bấm hữu ích và tên hiển thị gần nhất chỉ lưu trên máy bạn (localStorage).</li>
+        <li data-i18n-html="privacy.hd.e.html"><strong>Không đăng</strong> họ tên thật đương sự, số hồ sơ/bản án mật, tài liệu mật hoặc thông tin cá nhân chưa ẩn danh. Nội dung trao đổi chỉ mang tính tham khảo.</li>
+        <li data-i18n-html="privacy.hd.f.html"><strong>Gỡ bài</strong>: bấm «Báo cáo vi phạm» trên bài, hoặc gọi/nhắn <a href="tel:0939103666">0939103666</a> hoặc gửi thư <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a> kèm tiêu đề bài để được gỡ (kể cả bài do chính bạn đăng). Bạn cũng có thể bấm «Ẩn bài này» để không thấy bài trên máy mình.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 data-i18n="privacy.s3">4. Khuyến nghị bắt buộc trước khi gửi văn bản cho AI hoặc dịch vụ ngoài</h2>
+      <ul>
+        <li data-i18n-html="privacy.s3a.html"><strong>Ẩn danh</strong> văn bản: che họ tên, ngày sinh, số CCCD/hộ chiếu, địa chỉ, số điện thoại, số tài khoản… (dùng công cụ «Tự động che thông tin», chạy trên máy).</li>
+        <li data-i18n-html="privacy.s3b.html"><strong>Không</strong> gửi tài liệu thuộc bí mật nhà nước, tài liệu mật, hồ sơ vụ án chưa công khai.</li>
+        <li data-i18n="privacy.s3c">Kết quả AI chỉ để tham khảo, có thể sai hoặc bịa điều luật. Kiểm sát viên phải đối chiếu văn bản gốc và chịu trách nhiệm về ý kiến, kiến nghị, kháng nghị.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 data-i18n="privacy.s4">5. Liên hệ</h2>
+      <p data-i18n-html="privacy.s4p.html">Thiên Phúc © 2026 · Liên hệ: <a href="tel:0939103666">0939103666</a> · Email: <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a>.</p>
+      <p><a href="./" data-i18n="back.home">← Về trang chính</a></p>
+    </div>
+    <p class="foot" data-i18n="privacy.foot">Cập nhật ngày 24/11/2026 (bổ sung Phòng hỏi đáp nghiệp vụ).</p>
+  </div>
+</body>
+</html>

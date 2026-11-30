@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỹ năng kiểm sát án dân sự — Kỹ năng Kiểm sát</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <script src="../../theme.js" data-knks-theme></script>
+  <style>
+:root { --sky-dark:#1e5a8a; --plum-dark:#5a1f30; --bronze:#c9952e; --bronze-light:#e8c675; --navy:#0c2340; --paper:#fbf8f1; --ink:#1c2128; --muted:#5e6772; --line:#d9d2c5; --ok:#1f6b4a; --teal:#0d9488; --crimson:#8b2332; --bg:#eef7f9; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Be Vietnam Pro",Arial,sans-serif; color:var(--ink); background:var(--bg); }
+button:not(:disabled) { cursor:pointer; }
+.hdr { background:linear-gradient(135deg,var(--sky-dark),var(--plum-dark)); border-bottom:3px solid var(--bronze); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.hdr-icon { width:44px; height:44px; border-radius:12px; flex-shrink:0; background:linear-gradient(135deg,var(--bronze),#e8a830); display:flex; align-items:center; justify-content:center; font-weight:800; }
+.hdr h1 { margin:0; font-size:clamp(16px,2.4vw,22px); font-weight:800; }
+.hdr h1 span { color:var(--bronze-light); }
+.hdr p { margin:2px 0 0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.72); font-weight:600; }
+.wrap { max-width:1240px; margin:0 auto; padding:20px 16px 56px; }
+.kicker { font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--teal); text-transform:uppercase; }
+.muted { color:var(--muted); font-size:13px; line-height:1.55; }
+.card { background:#fff; border:1px solid rgba(203,213,225,.5); border-radius:16px; padding:16px; margin-top:14px; box-shadow:0 4px 20px -4px rgba(148,163,184,.12); }
+.grid { display:grid; gap:10px; align-items:stretch; }
+@media (min-width:720px) { .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:1fr 1fr 1fr; } .g4 { grid-template-columns:1fr 1fr 1fr 1fr; } }
+.khau { border:1px solid #e2e8f0; background:#f8fafc; border-radius:12px; padding:12px; text-align:left; font:inherit; min-height:92px; height:100%; }
+.khau.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.khau small { display:block; opacity:.75; margin-top:4px; font-size:11px; }
+label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:8px 0 4px; }
+input, textarea { width:100%; min-height:42px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; font-size:14px; background:#f8fafc; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.chip { min-height:40px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:700; }
+.chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.tab { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:800; }
+.tab.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-weight:700; font-size:13px; }
+.hero { border:1px solid #e2e8f0; border-radius:14px; padding:14px; background:var(--paper); }
+.hero b { display:block; font-family:ui-monospace,Menlo,monospace; font-size:18px; color:var(--navy); margin:6px 0; }
+.hero .span { font-size:10px; font-weight:800; color:var(--bronze); }
+.pill { display:inline-flex; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; }
+.ok { background:#f0fdfa; color:var(--teal); } .soon { background:#fffbeb; color:#b45309; } .over { background:#fef2f2; color:var(--crimson); }
+.item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #f1f5f9; }
+.item:last-child { border-bottom:0; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; }
+td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+.step { display:flex; gap:12px; margin-top:12px; }
+.num { width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.foot { text-align:center; margin-top:18px; font-size:12px; color:var(--muted); }
+.hide { display:none; }
+.chk { display:flex; gap:8px; align-items:flex-start; font-size:12px; line-height:1.5; margin:8px 0; }
+.chk input { width:16px; height:16px; min-height:0; margin-top:2px; flex-shrink:0; }
+.teal { background:#f0fdfa; border-color:#99f6e4; }
+.msg { white-space:pre-wrap; border-radius:12px; padding:10px 12px; margin:8px 0; font-size:13px; line-height:1.55; }
+.msg.bot { background:#f8fafc; border:1px solid #e2e8f0; }
+.msg.me { background:var(--navy); color:#fff; margin-left:28px; }
+#chat { max-height:58vh; overflow:auto; min-height:280px; }
+@media print {
+  .hdr, .no-print, .foot { display:none !important; }
+  body { background:#fff; }
+  .card { box-shadow:none; }
+}
+</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">AD</div>
+    <div>
+      <h1 data-i18n-html="ks.ands.h1.html">Kỹ năng kiểm sát <span>án dân sự</span></h1>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="muted">Phương pháp kiểm sát, tính hạn và bảng tra cứu theo Bộ luật Tố tụng dân sự năm 2015, sửa bởi Luật 85/2025/QH15. Biểu mẫu theo Quyết định số 195/QĐ-VKSTC ngày 30/6/2026 (thay thế Quyết định số 410/QĐ-VKSTC ngày 25/11/2021): tải được 70 mẫu dân sự 01/DS–70/DS; mẫu hành chính, hòa giải, đối thoại chưa có tệp theo Quyết định 195. Quy chế Quyết định 436/QĐ-VKSTC ngày 28/11/2025 chưa có toàn văn nên không trích điều của quy chế. Đối chiếu văn bản gốc trước khi phân công, kiến nghị, kháng nghị.</p>
+    
+    <div class="row no-print" id="tabs">
+      <button class="tab on" data-tab="phuongphap" type="button">Phương pháp kiểm sát</button>
+      <button class="tab" data-tab="bieu" type="button">Biểu mẫu QĐ 195</button>
+      <button class="tab" data-tab="tinh" type="button">Tính hạn</button>
+      <button class="tab" data-tab="tra" type="button">Bảng tra cứu</button>
+    </div>
+    <div id="pane-phuongphap"></div>
+    <div id="pane-bieu" class="hide">
+      <div class="card">
+        <p class="muted" id="qd195-note"><b>Quyết định số 195/QĐ-VKSTC ngày 30/6/2026 của Viện trưởng Viện kiểm sát nhân dân tối cao (Phó Viện trưởng Nguyễn Đức Thái ký thay) ban hành Hệ thống biểu mẫu tố tụng, nghiệp vụ trong công tác kiểm sát việc giải quyết các vụ việc dân sự, các vụ án hành chính; việc hòa giải, đối thoại tại Tòa án. Có hiệu lực kể từ ngày ký và thay thế hệ thống biểu mẫu kèm Quyết định số 410/QĐ-VKSTC ngày 25/11/2021 (Điều 2).</b></p>
+        <p class="muted" id="qd195-scope">Tệp Word kèm theo chỉ có 70 mẫu dân sự, từ Mẫu số 01/DS đến Mẫu số 70/DS. Mẫu vụ án hành chính và mẫu hòa giải, đối thoại tại Tòa án chưa có tệp theo Quyết định 195. Mỗi mẫu tách từ tệp Word gốc, giữ định dạng và hướng dẫn sử dụng; đối chiếu bản gốc trước khi trình ký.</p>
+        <div class="row" id="packs195"></div>
+        <input id="bq195" placeholder="Tìm số mẫu hoặc tên văn bản…" />
+        <div class="row" id="bg195"></div>
+      </div>
+      <div id="bieu195-list"></div>
+      <details class="card" id="qd410-old">
+        <summary style="font-weight:800;color:var(--navy);cursor:pointer">Biểu mẫu kèm Quyết định 410/QĐ-VKSTC — hết hiệu lực, chỉ để tham khảo</summary>
+        <p class="muted" id="qd410-het"><b>Hệ thống biểu mẫu kèm Quyết định số 410/QĐ-VKSTC ngày 25/11/2021 (65 mẫu dân sự, 65 mẫu hành chính, 21 mẫu PL09) đã được thay thế bởi Quyết định số 195/QĐ-VKSTC ngày 30/6/2026. Không dùng để trình ký. Điều 2 Quyết định 195 không nêu riêng 21 mẫu PL09.</b></p>
+        <p class="muted" id="qd410-note"></p>
+        <div class="row" id="packs"></div>
+        <input id="bq" placeholder="Tìm số mẫu hoặc tên văn bản…" />
+        <div class="row" id="bg"></div>
+        <div id="bieu-list"></div>
+      </details>
+    </div>
+    <div id="pane-tinh" class="hide">
+      <div class="card"><p class="kicker">1. Chọn khâu</p><div class="grid g2" id="tracks"></div></div>
+      <div class="card"><p class="kicker">2. Tình huống</p><div class="row" id="opts"></div></div>
+      <div class="card"><p class="kicker">3. Ngày trên hồ sơ</p><label>Mốc</label><input id="moc" type="date" /></div>
+      <div id="out"></div>
+    </div>
+    <div id="pane-tra" class="hide"><div class="card"><p class="kicker">Bảng tra cứu thời hạn tố tụng dân sự</p><input id="mq" placeholder="Lọc: 15 ngày, trả đơn, giám đốc thẩm, Điều 280…" /><div id="matrix" style="margin-top:10px"></div></div></div>
+
+    <p class="foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
+  </div>
+<script>
+"use strict";
+"use strict";
+var KsDs = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/lib/ks-ds/standalone.ts
+  var standalone_exports = {};
+  __export(standalone_exports, {
+    BIEU_410: () => BIEU_410,
+    BIEU_410_PACKS: () => BIEU_410_PACKS,
+    EMPTY_OPTS: () => EMPTY_OPTS,
+    KHUNG_BLTTDS: () => KHUNG_BLTTDS,
+    PHUONG_PHAP: () => PHUONG_PHAP,
+    QD410: () => QD410,
+    QD410_NOTE: () => QD410_NOTE,
+    QD410_SIGNER: () => QD410_SIGNER,
+    QD436: () => QD436,
+    QD436_NOTE: () => QD436_NOTE,
+    TRACKS: () => TRACKS,
+    TRA_CUU: () => TRA_CUU,
+    TRA_NHOM: () => TRA_NHOM,
+    computeKsDs: () => computeKsDs,
+    formatVi: () => formatVi,
+    remainLabel: () => remainLabel,
+    urgencyOf: () => urgencyOf
+  });
+
+  // src/lib/ks-ds/bieu-410.ts
+  var QD410 = "Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 410/Q\u0110-VKSTC ng\xE0y 25/11/2021";
+  var QD410_SIGNER = "Nguy\u1EC5n Duy Gi\u1EA3ng";
+  var QD410_NOTE = "Ph\xF3 Vi\u1EC7n tr\u01B0\u1EDFng Nguy\u1EC5n Duy Gi\u1EA3ng k\xFD thay Vi\u1EC7n tr\u01B0\u1EDFng, ng\xE0y 25/11/2021. C\xF3 hi\u1EC7u l\u1EF1c k\u1EC3 t\u1EEB ng\xE0y k\xFD. Thay h\u1EC7 th\u1ED1ng bi\u1EC3u m\u1EABu t\u1EA1m th\u1EDDi k\xE8m Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 204/Q\u0110-VKSTC ng\xE0y 01/6/2017. \u0110i\u1EC1u 1: 65 m\u1EABu 01/DS\u201365/DS, 65 m\u1EABu 01/HC\u201365/HC, 21 m\u1EABu 01/PL09\u201321/PL09. T\xEAn l\u1EA5y t\u1EEB danh m\u1EE5c Word trong g\xF3i Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 410 V10. T\u1EC7p t\u1EEBng m\u1EABu d\xE2n s\u1EF1 v\xE0 h\xE0nh ch\xEDnh \u0111\u01B0\u1EE3c t\xE1ch t\u1EEB t\u1EC7p Word g\u1ED1c; 21 m\u1EABu Ph\xE1p l\u1EC7nh 09 n\u1EB1m chung m\u1ED9t t\u1EC7p .doc. Danh m\u1EE5c d\xE2n s\u1EF1 in l\u1EC7ch hai k\xFD hi\u1EC7u (d\xF2ng 22 ghi 23/DS, d\xF2ng 50 ghi 50DS) \u2014 \u0111\u1ED1i chi\u1EBFu t\u1EC7p Word tr\u01B0\u1EDBc khi tr\xECnh k\xFD.";
+  var BIEU_410 = [
+    {
+      id: "ds-1",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho 3 c\u1EA5p (s\u01A1 th\u1EA9m, ph\xFAc th\u1EA9m, gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)",
+      items: [
+        { so: "01/DS", n: 1, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n c\xF4ng Ki\u1EC3m s\xE1t vi\xEAn (Ki\u1EC3m tra vi\xEAn) ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt trong t\u1ED1 t\u1EE5ng d\xE2n s\u1EF1", file: "mau-ds-01.docx" },
+        { so: "02/DS", n: 2, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m s\xE1t vi\xEAn (Ki\u1EC3m tra vi\xEAn) ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt trong t\u1ED1 t\u1EE5ng d\xE2n s\u1EF1", file: "mau-ds-02.docx" },
+        { so: "03/DS", n: 3, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n c\xF4ng Ki\u1EC3m s\xE1t vi\xEAn tham gia phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-ds-03.docx" },
+        { so: "04/DS", n: 4, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m s\xE1t vi\xEAn tham gia phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-ds-04.docx" },
+        { so: "05/DS", n: 5, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c vi ph\u1EA1m ph\xE1p lu\u1EADt trong vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1 (ki\u1EBFn ngh\u1ECB \u0111\u1ED1i v\u1EDBi v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1 c\u1EE5 th\u1EC3)", file: "mau-ds-05.docx" },
+        { so: "06/DS", n: 6, title: "Ki\u1EBFn ngh\u1ECB t\u1ED5ng h\u1EE3p vi ph\u1EA1m", file: "mau-ds-06.docx" },
+        { so: "07/DS", n: 7, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c, ph\xF2ng ng\u1EEBa vi ph\u1EA1m ph\xE1p lu\u1EADt", file: "mau-ds-07.docx" },
+        { so: "08/DS", n: 8, title: "B\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-08.docx" },
+        { so: "09/DS", n: 9, title: "C\xF4ng v\u0103n tr\u1EA3 l\u1EDDi b\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-09.docx" },
+        { so: "10/DS", n: 10, title: "Th\xF4ng b\xE1o r\xFAt kinh nghi\u1EC7m v\u1EC1 ki\u1EC3m s\xE1t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-10.docx" },
+        { so: "11/DS", n: 11, title: "Th\xF4ng b\xE1o \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n", file: "mau-ds-11.docx" },
+        { so: "12/DS", n: 12, title: "B\xE1o c\xE1o (th\xF4ng b\xE1o) k\u1EBFt qu\u1EA3 phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-ds-12.docx" },
+        { so: "13/DS", n: 13, title: "Bi\xEAn b\u1EA3n ki\u1EC3m s\xE1t Bi\xEAn b\u1EA3n phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-ds-13.docx" },
+        { so: "14/DS", n: 14, title: "Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ECBnh l\u1EA1i", file: "mau-ds-14.docx" },
+        { so: "15/DS", n: 15, title: "Y\xEAu c\u1EA7u cung c\u1EA5p t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-ds-15.docx" },
+        { so: "16/DS", n: 16, title: "Y\xEAu c\u1EA7u chuy\u1EC3n h\u1ED3 s\u01A1 v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-16.docx" },
+        { so: "17/DS", n: 17, title: "Y\xEAu c\u1EA7u chuy\u1EC3n h\u1ED3 s\u01A1 v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1 (L\u1EA7n 2)", file: "mau-ds-17.docx" },
+        { so: "18/DS", n: 18, title: "Phi\u1EBFu chuy\u1EC3n tr\u1EA3 h\u1ED3 s\u01A1 v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-18.docx" },
+        { so: "19/DS", n: 19, title: "Bi\xEAn b\u1EA3n b\xE0n giao h\u1ED3 s\u01A1 v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-19.docx" }
+      ]
+    },
+    {
+      id: "ds-2",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho 2 c\u1EA5p (s\u01A1 th\u1EA9m, ph\xFAc th\u1EA9m)",
+      items: [
+        { so: "20/DS", n: 20, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) gi\u1EA3i quy\u1EBFt s\u01A1 th\u1EA9m v\u1EE5 \xE1n d\xE2n s\u1EF1", file: "mau-ds-20.docx" },
+        { so: "21/DS", n: 21, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt vi\u1EC7c d\xE2n s\u1EF1", file: "mau-ds-21.docx" },
+        { so: "22/DS", n: 22, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt vi\u1EC7c x\xE9t \u0111\u01A1n y\xEAu c\u1EA7u c\u1EE7a T\xF2a \xE1n", file: "mau-ds-22.docx", note: "Danh m\u1EE5c g\u1ED1c in k\xFD hi\u1EC7u \xABM\u1EABu s\u1ED1 23/DS\xBB." },
+        { so: "23/DS", n: 23, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i (b\u1ED5 sung) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m", file: "mau-ds-23.docx" },
+        { so: "24/DS", n: 24, title: "Quy\u1EBFt \u0111\u1ECBnh r\xFAt to\xE0n b\u1ED9 (m\u1ED9t ph\u1EA7n) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m", file: "mau-ds-24.docx" },
+        { so: "25/DS", n: 25, title: "Ki\u1EBFn ngh\u1ECB Quy\u1EBFt \u0111\u1ECBnh (Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng ra quy\u1EBFt \u0111\u1ECBnh) \xE1p d\u1EE5ng (thay \u0111\u1ED5i, h\u1EE7y b\u1ECF) bi\u1EC7n ph\xE1p kh\u1EA9n c\u1EA5p t\u1EA1m th\u1EDDi", file: "mau-ds-25.docx" },
+        { so: "26/DS", n: 26, title: "Y\xEAu c\u1EA7u x\xE1c minh, thu th\u1EADp t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-ds-26.docx" }
+      ]
+    },
+    {
+      id: "ds-3",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p s\u01A1 th\u1EA9m",
+      items: [
+        { so: "27/DS", n: 27, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n (\u0111\u01A1n y\xEAu c\u1EA7u)", file: "mau-ds-27.docx" },
+        { so: "28/DS", n: 28, title: "Y\xEAu c\u1EA7u sao ch\u1EE5p b\u1EA3n sao \u0111\u01A1n kh\u1EDFi ki\u1EC7n (\u0111\u01A1n y\xEAu c\u1EA7u) v\xE0 t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-ds-28.docx" },
+        { so: "29/DS", n: 29, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n (\u0111\u01A1n y\xEAu c\u1EA7u)", file: "mau-ds-29.docx" },
+        { so: "30/DS", n: 30, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t, gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB) v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n (\u0111\u01A1n y\xEAu c\u1EA7u)", file: "mau-ds-30.docx" },
+        { so: "31/DS", n: 31, title: "Ki\u1EBFn ngh\u1ECB Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB) v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n (\u0111\u01A1n y\xEAu c\u1EA7u)", file: "mau-ds-31.docx" },
+        { so: "32/DS", n: 32, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c th\u1EE5 l\xFD v\u1EE5 \xE1n (Th\xF4ng b\xE1o th\u1EE5 l\xFD vi\u1EC7c d\xE2n s\u1EF1)", file: "mau-ds-32.docx" },
+        { so: "33/DS", n: 33, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c chuy\u1EC3n (kh\xF4ng chuy\u1EC3n) h\u1ED3 s\u01A1 v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-33.docx" },
+        { so: "34/DS", n: 34, title: "Ki\u1EBFn ngh\u1ECB Quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a v\u1EE5 \xE1n ra x\xE9t x\u1EED s\u01A1 th\u1EA9m theo th\u1EE7 t\u1EE5c r\xFAt g\u1ECDn", file: "mau-ds-34.docx" },
+        { so: "35/DS", n: 35, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1 theo th\u1EE7 t\u1EE5c s\u01A1 th\u1EA9m", file: "mau-ds-35.docx" },
+        { so: "36/DS", n: 36, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a (phi\xEAn h\u1ECDp) s\u01A1 th\u1EA9m", file: "mau-ds-36.docx" },
+        { so: "37/DS", n: 37, title: "Phi\u1EBFu ki\u1EC3m s\xE1t B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p s\u01A1 th\u1EA9m", file: "mau-ds-37.docx" },
+        { so: "38/DS", n: 38, title: "B\xE1o c\xE1o \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1", file: "mau-ds-38.docx" }
+      ]
+    },
+    {
+      id: "ds-4",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p ph\xFAc th\u1EA9m",
+      items: [
+        { so: "39/DS", n: 39, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp x\xE9t kh\xE1ng c\xE1o qu\xE1 h\u1EA1n", file: "mau-ds-39.docx" },
+        { so: "40/DS", n: 40, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh ch\u1EA5p nh\u1EADn (kh\xF4ng ch\u1EA5p nh\u1EADn) vi\u1EC7c kh\xE1ng c\xE1o qu\xE1 h\u1EA1n", file: "mau-ds-40.docx" },
+        { so: "41/DS", n: 41, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp x\xE9t ch\u1EADm n\u1ED9p bi\xEAn lai thu ti\u1EC1n t\u1EA1m \u1EE9ng \xE1n ph\xED ph\xFAc th\u1EA9m", file: "mau-ds-41.docx" },
+        { so: "42/DS", n: 42, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh ch\u1EA5p nh\u1EADn (kh\xF4ng ch\u1EA5p nh\u1EADn) vi\u1EC7c ch\u1EADm n\u1ED9p bi\xEAn lai t\u1EA1m \u1EE9ng \xE1n ph\xED ph\xFAc th\u1EA9m", file: "mau-ds-42.docx" },
+        { so: "43/DS", n: 43, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c th\u1EE5 l\xFD v\u1EE5 \xE1n (v\u1EE5 vi\u1EC7c) \u0111\u1EC3 x\xE9t x\u1EED (gi\u1EA3i quy\u1EBFt) ph\xFAc th\u1EA9m", file: "mau-ds-43.docx" },
+        { so: "44/DS", n: 44, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n (vi\u1EC7c) d\xE2n s\u1EF1 theo th\u1EE7 t\u1EE5c ph\xFAc th\u1EA9m", file: "mau-ds-44.docx" },
+        { so: "45/DS", n: 45, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a (phi\xEAn h\u1ECDp) ph\xFAc th\u1EA9m", file: "mau-ds-45.docx" },
+        { so: "46/DS", n: 46, title: "Phi\u1EBFu ki\u1EC3m s\xE1t B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p ph\xFAc th\u1EA9m", file: "mau-ds-46.docx" }
+      ]
+    },
+    {
+      id: "ds-5",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)",
+      items: [
+        { so: "47/DS", n: 47, title: "Y\xEAu c\u1EA7u ho\xE3n thi h\xE0nh \xE1n", file: "mau-ds-47.docx" },
+        { so: "48/DS", n: 48, title: "Th\xF4ng b\xE1o v\u1EC1 x\u1EED l\xFD \u0111\u01A1n (th\xF4ng b\xE1o, ki\u1EBFn ngh\u1ECB) \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-48.docx" },
+        { so: "49/DS", n: 49, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt \u0111\u01A1n (th\xF4ng b\xE1o, ki\u1EBFn ngh\u1ECB) \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-49.docx" },
+        { so: "50/DS", n: 50, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t quan \u0111i\u1EC3m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n c\u1EA5p cao (t\u1ED1i cao)", file: "mau-ds-50.docx", note: "Danh m\u1EE5c g\u1ED1c in k\xFD hi\u1EC7u \xABM\u1EABu s\u1ED1 50DS\xBB." },
+        { so: "51/DS", n: 51, title: "Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-51.docx" },
+        { so: "52/DS", n: 52, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-52.docx" },
+        { so: "53/DS", n: 53, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i (b\u1ED5 sung) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-53.docx" },
+        { so: "54/DS", n: 54, title: "Quy\u1EBFt \u0111\u1ECBnh r\xFAt to\xE0n b\u1ED9 (m\u1ED9t ph\u1EA7n) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-54.docx" },
+        { so: "55/DS", n: 55, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) (Tr\u01B0\u1EDDng h\u1EE3p Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n c\u1EA5p cao (t\u1ED1i cao) kh\xE1ng ngh\u1ECB)", file: "mau-ds-55.docx" },
+        { so: "56/DS", n: 56, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) (Tr\u01B0\u1EDDng h\u1EE3p Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n c\u1EA5p cao (t\u1ED1i cao) kh\xE1ng ngh\u1ECB)", file: "mau-ds-56.docx" },
+        { so: "57/DS", n: 57, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-ds-57.docx" }
+      ]
+    },
+    {
+      id: "ds-6",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) \u1EDF Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao",
+      items: [
+        { so: "58/DS", n: 58, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c xem x\xE9t ki\u1EBFn ngh\u1ECB theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-ds-58.docx" },
+        { so: "59/DS", n: 59, title: "T\u1EDD tr\xECnh \u0111\u1EC1 ngh\u1ECB ban h\xE0nh ki\u1EBFn ngh\u1ECB xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-ds-59.docx" },
+        { so: "60/DS", n: 60, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t v\u1EC1 quan \u0111i\u1EC3m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao \u0111\u1ED1i v\u1EDBi ki\u1EBFn ngh\u1ECB c\u1EE7a \u1EE6y ban T\u01B0 ph\xE1p c\u1EE7a Qu\u1ED1c h\u1ED9i (\u0111\u1EC1 ngh\u1ECB c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao)", file: "mau-ds-60.docx" },
+        { so: "61/DS", n: 61, title: "Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng ki\u1EBFn ngh\u1ECB theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-ds-61.docx" },
+        { so: "62/DS", n: 62, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-ds-62.docx" },
+        { so: "63/DS", n: 63, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t ki\u1EBFn ngh\u1ECB c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-ds-63.docx" },
+        { so: "64/DS", n: 64, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t ki\u1EBFn ngh\u1ECB c\u1EE7a \u1EE6y ban T\u01B0 ph\xE1p c\u1EE7a Qu\u1ED1c h\u1ED9i (\u0111\u1EC1 ngh\u1ECB c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao) theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-ds-64.docx" },
+        { so: "65/DS", n: 65, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-ds-65.docx" }
+      ]
+    },
+    {
+      id: "hc-1",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho 3 c\u1EA5p (s\u01A1 th\u1EA9m, ph\xFAc th\u1EA9m, gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)",
+      items: [
+        { so: "01/HC", n: 1, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n Ki\u1EC3m s\xE1t vi\xEAn (Ki\u1EC3m tra vi\xEAn) ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt trong t\u1ED1 t\u1EE5ng h\xE0nh ch\xEDnh", file: "mau-hc-01.docx" },
+        { so: "02/HC", n: 2, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m s\xE1t vi\xEAn (Ki\u1EC3m tra vi\xEAn) ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt trong t\u1ED1 t\u1EE5ng h\xE0nh ch\xEDnh", file: "mau-hc-02.docx" },
+        { so: "03/HC", n: 3, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n c\xF4ng Ki\u1EC3m s\xE1t vi\xEAn tham gia phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-hc-03.docx" },
+        { so: "04/HC", n: 4, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m s\xE1t vi\xEAn tham gia phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-hc-04.docx" },
+        { so: "05/HC", n: 5, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c vi ph\u1EA1m ph\xE1p lu\u1EADt trong vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh (ki\u1EBFn ngh\u1ECB \u0111\u1ED1i v\u1EDBi v\u1EE5 \xE1n h\xE0nh ch\xEDnh c\u1EE5 th\u1EC3)", file: "mau-hc-05.docx" },
+        { so: "06/HC", n: 6, title: "Ki\u1EBFn ngh\u1ECB t\u1ED5ng h\u1EE3p vi ph\u1EA1m", file: "mau-hc-06.docx" },
+        { so: "07/HC", n: 7, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c, ph\xF2ng ng\u1EEBa vi ph\u1EA1m ph\xE1p lu\u1EADt", file: "mau-hc-07.docx" },
+        { so: "08/HC", n: 8, title: "B\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-08.docx" },
+        { so: "09/HC", n: 9, title: "C\xF4ng v\u0103n tr\u1EA3 l\u1EDDi b\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-09.docx" },
+        { so: "10/HC", n: 10, title: "Th\xF4ng b\xE1o r\xFAt kinh nghi\u1EC7m v\u1EC1 ki\u1EC3m s\xE1t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-10.docx" },
+        { so: "11/HC", n: 11, title: "Th\xF4ng b\xE1o \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n", file: "mau-hc-11.docx" },
+        { so: "12/HC", n: 12, title: "B\xE1o c\xE1o (th\xF4ng b\xE1o) k\u1EBFt qu\u1EA3 phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-hc-12.docx" },
+        { so: "13/HC", n: 13, title: "Bi\xEAn b\u1EA3n ki\u1EC3m s\xE1t Bi\xEAn b\u1EA3n phi\xEAn t\xF2a (phi\xEAn h\u1ECDp)", file: "mau-hc-13.docx" },
+        { so: "14/HC", n: 14, title: "Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ECBnh l\u1EA1i", file: "mau-hc-14.docx" },
+        { so: "15/HC", n: 15, title: "Y\xEAu c\u1EA7u cung c\u1EA5p t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-hc-15.docx" },
+        { so: "16/HC", n: 16, title: "Y\xEAu c\u1EA7u chuy\u1EC3n h\u1ED3 s\u01A1 v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-16.docx" },
+        { so: "17/HC", n: 17, title: "Y\xEAu c\u1EA7u chuy\u1EC3n h\u1ED3 s\u01A1 v\u1EE5 \xE1n h\xE0nh ch\xEDnh (L\u1EA7n 2)", file: "mau-hc-17.docx" },
+        { so: "18/HC", n: 18, title: "Phi\u1EBFu chuy\u1EC3n tr\u1EA3 h\u1ED3 s\u01A1 v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-18.docx" },
+        { so: "19/HC", n: 19, title: "Bi\xEAn b\u1EA3n b\xE0n giao h\u1ED3 s\u01A1 v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-19.docx" }
+      ]
+    },
+    {
+      id: "hc-2",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho 2 c\u1EA5p (s\u01A1 th\u1EA9m, ph\xFAc th\u1EA9m)",
+      items: [
+        { so: "20/HC", n: 20, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p s\u01A1 th\u1EA9m", file: "mau-hc-20.docx" },
+        { so: "21/HC", n: 21, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i (b\u1ED5 sung) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m", file: "mau-hc-21.docx" },
+        { so: "22/HC", n: 22, title: "Quy\u1EBFt \u0111\u1ECBnh r\xFAt to\xE0n b\u1ED9 (m\u1ED9t ph\u1EA7n) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m", file: "mau-hc-22.docx" },
+        { so: "23/HC", n: 23, title: "Ki\u1EBFn ngh\u1ECB Quy\u1EBFt \u0111\u1ECBnh (Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng ra quy\u1EBFt \u0111\u1ECBnh) \xE1p d\u1EE5ng (thay \u0111\u1ED5i, h\u1EE7y b\u1ECF) bi\u1EC7n ph\xE1p kh\u1EA9n c\u1EA5p t\u1EA1m th\u1EDDi", file: "mau-hc-23.docx" },
+        { so: "24/HC", n: 24, title: "Y\xEAu c\u1EA7u x\xE1c minh, thu th\u1EADp t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-hc-24.docx" }
+      ]
+    },
+    {
+      id: "hc-3",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p s\u01A1 th\u1EA9m",
+      items: [
+        { so: "25/HC", n: 25, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c c\u1EED ng\u01B0\u1EDDi gi\xE1m h\u1ED9 kh\u1EDFi ki\u1EC7n v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-25.docx" },
+        { so: "26/HC", n: 26, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n", file: "mau-hc-26.docx" },
+        { so: "27/HC", n: 27, title: "Y\xEAu c\u1EA7u sao ch\u1EE5p b\u1EA3n sao \u0111\u01A1n kh\u1EDFi ki\u1EC7n v\xE0 t\xE0i li\u1EC7u, ch\u1EE9ng c\u1EE9", file: "mau-hc-27.docx" },
+        { so: "28/HC", n: 28, title: "Ki\u1EBFn ngh\u1ECB vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n", file: "mau-hc-28.docx" },
+        { so: "29/HC", n: 29, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t, gi\u1EA3i quy\u1EBFt ki\u1EBFn ngh\u1ECB (khi\u1EBFu n\u1EA1i) v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n", file: "mau-hc-29.docx" },
+        { so: "30/HC", n: 30, title: "Ki\u1EBFn ngh\u1ECB \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB) v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n", file: "mau-hc-30.docx" },
+        { so: "31/HC", n: 31, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c th\u1EE5 l\xFD v\u1EE5 \xE1n", file: "mau-hc-31.docx" },
+        { so: "32/HC", n: 32, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c chuy\u1EC3n (kh\xF4ng chuy\u1EC3n) h\u1ED3 s\u01A1 v\u1EE5 \xE1n h\xE0nh ch\xEDnh", file: "mau-hc-32.docx" },
+        { so: "33/HC", n: 33, title: "Ki\u1EBFn ngh\u1ECB Quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a v\u1EE5 \xE1n ra gi\u1EA3i quy\u1EBFt s\u01A1 th\u1EA9m theo th\u1EE7 t\u1EE5c r\xFAt g\u1ECDn", file: "mau-hc-33.docx" },
+        { so: "34/HC", n: 34, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh theo th\u1EE7 t\u1EE5c s\u01A1 th\u1EA9m", file: "mau-hc-34.docx" },
+        { so: "35/HC", n: 35, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a h\xE0nh ch\xEDnh s\u01A1 th\u1EA9m", file: "mau-hc-35.docx" },
+        { so: "36/HC", n: 36, title: "Phi\u1EBFu ki\u1EC3m s\xE1t B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p s\u01A1 th\u1EA9m", file: "mau-hc-36.docx" },
+        { so: "37/HC", n: 37, title: "B\xE1o c\xE1o \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m \u0111\u1ED1i v\u1EDBi B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p s\u01A1 th\u1EA9m", file: "mau-hc-37.docx" }
+      ]
+    },
+    {
+      id: "hc-4",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p ph\xFAc th\u1EA9m",
+      items: [
+        { so: "38/HC", n: 38, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp x\xE9t kh\xE1ng c\xE1o qu\xE1 h\u1EA1n", file: "mau-hc-38.docx" },
+        { so: "39/HC", n: 39, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh ch\u1EA5p nh\u1EADn (kh\xF4ng ch\u1EA5p nh\u1EADn) vi\u1EC7c kh\xE1ng c\xE1o qu\xE1 h\u1EA1n", file: "mau-hc-39.docx" },
+        { so: "40/HC", n: 40, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp x\xE9t ch\u1EADm n\u1ED9p bi\xEAn lai thu ti\u1EC1n t\u1EA1m \u1EE9ng \xE1n ph\xED ph\xFAc th\u1EA9m", file: "mau-hc-40.docx" },
+        { so: "41/HC", n: 41, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh ch\u1EA5p nh\u1EADn (kh\xF4ng ch\u1EA5p nh\u1EADn) vi\u1EC7c ch\u1EADm n\u1ED9p bi\xEAn lai thu ti\u1EC1n t\u1EA1m \u1EE9ng \xE1n ph\xED ph\xFAc th\u1EA9m", file: "mau-hc-41.docx" },
+        { so: "42/HC", n: 42, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c th\u1EE5 l\xFD v\u1EE5 \xE1n \u0111\u1EC3 x\xE9t x\u1EED ph\xFAc th\u1EA9m", file: "mau-hc-42.docx" },
+        { so: "43/HC", n: 43, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt v\u1EE5 \xE1n h\xE0nh ch\xEDnh theo th\u1EE7 t\u1EE5c ph\xFAc th\u1EA9m", file: "mau-hc-43.docx" },
+        { so: "44/HC", n: 44, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a (phi\xEAn h\u1ECDp) ph\xFAc th\u1EA9m", file: "mau-hc-44.docx" },
+        { so: "45/HC", n: 45, title: "Phi\u1EBFu ki\u1EC3m s\xE1t B\u1EA3n \xE1n (Quy\u1EBFt \u0111\u1ECBnh) c\u1EE7a T\xF2a \xE1n c\u1EA5p ph\xFAc th\u1EA9m", file: "mau-hc-45.docx" }
+      ]
+    },
+    {
+      id: "hc-5",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho c\u1EA5p gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)",
+      items: [
+        { so: "46/HC", n: 46, title: "Quy\u1EBFt \u0111\u1ECBnh ho\xE3n thi h\xE0nh \xE1n", file: "mau-hc-46.docx" },
+        { so: "47/HC", n: 47, title: "Y\xEAu c\u1EA7u ho\xE3n thi h\xE0nh \xE1n", file: "mau-hc-47.docx" },
+        { so: "48/HC", n: 48, title: "Th\xF4ng b\xE1o v\u1EC1 x\u1EED l\xFD \u0111\u01A1n (th\xF4ng b\xE1o, ki\u1EBFn ngh\u1ECB) \u0111\u1EC1 ngh\u1ECB kh\xE1ng ngh\u1ECB theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-48.docx" },
+        { so: "49/HC", n: 49, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c gi\u1EA3i quy\u1EBFt \u0111\u01A1n (th\xF4ng b\xE1o, ki\u1EBFn ngh\u1ECB) \u0111\u1EC1 ngh\u1ECB xem x\xE9t theo th\u1EE7 t\u1EE5c gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-49.docx" },
+        { so: "50/HC", n: 50, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t quan \u0111i\u1EC3m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n", file: "mau-hc-50.docx" },
+        { so: "51/HC", n: 51, title: "Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-51.docx" },
+        { so: "52/HC", n: 52, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-52.docx" },
+        { so: "53/HC", n: 53, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i (b\u1ED5 sung) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-53.docx" },
+        { so: "54/HC", n: 54, title: "Quy\u1EBFt \u0111\u1ECBnh r\xFAt to\xE0n b\u1ED9 (m\u1ED9t ph\u1EA7n) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-54.docx" },
+        { so: "55/HC", n: 55, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) (Tr\u01B0\u1EDDng h\u1EE3p Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n c\u1EA5p cao (t\u1ED1i cao) kh\xE1ng ngh\u1ECB)", file: "mau-hc-55.docx" },
+        { so: "56/HC", n: 56, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn t\xF2a gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) (Tr\u01B0\u1EDDng h\u1EE3p Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n c\u1EA5p cao (t\u1ED1i cao) kh\xE1ng ngh\u1ECB)", file: "mau-hc-56.docx" },
+        { so: "57/HC", n: 57, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m)", file: "mau-hc-57.docx" }
+      ]
+    },
+    {
+      id: "hc-6",
+      label: "M\u1EABu d\xF9ng cho c\u1EA5p gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) \u1EDF Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao",
+      items: [
+        { so: "58/HC", n: 58, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c xem x\xE9t ki\u1EBFn ngh\u1ECB theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t \u0111\u1ED1i v\u1EDBi Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-hc-58.docx" },
+        { so: "59/HC", n: 59, title: "T\u1EDD tr\xECnh \u0111\u1EC1 ngh\u1ECB ban h\xE0nh ki\u1EBFn ngh\u1ECB xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-hc-59.docx" },
+        { so: "60/HC", n: 60, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t v\u1EC1 quan \u0111i\u1EC3m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao \u0111\u1ED1i v\u1EDBi ki\u1EBFn ngh\u1ECB c\u1EE7a \u1EE6y ban T\u01B0 ph\xE1p c\u1EE7a Qu\u1ED1c h\u1ED9i (\u0111\u1EC1 ngh\u1ECB c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao)", file: "mau-hc-60.docx" },
+        { so: "61/HC", n: 61, title: "Th\xF4ng b\xE1o v\u1EC1 vi\u1EC7c kh\xF4ng ki\u1EBFn ngh\u1ECB theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-hc-61.docx" },
+        { so: "62/HC", n: 62, title: "Ki\u1EBFn ngh\u1ECB v\u1EC1 vi\u1EC7c xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-hc-62.docx" },
+        { so: "63/HC", n: 63, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t ki\u1EBFn ngh\u1ECB c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao theo th\u1EE7 t\u1EE5c \u0111\u1EB7c bi\u1EC7t", file: "mau-hc-63.docx" },
+        { so: "64/HC", n: 64, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t ki\u1EBFn ngh\u1ECB c\u1EE7a \u1EE6y ban T\u01B0 ph\xE1p c\u1EE7a Qu\u1ED1c h\u1ED9i (\u0111\u1EC1 ngh\u1ECB c\u1EE7a Ch\xE1nh \xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao)", file: "mau-hc-64.docx" },
+        { so: "65/HC", n: 65, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n t\u1ED1i cao t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t l\u1EA1i Quy\u1EBFt \u0111\u1ECBnh gi\xE1m \u0111\u1ED1c th\u1EA9m (t\xE1i th\u1EA9m) c\u1EE7a H\u1ED9i \u0111\u1ED3ng Th\u1EA9m ph\xE1n T\xF2a \xE1n nh\xE2n d\xE2n t\u1ED1i cao", file: "mau-hc-65.docx" }
+      ]
+    },
+    {
+      id: "pl09-1",
+      label: "M\u1EABu \xE1p d\u1EE5ng chung cho Vi\u1EC7n ki\u1EC3m s\xE1t hai c\u1EA5p (c\u1EA5p huy\u1EC7n, c\u1EA5p t\u1EC9nh)",
+      items: [
+        { so: "01/PL09", n: 1, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n c\xF4ng Ki\u1EC3m s\xE1t vi\xEAn ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt v\xE0 tham gia phi\xEAn h\u1ECDp", file: "bieu-pl09.doc" },
+        { so: "02/PL09", n: 2, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m s\xE1t vi\xEAn ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt v\xE0 tham gia phi\xEAn h\u1ECDp", file: "bieu-pl09.doc" },
+        { so: "03/PL09", n: 3, title: "Quy\u1EBFt \u0111\u1ECBnh ph\xE2n c\xF4ng Ki\u1EC3m tra vi\xEAn nghi\xEAn c\u1EE9u, l\u1EADp h\u1ED3 s\u01A1 ki\u1EC3m s\xE1t", file: "bieu-pl09.doc" },
+        { so: "04/PL09", n: 4, title: "Quy\u1EBFt \u0111\u1ECBnh thay \u0111\u1ED5i Ki\u1EC3m tra vi\xEAn nghi\xEAn c\u1EE9u, l\u1EADp h\u1ED3 s\u01A1 ki\u1EC3m s\xE1t", file: "bieu-pl09.doc" },
+        { so: "05/PL09", n: 5, title: "B\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt vi\u1EC7c xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "06/PL09", n: 6, title: "C\xF4ng v\u0103n tr\u1EA3 l\u1EDDi b\xE1o c\xE1o th\u1EC9nh th\u1ECB \u0111\u01B0\u1EDDng l\u1ED1i gi\u1EA3i quy\u1EBFt vi\u1EC7c xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "07/PL09", n: 7, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c vi ph\u1EA1m ph\xE1p lu\u1EADt trong vi\u1EC7c xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh t\u1EA1i T\xF2a \xE1n nh\xE2n d\xE2n", file: "bieu-pl09.doc" },
+        { so: "08/PL09", n: 8, title: "Ki\u1EBFn ngh\u1ECB t\u1ED5ng h\u1EE3p vi ph\u1EA1m", file: "bieu-pl09.doc" },
+        { so: "09/PL09", n: 9, title: "Ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c, ph\xF2ng ng\u1EEBa vi ph\u1EA1m ph\xE1p lu\u1EADt", file: "bieu-pl09.doc" },
+        { so: "10/PL09", n: 10, title: "B\xE1o c\xE1o (th\xF4ng b\xE1o) k\u1EBFt qu\u1EA3 phi\xEAn h\u1ECDp", file: "bieu-pl09.doc" }
+      ]
+    },
+    {
+      id: "pl09-2",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho Vi\u1EC7n ki\u1EC3m s\xE1t c\u1EA5p huy\u1EC7n",
+      items: [
+        { so: "11/PL09", n: 11, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o th\u1EE5 l\xFD h\u1ED3 s\u01A1 \u0111\u1EC1 ngh\u1ECB xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "12/PL09", n: 12, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh t\u1EA1m \u0111\xECnh ch\u1EC9 vi\u1EC7c xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "13/PL09", n: 13, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "14/PL09", n: 14, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t, quy\u1EBFt \u0111\u1ECBnh \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "15/PL09", n: 15, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt c\u1EE7a T\xF2a \xE1n trong vi\u1EC7c \xE1p d\u1EE5ng bi\u1EC7n ph\xE1p x\u1EED l\xFD h\xE0nh ch\xEDnh", file: "bieu-pl09.doc" },
+        { so: "16/PL09", n: 16, title: "Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB", file: "bieu-pl09.doc" },
+        { so: "17/PL09", n: 17, title: "Quy\u1EBFt \u0111\u1ECBnh r\xFAt to\xE0n b\u1ED9 (m\u1ED9t ph\u1EA7n) Quy\u1EBFt \u0111\u1ECBnh kh\xE1ng ngh\u1ECB", file: "bieu-pl09.doc" }
+      ]
+    },
+    {
+      id: "pl09-3",
+      label: "M\u1EABu \xE1p d\u1EE5ng cho Vi\u1EC7n ki\u1EC3m s\xE1t c\u1EA5p t\u1EC9nh",
+      items: [
+        { so: "18/PL09", n: 18, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Th\xF4ng b\xE1o th\u1EE5 l\xFD \u0111\u01A1n khi\u1EBFu n\u1EA1i (v\u0103n b\u1EA3n ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB)", file: "bieu-pl09.doc" },
+        { so: "19/PL09", n: 19, title: "B\xE1o c\xE1o \u0111\u1EC1 xu\u1EA5t vi\u1EC7c xem x\xE9t, gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB)", file: "bieu-pl09.doc" },
+        { so: "20/PL09", n: 20, title: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn t\u1EA1i phi\xEAn h\u1ECDp xem x\xE9t, gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB)", file: "bieu-pl09.doc" },
+        { so: "21/PL09", n: 21, title: "Phi\u1EBFu ki\u1EC3m s\xE1t Quy\u1EBFt \u0111\u1ECBnh gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i (ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB)", file: "bieu-pl09.doc" }
+      ]
+    }
+  ];
+  var BIEU_410_PACKS = [
+    { href: "qd-410.pdf", label: "T\u1EA3i Quy\u1EBFt \u0111\u1ECBnh 410 (PDF, \u0111\xE3 h\u1EBFt hi\u1EC7u l\u1EF1c)" },
+    { href: "danh-muc-ds.docx", label: "Danh m\u1EE5c d\xE2n s\u1EF1" },
+    { href: "bo-65-ds.docx", label: "C\u1EA3 b\u1ED9 65 m\u1EABu DS" },
+    { href: "danh-muc-hc.docx", label: "Danh m\u1EE5c h\xE0nh ch\xEDnh" },
+    { href: "bo-65-hc.docx", label: "C\u1EA3 b\u1ED9 65 m\u1EABu HC" },
+    { href: "danh-muc-pl09.docx", label: "Danh m\u1EE5c PL09" },
+    { href: "bieu-pl09.doc", label: "C\u1EA3 b\u1ED9 21 m\u1EABu PL09" }
+  ];
+
+  // src/lib/kn-tc/dates.ts
+  var HOLIDAYS = /* @__PURE__ */ new Set([
+    "2026-01-01",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-21",
+    "2026-02-22",
+    "2026-04-26",
+    "2026-04-30",
+    "2026-05-01",
+    "2026-09-02",
+    "2027-01-01",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-04-16",
+    "2027-04-30",
+    "2027-05-01",
+    "2027-09-02"
+  ]);
+  function parseIso(iso) {
+    const m2 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    if (!m2) return null;
+    const d = new Date(Number(m2[1]), Number(m2[2]) - 1, Number(m2[3]), 0, 0, 0, 0);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  function toIso(d) {
+    const y = d.getFullYear();
+    const m2 = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m2}-${day}`;
+  }
+  function formatVi(d) {
+    return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+  }
+  function startOfDay(d) {
+    const n = new Date(d);
+    n.setHours(0, 0, 0, 0);
+    return n;
+  }
+  function isNonWorking(d) {
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) return true;
+    return HOLIDAYS.has(toIso(d));
+  }
+  function addCalendarDays(start, n) {
+    const d = startOfDay(start);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function addWorkingDays(start, n) {
+    const d = startOfDay(start);
+    let left = n;
+    while (left > 0) {
+      d.setDate(d.getDate() + 1);
+      if (!isNonWorking(d)) left -= 1;
+    }
+    return d;
+  }
+  function workingDaysRemaining(deadline, now = /* @__PURE__ */ new Date()) {
+    const end = startOfDay(deadline);
+    const d = startOfDay(now);
+    if (end.getTime() < d.getTime()) return 0;
+    let n = 0;
+    while (d.getTime() < end.getTime()) {
+      d.setDate(d.getDate() + 1);
+      if (!isNonWorking(d)) n += 1;
+    }
+    return n;
+  }
+  function urgencyOf(deadline, now = /* @__PURE__ */ new Date()) {
+    const ms = deadline.getTime() - now.getTime();
+    if (ms < 0) return "overdue";
+    if (ms <= 12 * 36e5) return "due";
+    const days = (startOfDay(deadline).getTime() - startOfDay(now).getTime()) / 864e5;
+    if (days <= 3) return "soon";
+    return "ok";
+  }
+  function remainLabel(deadline, now = /* @__PURE__ */ new Date(), kind = "calendar") {
+    const ms = deadline.getTime() - now.getTime();
+    if (ms < 0) {
+      const late = Math.abs(ms);
+      if (late < 864e5) return `Qu\xE1 h\u1EA1n ${Math.max(1, Math.round(late / 36e5))} gi\u1EDD`;
+      return `Qu\xE1 h\u1EA1n ${Math.ceil(late / 864e5)} ng\xE0y`;
+    }
+    if (kind === "hours" || ms < 864e5) {
+      return `C\xF2n ${Math.max(1, Math.round(ms / 36e5))} gi\u1EDD`;
+    }
+    if (kind === "working") {
+      return `C\xF2n ${workingDaysRemaining(deadline, now)} ng\xE0y l\xE0m vi\u1EC7c`;
+    }
+    const days = Math.ceil(ms / 864e5);
+    return `C\xF2n ${days} ng\xE0y`;
+  }
+
+  // src/lib/ks-ds/dates.ts
+  function addMonths(start, n) {
+    const d = startOfDay(start);
+    const day = d.getDate();
+    d.setMonth(d.getMonth() + n);
+    if (d.getDate() < day) d.setDate(0);
+    return startOfDay(d);
+  }
+
+  // src/lib/ks-ds/compute.ts
+  var EMPTY_OPTS = {
+    nhanDon: "buu-chinh",
+    loaiVu: "ds-hn",
+    phucTap: false,
+    lyDo: false,
+    cap: "cung-cap",
+    ksvVang: false,
+    keoDai: false,
+    phien: "so-tham",
+    knDon: "lan-dau"
+  };
+  var TRACKS = [
+    { id: "xu-ly-don", short: "Nh\u1EADn \u0111\u01A1n", label: "T\xF2a nh\u1EADn \u0111\u01A1n v\xE0 ph\xE2n c\xF4ng Th\u1EA9m ph\xE1n", hint: "\u0110i\u1EC1u 191" },
+    { id: "xem-don", short: "Xem \u0111\u01A1n", label: "Th\u1EA9m ph\xE1n xem x\xE9t \u0111\u01A1n kh\u1EDFi ki\u1EC7n", hint: "\u0110i\u1EC1u 191.3" },
+    { id: "kien-nghi-don", short: "Tr\u1EA3 \u0111\u01A1n", label: "Vi\u1EC7n ki\u1EC3m s\xE1t ki\u1EBFn ngh\u1ECB vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n", hint: "\u0110i\u1EC1u 194" },
+    { id: "chuan-bi", short: "Chu\u1EA9n b\u1ECB", label: "Th\u1EDDi h\u1EA1n chu\u1EA9n b\u1ECB x\xE9t x\u1EED s\u01A1 th\u1EA9m", hint: "\u0110i\u1EC1u 203" },
+    { id: "mo-phien", short: "M\u1EDF phi\xEAn t\xF2a", label: "Th\u1EDDi h\u1EA1n m\u1EDF phi\xEAn t\xF2a sau quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED", hint: "\u0110i\u1EC1u 203.4 \xB7 286.2" },
+    { id: "gui-qd", short: "G\u1EEDi VKS", label: "T\xF2a g\u1EEDi quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED cho Vi\u1EC7n ki\u1EC3m s\xE1t", hint: "\u0110i\u1EC1u 220.2" },
+    { id: "nghien-cuu", short: "Nghi\xEAn c\u1EE9u", label: "Vi\u1EC7n ki\u1EC3m s\xE1t nghi\xEAn c\u1EE9u h\u1ED3 s\u01A1 khi tham gia phi\xEAn t\xF2a", hint: "\u0110i\u1EC1u 220.2 \xB7 21.2" },
+    { id: "kn-ban-an", short: "KN b\u1EA3n \xE1n", label: "Kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m b\u1EA3n \xE1n s\u01A1 th\u1EA9m", hint: "\u0110i\u1EC1u 280.1" },
+    { id: "kn-qd", short: "KN quy\u1EBFt \u0111\u1ECBnh", label: "Kh\xE1ng ngh\u1ECB quy\u1EBFt \u0111\u1ECBnh t\u1EA1m \u0111\xECnh ch\u1EC9, \u0111\xECnh ch\u1EC9", hint: "\u0110i\u1EC1u 280.2" },
+    { id: "phuc-tham", short: "Ph\xFAc th\u1EA9m", label: "Chu\u1EA9n b\u1ECB x\xE9t x\u1EED ph\xFAc th\u1EA9m", hint: "\u0110i\u1EC1u 286" },
+    { id: "gdt", short: "Gi\xE1m \u0111\u1ED1c th\u1EA9m", label: "Th\u1EDDi h\u1EA1n kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m", hint: "\u0110i\u1EC1u 334" },
+    { id: "gdt-ho-so", short: "H\u1ED3 s\u01A1 G\u0110T", label: "Vi\u1EC7n ki\u1EC3m s\xE1t nghi\xEAn c\u1EE9u h\u1ED3 s\u01A1 do Ch\xE1nh \xE1n kh\xE1ng ngh\u1ECB", hint: "\u0110i\u1EC1u 336.2" }
+  ];
+  var NGOAI_LE = "Kh\xF4ng \xE1p d\u1EE5ng cho v\u1EE5 \xE1n x\xE9t x\u1EED theo th\u1EE7 t\u1EE5c r\xFAt g\u1ECDn v\xE0 v\u1EE5 \xE1n c\xF3 y\u1EBFu t\u1ED1 n\u01B0\u1EDBc ngo\xE0i.";
+  function m(id, label, spanLabel, at, cite, kind, hint) {
+    return { id, label, spanLabel, at, cite, kind, hint };
+  }
+  function computeKsDs(track, opts, input) {
+    const moc = parseIso(input.moc);
+    if (!moc) return null;
+    const notes = [
+      "Ng\xE0y d\u01B0\u01A1ng l\u1ECBch: c\u1ED9ng \u0111\u1EE7 s\u1ED1 ng\xE0y, kh\xF4ng t\xEDnh ng\xE0y m\u1ED1c. Th\xE1ng: l\u1EA5y ng\xE0y t\u01B0\u01A1ng \u1EE9ng. Ng\xE0y l\xE0m vi\u1EC7c b\u1ECF th\u1EE9 b\u1EA3y, ch\u1EE7 nh\u1EADt v\xE0 ng\xE0y l\u1EC5 \u0111\xE3 nh\u1EADp cho n\u0103m 2026\u20132027."
+    ];
+    const cites = ["B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng d\xE2n s\u1EF1 n\u0103m 2015, v\u0103n b\u1EA3n h\u1EE3p nh\u1EA5t, \u0111\xE3 s\u1EEDa b\u1EDFi Lu\u1EADt 85/2025/QH15 (hi\u1EC7u l\u1EF1c 01/7/2025)."];
+    if (track === "xu-ly-don") {
+      const ms = [
+        m("phan-cong", "Ch\xE1nh \xE1n ph\xE2n c\xF4ng Th\u1EA9m ph\xE1n xem x\xE9t \u0111\u01A1n", "03 ng\xE0y l\xE0m vi\u1EC7c", addWorkingDays(moc, 3), "\u0110i\u1EC1u 191 kho\u1EA3n 2", "working")
+      ];
+      if (opts.nhanDon === "buu-chinh") {
+        ms.unshift(
+          m("thong-bao", "T\xF2a g\u1EEDi th\xF4ng b\xE1o \u0111\xE3 nh\u1EADn \u0111\u01A1n qua b\u01B0u ch\xEDnh", "02 ng\xE0y l\xE0m vi\u1EC7c", addWorkingDays(moc, 2), "\u0110i\u1EC1u 191 kho\u1EA3n 1", "working")
+        );
+      } else if (opts.nhanDon === "truc-tiep") {
+        notes.push("N\u1ED9p tr\u1EF1c ti\u1EBFp: T\xF2a c\u1EA5p ngay gi\u1EA5y x\xE1c nh\u1EADn \u0111\xE3 nh\u1EADn \u0111\u01A1n. Kh\xF4ng c\u1ED9ng th\xEAm h\u1EA1n.");
+      } else {
+        notes.push("G\u1EEDi tr\u1EF1c tuy\u1EBFn: T\xF2a th\xF4ng b\xE1o ngay qua C\u1ED5ng th\xF4ng tin \u0111i\u1EC7n t\u1EED (n\u1EBFu c\xF3). Kh\xF4ng c\u1ED9ng th\xEAm h\u1EA1n.");
+      }
+      notes.push("H\u1EA1n Th\u1EA9m ph\xE1n xem x\xE9t \u0111\u01A1n (05 ng\xE0y l\xE0m vi\u1EC7c) t\xEDnh t\u1EEB ng\xE0y \u0111\u01B0\u1EE3c ph\xE2n c\xF4ng, kh\xF4ng t\xEDnh t\u1EEB ng\xE0y nh\u1EADn \u0111\u01A1n. D\xF9ng kh\xE2u \xABXem \u0111\u01A1n\xBB.");
+      return { title: "Nh\u1EADn \u0111\u01A1n kh\u1EDFi ki\u1EC7n", milestones: ms, notes, cites };
+    }
+    if (track === "xem-don") {
+      return {
+        title: "Th\u1EA9m ph\xE1n xem x\xE9t \u0111\u01A1n",
+        milestones: [
+          m("xem", "Xem x\xE9t \u0111\u01A1n v\xE0 y\xEAu c\u1EA7u s\u1EEDa \u0111\u1ED5i, th\u1EE5 l\xFD, chuy\u1EC3n \u0111\u01A1n ho\u1EB7c tr\u1EA3 l\u1EA1i \u0111\u01A1n", "05 ng\xE0y l\xE0m vi\u1EC7c", addWorkingDays(moc, 5), "\u0110i\u1EC1u 191 kho\u1EA3n 3", "working", "M\u1ED1c l\xE0 ng\xE0y Th\u1EA9m ph\xE1n \u0111\u01B0\u1EE3c ph\xE2n c\xF4ng.")
+        ],
+        notes,
+        cites
+      };
+    }
+    if (track === "kien-nghi-don") {
+      const capTren = opts.knDon === "cap-tren";
+      return {
+        title: capTren ? "Ki\u1EBFn ngh\u1ECB c\u1EA5p tr\xEAn v\u1EC1 vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n" : "Ki\u1EBFn ngh\u1ECB vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n",
+        milestones: [
+          m(
+            "kn",
+            capTren ? "Vi\u1EC7n ki\u1EC3m s\xE1t ki\u1EBFn ngh\u1ECB Ch\xE1nh \xE1n T\xF2a \xE1n c\u1EA5p tr\xEAn" : "Vi\u1EC7n ki\u1EC3m s\xE1t ki\u1EBFn ngh\u1ECB T\xF2a \xE1n \u0111\xE3 tr\u1EA3 l\u1EA1i \u0111\u01A1n",
+            "10 ng\xE0y",
+            addCalendarDays(moc, 10),
+            capTren ? "\u0110i\u1EC1u 194 kho\u1EA3n 5" : "\u0110i\u1EC1u 194 kho\u1EA3n 1",
+            "calendar",
+            capTren ? "M\u1ED1c l\xE0 ng\xE0y nh\u1EADn quy\u1EBFt \u0111\u1ECBnh tr\u1EA3 l\u1EDDi khi\u1EBFu n\u1EA1i, ki\u1EBFn ngh\u1ECB." : "M\u1ED1c l\xE0 ng\xE0y nh\u1EADn v\u0103n b\u1EA3n tr\u1EA3 l\u1EA1i \u0111\u01A1n."
+          )
+        ],
+        notes: notes.concat([
+          "Kho\u1EA3n 6 \u0110i\u1EC1u 194 (s\u1EEDa b\u1EDFi Lu\u1EADt 85/2025) : Ch\xE1nh \xE1n c\u1EA5p tr\xEAn gi\u1EA3i quy\u1EBFt trong 10 ng\xE0y k\u1EC3 t\u1EEB ng\xE0y nh\u1EADn khi\u1EBFu n\u1EA1i, ki\u1EBFn ngh\u1ECB. Kho\u1EA3n 7 \u0111\xE3 b\xE3i b\u1ECF."
+        ]),
+        cites
+      };
+    }
+    if (track === "chuan-bi") {
+      const dai = opts.loaiVu === "ds-hn";
+      const base = addMonths(moc, dai ? 4 : 2);
+      const ms = [
+        m(
+          "chinh",
+          dai ? "H\u1EBFt h\u1EA1n chu\u1EA9n b\u1ECB x\xE9t x\u1EED tranh ch\u1EA5p d\xE2n s\u1EF1, h\xF4n nh\xE2n v\xE0 gia \u0111\xECnh" : "H\u1EBFt h\u1EA1n chu\u1EA9n b\u1ECB x\xE9t x\u1EED tranh ch\u1EA5p kinh doanh th\u01B0\u01A1ng m\u1EA1i, lao \u0111\u1ED9ng",
+          dai ? "04 th\xE1ng" : "02 th\xE1ng",
+          base,
+          dai ? "\u0110i\u1EC1u 203 kho\u1EA3n 1 \u0111i\u1EC3m a \u2014 \u0110i\u1EC1u 26 v\xE0 \u0110i\u1EC1u 28" : "\u0110i\u1EC1u 203 kho\u1EA3n 1 \u0111i\u1EC3m b \u2014 \u0110i\u1EC1u 30 v\xE0 \u0110i\u1EC1u 32",
+          "calendar",
+          "M\u1ED1c l\xE0 ng\xE0y th\u1EE5 l\xFD v\u1EE5 \xE1n."
+        )
+      ];
+      if (opts.phucTap) {
+        ms.push(
+          m(
+            "gia",
+            "H\u1EBFt h\u1EA1n khi c\xF3 quy\u1EBFt \u0111\u1ECBnh gia h\u1EA1n",
+            dai ? "th\xEAm kh\xF4ng qu\xE1 02 th\xE1ng" : "th\xEAm kh\xF4ng qu\xE1 01 th\xE1ng",
+            addMonths(base, dai ? 2 : 1),
+            "\u0110i\u1EC1u 203 kho\u1EA3n 1",
+            "calendar",
+            "Ch\u1EC9 khi v\u1EE5 \xE1n ph\u1EE9c t\u1EA1p ho\u1EB7c c\xF3 s\u1EF1 ki\u1EC7n b\u1EA5t kh\u1EA3 kh\xE1ng, tr\u1EDF ng\u1EA1i kh\xE1ch quan v\xE0 Ch\xE1nh \xE1n \u0111\xE3 quy\u1EBFt \u0111\u1ECBnh gia h\u1EA1n."
+          )
+        );
+      }
+      notes.push(NGOAI_LE);
+      notes.push("Trong h\u1EA1n chu\u1EA9n b\u1ECB, T\xF2a ra quy\u1EBFt \u0111\u1ECBnh c\xF4ng nh\u1EADn th\u1ECFa thu\u1EADn, t\u1EA1m \u0111\xECnh ch\u1EC9, \u0111\xECnh ch\u1EC9 ho\u1EB7c \u0111\u01B0a v\u1EE5 \xE1n ra x\xE9t x\u1EED (\u0110i\u1EC1u 203 kho\u1EA3n 3).");
+      return { title: "Chu\u1EA9n b\u1ECB x\xE9t x\u1EED s\u01A1 th\u1EA9m", milestones: ms, notes, cites };
+    }
+    if (track === "mo-phien") {
+      const pt = opts.phien === "phuc-tham";
+      const months = opts.lyDo ? 2 : 1;
+      return {
+        title: pt ? "M\u1EDF phi\xEAn t\xF2a ph\xFAc th\u1EA9m" : "M\u1EDF phi\xEAn t\xF2a s\u01A1 th\u1EA9m",
+        milestones: [
+          m(
+            "mo",
+            opts.lyDo ? "H\u1EBFt h\u1EA1n m\u1EDF phi\xEAn t\xF2a khi c\xF3 l\xFD do ch\xEDnh \u0111\xE1ng" : "H\u1EBFt h\u1EA1n m\u1EDF phi\xEAn t\xF2a",
+            months === 1 ? "01 th\xE1ng" : "02 th\xE1ng",
+            addMonths(moc, months),
+            pt ? "\u0110i\u1EC1u 286 kho\u1EA3n 2" : "\u0110i\u1EC1u 203 kho\u1EA3n 4",
+            "calendar",
+            "M\u1ED1c l\xE0 ng\xE0y c\xF3 quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a v\u1EE5 \xE1n ra x\xE9t x\u1EED."
+          )
+        ],
+        notes,
+        cites
+      };
+    }
+    if (track === "gui-qd") {
+      return {
+        title: "G\u1EEDi quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a v\u1EE5 \xE1n ra x\xE9t x\u1EED",
+        milestones: [
+          m("gui", "T\xF2a g\u1EEDi quy\u1EBFt \u0111\u1ECBnh cho \u0111\u01B0\u01A1ng s\u1EF1 v\xE0 Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p", "03 ng\xE0y l\xE0m vi\u1EC7c", addWorkingDays(moc, 3), "\u0110i\u1EC1u 220 kho\u1EA3n 2", "working", "M\u1ED1c l\xE0 ng\xE0y ra quy\u1EBFt \u0111\u1ECBnh.")
+        ],
+        notes: notes.concat(["N\u1EBFu Vi\u1EC7n ki\u1EC3m s\xE1t tham gia phi\xEAn t\xF2a theo kho\u1EA3n 2 \u0110i\u1EC1u 21 th\xEC T\xF2a c\xF2n ph\u1EA3i g\u1EEDi h\u1ED3 s\u01A1. H\u1EA1n nghi\xEAn c\u1EE9u 15 ng\xE0y t\xEDnh \u1EDF kh\xE2u \xABNghi\xEAn c\u1EE9u\xBB, t\u1EEB ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t nh\u1EADn h\u1ED3 s\u01A1."]),
+        cites
+      };
+    }
+    if (track === "nghien-cuu") {
+      return {
+        title: "Nghi\xEAn c\u1EE9u h\u1ED3 s\u01A1 \u0111\u1EC3 tham gia phi\xEAn t\xF2a",
+        milestones: [
+          m("nc", "Vi\u1EC7n ki\u1EC3m s\xE1t nghi\xEAn c\u1EE9u v\xE0 tr\u1EA3 h\u1ED3 s\u01A1 cho T\xF2a \xE1n", "15 ng\xE0y", addCalendarDays(moc, 15), "\u0110i\u1EC1u 220 kho\u1EA3n 2", "calendar", "M\u1ED1c l\xE0 ng\xE0y nh\u1EADn h\u1ED3 s\u01A1 c\xF9ng quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED.")
+        ],
+        notes: notes.concat([
+          "Ch\u1EC9 khi Vi\u1EC7n ki\u1EC3m s\xE1t tham gia phi\xEAn t\xF2a theo kho\u1EA3n 2 \u0110i\u1EC1u 21: v\u1EE5 \xE1n T\xF2a \xE1n thu th\u1EADp ch\u1EE9ng c\u1EE9; tranh ch\u1EA5p t\xE0i s\u1EA3n c\xF4ng, l\u1EE3i \xEDch c\xF4ng c\u1ED9ng, quy\u1EC1n s\u1EED d\u1EE5ng \u0111\u1EA5t, nh\xE0 \u1EDF; \u0111\u01B0\u01A1ng s\u1EF1 l\xE0 ng\u01B0\u1EDDi ch\u01B0a th\xE0nh ni\xEAn, m\u1EA5t ho\u1EB7c h\u1EA1n ch\u1EBF n\u0103ng l\u1EF1c h\xE0nh vi d\xE2n s\u1EF1, c\xF3 kh\xF3 kh\u0103n trong nh\u1EADn th\u1EE9c, l\xE0m ch\u1EE7 h\xE0nh vi; ho\u1EB7c kho\u1EA3n 2 \u0110i\u1EC1u 4."
+        ]),
+        cites
+      };
+    }
+    if (track === "kn-ban-an") {
+      const tren = opts.cap === "cap-tren";
+      notes.push(
+        opts.ksvVang ? "Ki\u1EC3m s\xE1t vi\xEAn kh\xF4ng tham gia phi\xEAn t\xF2a: m\u1ED1c ph\u1EA3i l\xE0 ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p nh\u1EADn \u0111\u01B0\u1EE3c b\u1EA3n \xE1n (\u0110i\u1EC1u 280 kho\u1EA3n 1)." : "Ki\u1EC3m s\xE1t vi\xEAn \u0111\xE3 tham gia phi\xEAn t\xF2a: m\u1ED1c l\xE0 ng\xE0y tuy\xEAn \xE1n."
+      );
+      return {
+        title: tren ? "Kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\u1EA5p tr\xEAn" : "Kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p",
+        milestones: [
+          m(
+            "kn",
+            tren ? "H\u1EBFt h\u1EA1n kh\xE1ng ngh\u1ECB c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\u1EA5p tr\xEAn tr\u1EF1c ti\u1EBFp" : "H\u1EBFt h\u1EA1n kh\xE1ng ngh\u1ECB c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p",
+            tren ? "01 th\xE1ng" : "15 ng\xE0y",
+            tren ? addMonths(moc, 1) : addCalendarDays(moc, 15),
+            "\u0110i\u1EC1u 280 kho\u1EA3n 1",
+            "calendar"
+          )
+        ],
+        notes,
+        cites
+      };
+    }
+    if (track === "kn-qd") {
+      const tren = opts.cap === "cap-tren";
+      return {
+        title: "Kh\xE1ng ngh\u1ECB quy\u1EBFt \u0111\u1ECBnh t\u1EA1m \u0111\xECnh ch\u1EC9, \u0111\xECnh ch\u1EC9",
+        milestones: [
+          m(
+            "kn",
+            tren ? "H\u1EBFt h\u1EA1n c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\u1EA5p tr\xEAn tr\u1EF1c ti\u1EBFp" : "H\u1EBFt h\u1EA1n c\u1EE7a Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p",
+            tren ? "10 ng\xE0y" : "07 ng\xE0y",
+            addCalendarDays(moc, tren ? 10 : 7),
+            "\u0110i\u1EC1u 280 kho\u1EA3n 2",
+            "calendar",
+            "M\u1ED1c l\xE0 ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p nh\u1EADn \u0111\u01B0\u1EE3c quy\u1EBFt \u0111\u1ECBnh."
+          )
+        ],
+        notes,
+        cites
+      };
+    }
+    if (track === "phuc-tham") {
+      const base = addMonths(moc, 2);
+      const ms = [
+        m("chinh", "H\u1EBFt h\u1EA1n chu\u1EA9n b\u1ECB x\xE9t x\u1EED ph\xFAc th\u1EA9m", "02 th\xE1ng", base, "\u0110i\u1EC1u 286 kho\u1EA3n 1", "calendar", "M\u1ED1c l\xE0 ng\xE0y th\u1EE5 l\xFD v\u1EE5 \xE1n ph\xFAc th\u1EA9m.")
+      ];
+      if (opts.phucTap) {
+        ms.push(
+          m("gia", "H\u1EBFt h\u1EA1n khi \u0111\u01B0\u1EE3c k\xE9o d\xE0i", "th\xEAm kh\xF4ng qu\xE1 01 th\xE1ng", addMonths(base, 1), "\u0110i\u1EC1u 286 kho\u1EA3n 1", "calendar")
+        );
+      }
+      notes.push(NGOAI_LE + " \u0110i\u1EC1u 286 kho\u1EA3n 4.");
+      return { title: "Chu\u1EA9n b\u1ECB x\xE9t x\u1EED ph\xFAc th\u1EA9m", milestones: ms, notes, cites };
+    }
+    if (track === "gdt") {
+      const ms = [
+        m("chinh", "H\u1EBFt h\u1EA1n kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m", "03 n\u0103m", addMonths(moc, 36), "\u0110i\u1EC1u 334 kho\u1EA3n 1", "calendar", "M\u1ED1c l\xE0 ng\xE0y b\u1EA3n \xE1n, quy\u1EBFt \u0111\u1ECBnh c\xF3 hi\u1EC7u l\u1EF1c ph\xE1p lu\u1EADt.")
+      ];
+      if (opts.keoDai) {
+        ms.push(
+          m(
+            "keo",
+            "H\u1EBFt h\u1EA1n khi \u0111\u01B0\u1EE3c k\xE9o d\xE0i th\xEAm",
+            "th\xEAm 02 n\u0103m",
+            addMonths(moc, 60),
+            "\u0110i\u1EC1u 334 kho\u1EA3n 2",
+            "calendar",
+            "Ch\u1EC9 khi \u0111\u01B0\u01A1ng s\u1EF1 \u0111\xE3 c\xF3 \u0111\u01A1n v\xE0 sau khi h\u1EBFt h\u1EA1n 03 n\u0103m v\u1EABn c\xF3 \u0111\u01A1n, \u0111\u1ED3ng th\u1EDDi b\u1EA3n \xE1n c\xF3 vi ph\u1EA1m nghi\xEAm tr\u1ECDng theo kho\u1EA3n 1 \u0110i\u1EC1u 326."
+          )
+        );
+      }
+      notes.push("T\u1EEB 01/7/2025, Vi\u1EC7n tr\u01B0\u1EDFng Vi\u1EC7n ki\u1EC3m s\xE1t nh\xE2n d\xE2n c\u1EA5p t\u1EC9nh kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m b\u1EA3n \xE1n, quy\u1EBFt \u0111\u1ECBnh c\u1EE7a T\xF2a \xE1n nh\xE2n d\xE2n khu v\u1EF1c (\u0110i\u1EC1u 331 kho\u1EA3n 2, s\u1EEDa b\u1EDFi Lu\u1EADt 85/2025). Th\u1EDDi h\u1EA1n v\u1EABn l\xE0 \u0110i\u1EC1u 334.");
+      return { title: "Kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m", milestones: ms, notes, cites };
+    }
+    return {
+      title: "Nghi\xEAn c\u1EE9u h\u1ED3 s\u01A1 gi\xE1m \u0111\u1ED1c th\u1EA9m do Ch\xE1nh \xE1n kh\xE1ng ngh\u1ECB",
+      milestones: [
+        m("nc", "Vi\u1EC7n ki\u1EC3m s\xE1t nghi\xEAn c\u1EE9u v\xE0 chuy\u1EC3n h\u1ED3 s\u01A1 cho T\xF2a \xE1n c\xF3 th\u1EA9m quy\u1EC1n", "15 ng\xE0y", addCalendarDays(moc, 15), "\u0110i\u1EC1u 336 kho\u1EA3n 2", "calendar", "M\u1ED1c l\xE0 ng\xE0y nh\u1EADn h\u1ED3 s\u01A1. \u0110i\u1EC1u 336 \u0111\u01B0\u1EE3c s\u1EEDa b\u1EDFi Lu\u1EADt 85/2025.")
+      ],
+      notes: notes.concat(["N\u1EBFu Vi\u1EC7n tr\u01B0\u1EDFng kh\xE1ng ngh\u1ECB th\xEC quy\u1EBFt \u0111\u1ECBnh v\xE0 h\u1ED3 s\u01A1 \u0111\u01B0\u1EE3c g\u1EEDi ngay cho T\xF2a \xE1n c\xF3 th\u1EA9m quy\u1EC1n gi\xE1m \u0111\u1ED1c th\u1EA9m (\u0110i\u1EC1u 336 kho\u1EA3n 3), kh\xF4ng d\xF9ng h\u1EA1n 15 ng\xE0y n\xE0y."]),
+      cites
+    };
+  }
+
+  // src/lib/ks-ds/matrix.ts
+  var TRA_CUU = [
+    { nhom: "\u0110\u01A1n", moc: "Nh\u1EADn \u0111\u01A1n qua b\u01B0u ch\xEDnh", han: "02 ng\xE0y l\xE0m vi\u1EC7c g\u1EEDi th\xF4ng b\xE1o \u0111\xE3 nh\u1EADn \u0111\u01A1n", cite: "\u0110i\u1EC1u 191 kho\u1EA3n 1" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y nh\u1EADn \u0111\u01A1n kh\u1EDFi ki\u1EC7n", han: "03 ng\xE0y l\xE0m vi\u1EC7c Ch\xE1nh \xE1n ph\xE2n c\xF4ng Th\u1EA9m ph\xE1n", cite: "\u0110i\u1EC1u 191 kho\u1EA3n 2" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y Th\u1EA9m ph\xE1n \u0111\u01B0\u1EE3c ph\xE2n c\xF4ng", han: "05 ng\xE0y l\xE0m vi\u1EC7c xem x\xE9t \u0111\u01A1n", cite: "\u0110i\u1EC1u 191 kho\u1EA3n 3" },
+    { nhom: "\u0110\u01A1n", moc: "Y\xEAu c\u1EA7u s\u1EEDa \u0111\u1ED5i, b\u1ED5 sung \u0111\u01A1n", han: "kh\xF4ng qu\xE1 01 th\xE1ng; gia h\u1EA1n kh\xF4ng qu\xE1 15 ng\xE0y", cite: "\u0110i\u1EC1u 193 kho\u1EA3n 1" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y nh\u1EADn gi\u1EA5y b\xE1o n\u1ED9p t\u1EA1m \u1EE9ng \xE1n ph\xED", han: "07 ng\xE0y n\u1ED9p t\u1EA1m \u1EE9ng \xE1n ph\xED v\xE0 bi\xEAn lai", cite: "\u0110i\u1EC1u 195 kho\u1EA3n 2" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t nh\u1EADn v\u0103n b\u1EA3n tr\u1EA3 l\u1EA1i \u0111\u01A1n", han: "10 ng\xE0y \u0111\u01B0\u1EE3c ki\u1EBFn ngh\u1ECB", cite: "\u0110i\u1EC1u 194 kho\u1EA3n 1" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y \u0111\u01B0\u1EE3c ph\xE2n c\xF4ng gi\u1EA3i quy\u1EBFt khi\u1EBFu n\u1EA1i, ki\u1EBFn ngh\u1ECB tr\u1EA3 \u0111\u01A1n", han: "05 ng\xE0y l\xE0m vi\u1EC7c m\u1EDF phi\xEAn h\u1ECDp", cite: "\u0110i\u1EC1u 194 kho\u1EA3n 3" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y nh\u1EADn quy\u1EBFt \u0111\u1ECBnh tr\u1EA3 l\u1EDDi khi\u1EBFu n\u1EA1i, ki\u1EBFn ngh\u1ECB", han: "10 ng\xE0y ki\u1EBFn ngh\u1ECB Ch\xE1nh \xE1n c\u1EA5p tr\xEAn", cite: "\u0110i\u1EC1u 194 kho\u1EA3n 5" },
+    { nhom: "\u0110\u01A1n", moc: "Ng\xE0y Ch\xE1nh \xE1n c\u1EA5p tr\xEAn nh\u1EADn khi\u1EBFu n\u1EA1i, ki\u1EBFn ngh\u1ECB", han: "10 ng\xE0y ra quy\u1EBFt \u0111\u1ECBnh. Kho\u1EA3n 7 \u0111\xE3 b\xE3i b\u1ECF", cite: "\u0110i\u1EC1u 194 kho\u1EA3n 6, Lu\u1EADt 85/2025" },
+    { nhom: "S\u01A1 th\u1EA9m", moc: "Ng\xE0y th\u1EE5 l\xFD tranh ch\u1EA5p d\xE2n s\u1EF1 ho\u1EB7c h\xF4n nh\xE2n gia \u0111\xECnh", han: "04 th\xE1ng chu\u1EA9n b\u1ECB x\xE9t x\u1EED; gia h\u1EA1n kh\xF4ng qu\xE1 02 th\xE1ng", cite: "\u0110i\u1EC1u 203 kho\u1EA3n 1 \u0111i\u1EC3m a; \u0110i\u1EC1u 26, \u0110i\u1EC1u 28" },
+    { nhom: "S\u01A1 th\u1EA9m", moc: "Ng\xE0y th\u1EE5 l\xFD tranh ch\u1EA5p kinh doanh th\u01B0\u01A1ng m\u1EA1i ho\u1EB7c lao \u0111\u1ED9ng", han: "02 th\xE1ng chu\u1EA9n b\u1ECB x\xE9t x\u1EED; gia h\u1EA1n kh\xF4ng qu\xE1 01 th\xE1ng", cite: "\u0110i\u1EC1u 203 kho\u1EA3n 1 \u0111i\u1EC3m b; \u0110i\u1EC1u 30, \u0110i\u1EC1u 32" },
+    { nhom: "S\u01A1 th\u1EA9m", moc: "Ng\xE0y c\xF3 quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a v\u1EE5 \xE1n ra x\xE9t x\u1EED", han: "01 th\xE1ng m\u1EDF phi\xEAn t\xF2a; l\xFD do ch\xEDnh \u0111\xE1ng th\xEC 02 th\xE1ng", cite: "\u0110i\u1EC1u 203 kho\u1EA3n 4" },
+    { nhom: "S\u01A1 th\u1EA9m", moc: "Ng\xE0y ra quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED", han: "03 ng\xE0y l\xE0m vi\u1EC7c g\u1EEDi \u0111\u01B0\u01A1ng s\u1EF1 v\xE0 Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p", cite: "\u0110i\u1EC1u 220 kho\u1EA3n 2" },
+    { nhom: "S\u01A1 th\u1EA9m", moc: "Ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t nh\u1EADn h\u1ED3 s\u01A1 khi tham gia phi\xEAn t\xF2a", han: "15 ng\xE0y nghi\xEAn c\u1EE9u v\xE0 tr\u1EA3 h\u1ED3 s\u01A1", cite: "\u0110i\u1EC1u 220 kho\u1EA3n 2; \u0110i\u1EC1u 21 kho\u1EA3n 2" },
+    { nhom: "Ph\xFAc th\u1EA9m", moc: "Ng\xE0y tuy\xEAn \xE1n, Ki\u1EC3m s\xE1t vi\xEAn \u0111\xE3 tham gia", han: "Vi\u1EC7n c\xF9ng c\u1EA5p 15 ng\xE0y; Vi\u1EC7n c\u1EA5p tr\xEAn 01 th\xE1ng", cite: "\u0110i\u1EC1u 280 kho\u1EA3n 1" },
+    { nhom: "Ph\xFAc th\u1EA9m", moc: "Ng\xE0y Vi\u1EC7n c\xF9ng c\u1EA5p nh\u1EADn b\u1EA3n \xE1n, Ki\u1EC3m s\xE1t vi\xEAn kh\xF4ng tham gia", han: "15 ng\xE0y ho\u1EB7c 01 th\xE1ng t\xEDnh t\u1EEB ng\xE0y nh\u1EADn b\u1EA3n \xE1n", cite: "\u0110i\u1EC1u 280 kho\u1EA3n 1" },
+    { nhom: "Ph\xFAc th\u1EA9m", moc: "Ng\xE0y Vi\u1EC7n c\xF9ng c\u1EA5p nh\u1EADn quy\u1EBFt \u0111\u1ECBnh t\u1EA1m \u0111\xECnh ch\u1EC9, \u0111\xECnh ch\u1EC9", han: "Vi\u1EC7n c\xF9ng c\u1EA5p 07 ng\xE0y; Vi\u1EC7n c\u1EA5p tr\xEAn 10 ng\xE0y", cite: "\u0110i\u1EC1u 280 kho\u1EA3n 2" },
+    { nhom: "Ph\xFAc th\u1EA9m", moc: "Ng\xE0y th\u1EE5 l\xFD ph\xFAc th\u1EA9m", han: "02 th\xE1ng chu\u1EA9n b\u1ECB; k\xE9o d\xE0i kh\xF4ng qu\xE1 01 th\xE1ng", cite: "\u0110i\u1EC1u 286 kho\u1EA3n 1" },
+    { nhom: "Ph\xFAc th\u1EA9m", moc: "Ng\xE0y c\xF3 quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED ph\xFAc th\u1EA9m", han: "01 th\xE1ng m\u1EDF phi\xEAn t\xF2a; l\xFD do ch\xEDnh \u0111\xE1ng th\xEC 02 th\xE1ng", cite: "\u0110i\u1EC1u 286 kho\u1EA3n 2" },
+    { nhom: "Gi\xE1m \u0111\u1ED1c th\u1EA9m", moc: "Ng\xE0y b\u1EA3n \xE1n, quy\u1EBFt \u0111\u1ECBnh c\xF3 hi\u1EC7u l\u1EF1c", han: "03 n\u0103m \u0111\u01B0\u1EE3c kh\xE1ng ngh\u1ECB; k\xE9o d\xE0i th\xEAm 02 n\u0103m n\u1EBFu \u0111\u1EE7 \u0110i\u1EC1u 334 kho\u1EA3n 2", cite: "\u0110i\u1EC1u 334" },
+    { nhom: "Gi\xE1m \u0111\u1ED1c th\u1EA9m", moc: "Ng\xE0y Vi\u1EC7n ki\u1EC3m s\xE1t nh\u1EADn h\u1ED3 s\u01A1 do Ch\xE1nh \xE1n kh\xE1ng ngh\u1ECB", han: "15 ng\xE0y nghi\xEAn c\u1EE9u r\u1ED3i chuy\u1EC3n T\xF2a \xE1n", cite: "\u0110i\u1EC1u 336 kho\u1EA3n 2, Lu\u1EADt 85/2025" },
+    { nhom: "Gi\xE1m \u0111\u1ED1c th\u1EA9m", moc: "Vi\u1EC7n tr\u01B0\u1EDFng kh\xE1ng ngh\u1ECB gi\xE1m \u0111\u1ED1c th\u1EA9m", han: "G\u1EEDi ngay quy\u1EBFt \u0111\u1ECBnh v\xE0 h\u1ED3 s\u01A1 cho T\xF2a \xE1n c\xF3 th\u1EA9m quy\u1EC1n", cite: "\u0110i\u1EC1u 336 kho\u1EA3n 3" },
+    { nhom: "Gi\xE1m \u0111\u1ED1c th\u1EA9m", moc: "Ng\xE0y T\xF2a nh\u1EADn kh\xE1ng ngh\u1ECB k\xE8m h\u1ED3 s\u01A1", han: "04 th\xE1ng ph\u1EA3i m\u1EDF phi\xEAn t\xF2a gi\xE1m \u0111\u1ED1c th\u1EA9m", cite: "\u0110i\u1EC1u 339" }
+  ];
+  var TRA_NHOM = ["\u0110\u01A1n", "S\u01A1 th\u1EA9m", "Ph\xFAc th\u1EA9m", "Gi\xE1m \u0111\u1ED1c th\u1EA9m"];
+
+  // src/lib/ks-ds/process.ts
+  var PHUONG_PHAP = [
+    {
+      title: "Ki\u1EC3m s\xE1t vi\u1EC7c tu\xE2n theo ph\xE1p lu\u1EADt",
+      body: "Vi\u1EC7n ki\u1EC3m s\xE1t ki\u1EC3m s\xE1t t\u1ED1 t\u1EE5ng d\xE2n s\u1EF1 v\xE0 th\u1EF1c hi\u1EC7n quy\u1EC1n y\xEAu c\u1EA7u, ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB \u0111\u1EC3 vi\u1EC7c gi\u1EA3i quy\u1EBFt k\u1ECBp th\u1EDDi, \u0111\xFAng ph\xE1p lu\u1EADt (\u0110i\u1EC1u 21 kho\u1EA3n 1)."
+    },
+    {
+      title: "Khi n\xE0o ph\u1EA3i tham gia s\u01A1 th\u1EA9m",
+      body: "Tham gia phi\xEAn h\u1ECDp s\u01A1 th\u1EA9m vi\u1EC7c d\xE2n s\u1EF1. Tham gia phi\xEAn t\xF2a s\u01A1 th\u1EA9m khi T\xF2a \xE1n thu th\u1EADp ch\u1EE9ng c\u1EE9; tranh ch\u1EA5p t\xE0i s\u1EA3n c\xF4ng, l\u1EE3i \xEDch c\xF4ng c\u1ED9ng, quy\u1EC1n s\u1EED d\u1EE5ng \u0111\u1EA5t, nh\xE0 \u1EDF; \u0111\u01B0\u01A1ng s\u1EF1 l\xE0 ng\u01B0\u1EDDi ch\u01B0a th\xE0nh ni\xEAn, m\u1EA5t ho\u1EB7c h\u1EA1n ch\u1EBF n\u0103ng l\u1EF1c h\xE0nh vi d\xE2n s\u1EF1, c\xF3 kh\xF3 kh\u0103n trong nh\u1EADn th\u1EE9c, l\xE0m ch\u1EE7 h\xE0nh vi; ho\u1EB7c tr\u01B0\u1EDDng h\u1EE3p kho\u1EA3n 2 \u0110i\u1EC1u 4 (\u0110i\u1EC1u 21 kho\u1EA3n 2)."
+    },
+    {
+      title: "Ph\xFAc th\u1EA9m, gi\xE1m \u0111\u1ED1c th\u1EA9m, t\xE1i th\u1EA9m",
+      body: "Vi\u1EC7n ki\u1EC3m s\xE1t tham gia phi\xEAn t\xF2a, phi\xEAn h\u1ECDp ph\xFAc th\u1EA9m, gi\xE1m \u0111\u1ED1c th\u1EA9m, t\xE1i th\u1EA9m (\u0110i\u1EC1u 21 kho\u1EA3n 3)."
+    },
+    {
+      title: "T\u1EEB khi nh\u1EADn \u0111\u01A1n",
+      body: "Theo d\xF5i h\u1EA1n nh\u1EADn \u0111\u01A1n, ph\xE2n c\xF4ng, xem x\xE9t \u0111\u01A1n (\u0110i\u1EC1u 191). Khi T\xF2a tr\u1EA3 l\u1EA1i \u0111\u01A1n ph\u1EA3i g\u1EEDi v\u0103n b\u1EA3n cho Vi\u1EC7n ki\u1EC3m s\xE1t c\xF9ng c\u1EA5p (\u0110i\u1EC1u 192 kho\u1EA3n 2). Ki\u1EBFn ngh\u1ECB trong 10 ng\xE0y, m\u1EABu 29/DS (\u0110i\u1EC1u 194 kho\u1EA3n 1)."
+    },
+    {
+      title: "Chu\u1EA9n b\u1ECB x\xE9t x\u1EED v\xE0 nh\u1EADn h\u1ED3 s\u01A1",
+      body: "Theo d\xF5i h\u1EA1n chu\u1EA9n b\u1ECB x\xE9t x\u1EED (\u0110i\u1EC1u 203) v\xE0 h\u1EA1n m\u1EDF phi\xEAn t\xF2a. Quy\u1EBFt \u0111\u1ECBnh \u0111\u01B0a ra x\xE9t x\u1EED g\u1EEDi Vi\u1EC7n ki\u1EC3m s\xE1t trong 03 ng\xE0y l\xE0m vi\u1EC7c. N\u1EBFu thu\u1ED9c kho\u1EA3n 2 \u0110i\u1EC1u 21, nghi\xEAn c\u1EE9u h\u1ED3 s\u01A1 trong 15 ng\xE0y r\u1ED3i tr\u1EA3 T\xF2a (\u0110i\u1EC1u 220 kho\u1EA3n 2). Ph\xE2n c\xF4ng: m\u1EABu 01/DS, 03/DS."
+    },
+    {
+      title: "T\u1EA1i phi\xEAn t\xF2a, phi\xEAn h\u1ECDp",
+      body: "Ph\xE1t bi\u1EC3u c\u1EE7a Ki\u1EC3m s\xE1t vi\xEAn: m\u1EABu 36/DS s\u01A1 th\u1EA9m, 45/DS ph\xFAc th\u1EA9m. Sau phi\xEAn: phi\u1EBFu ki\u1EC3m s\xE1t b\u1EA3n \xE1n m\u1EABu 37/DS ho\u1EB7c 46/DS; b\xE1o c\xE1o k\u1EBFt qu\u1EA3 m\u1EABu 12/DS."
+    },
+    {
+      title: "Kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m",
+      body: "Vi\u1EC7n c\xF9ng c\u1EA5p: 15 ng\xE0y k\u1EC3 t\u1EEB ng\xE0y tuy\xEAn \xE1n. Vi\u1EC7n c\u1EA5p tr\xEAn: 01 th\xE1ng. Ki\u1EC3m s\xE1t vi\xEAn kh\xF4ng tham gia phi\xEAn t\xF2a th\xEC t\xEDnh t\u1EEB ng\xE0y Vi\u1EC7n c\xF9ng c\u1EA5p nh\u1EADn b\u1EA3n \xE1n. Quy\u1EBFt \u0111\u1ECBnh t\u1EA1m \u0111\xECnh ch\u1EC9, \u0111\xECnh ch\u1EC9: 07 ng\xE0y v\xE0 10 ng\xE0y (\u0110i\u1EC1u 280). M\u1EABu 20/DS, 21/DS."
+    },
+    {
+      title: "Gi\xE1m \u0111\u1ED1c th\u1EA9m",
+      body: "Thời hạn 03 năm kể từ ngày bản án, quyết định có hiệu lực; kéo dài thêm 02 năm khi đủ Điều 334 khoản 2. Từ 01/7/2025, Viện trưởng cấp tỉnh kháng nghị đối với bản án, quyết định của Tòa án nhân dân khu vực (Điều 331 khoản 2). Mẫu 57/DS. Chánh án kháng nghị thì Viện kiểm sát nghiên cứu hồ sơ trong 15 ngày (Điều 336 khoản 2)."
+    },
+    {
+      title: "Kh\xF4ng l\u1EA5y h\u1EA1n n\xE0y cho \xE1n h\xE0nh ch\xEDnh",
+      body: "Các hạn trên là tố tụng dân sự. Vụ án hành chính dùng Luật Tố tụng hành chính; Quyết định 195 chưa kèm tệp mẫu hành chính (bộ 01/HC–65/HC kèm Quyết định 410 đã được thay thế). Biện pháp xử lý hành chính dùng Pháp lệnh 09/2014, Nghị quyết 04/2015 và mẫu 01/PL09–21/PL09 kèm Quyết định 410. Chưa đưa hạn của hai việc đó vào máy tính."
+    }
+  ];
+
+  // src/lib/ks-ds/quyche.ts
+  var QD436 = "Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 28/11/2025";
+  var QD436_NOTE = "Theo \u0111\u1EC1 ngh\u1ECB nghi\u1EC7p v\u1EE5, Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 28/11/2025 ban h\xE0nh Quy ch\u1EBF c\xF4ng t\xE1c ki\u1EC3m s\xE1t vi\u1EC7c gi\u1EA3i quy\u1EBFt c\xE1c v\u1EE5 vi\u1EC7c d\xE2n s\u1EF1, c\xF9ng c\xE1c quy ch\u1EBF ki\u1EC3m s\xE1t \xE1n kinh doanh th\u01B0\u01A1ng m\u1EA1i, h\xE0nh ch\xEDnh, lao \u0111\u1ED9ng, c\xE1c vi\u1EC7c kh\xE1c v\xE0 v\u0103n b\u1EA3n h\u01B0\u1EDBng d\u1EABn k\xE8m theo. To\xE0n v\u0103n c\xE1c quy ch\u1EBF n\xE0y kh\xF4ng c\xF3 trong t\u1EC7p \u0111\xE3 giao v\xE0 ch\u01B0a th\u1EA5y b\u1EA3n \u0111\u0103ng c\xF4ng khai \u0111\u1EC3 tr\xEDch \u0111i\u1EC1u kho\u1EA3n \u2014 kh\xF4ng t\xF3m t\u1EAFt \u0111i\u1EC1u c\u1EE7a quy ch\u1EBF. Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 09/12/2020 l\xE0 quy tr\xECnh ki\u1EC3m s\xE1t gi\u1EA3i quy\u1EBFt ph\xE1 s\u1EA3n, kh\xF4ng ph\u1EA3i quy ch\u1EBF ng\xE0y 28/11/2025.";
+  var KHUNG_BLTTDS = [
+    {
+      title: "Ngu\u1ED3n c\u0103n c\u1EE9 c\u1EE7a khung n\xE0y",
+      body: "Khung thao t\xE1c l\u1EA5y t\u1EEB B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng d\xE2n s\u1EF1 n\u0103m 2015, \u0111\xE3 s\u1EEDa b\u1EDFi Lu\u1EADt 85/2025/QH15 (c\xF3 hi\u1EC7u l\u1EF1c 01/7/2025), kh\xF4ng ph\u1EA3i \u0111i\u1EC1u kho\u1EA3n Quy ch\u1EBF 436. Khi c\xF3 to\xE0n v\u0103n Quy ch\u1EBF th\xEC \u0111\u1ED1i chi\u1EBFu l\u1EA1i tr\u01B0\u1EDBc khi \xE1p d\u1EE5ng."
+    },
+    {
+      title: "Ph\xE2n c\xF4ng",
+      body: "Vi\u1EC7n tr\u01B0\u1EDFng ph\xE2n c\xF4ng Ki\u1EC3m s\xE1t vi\xEAn ki\u1EC3m s\xE1t tu\xE2n theo ph\xE1p lu\u1EADt, tham gia phi\xEAn t\xF2a, phi\xEAn h\u1ECDp v\xE0 th\xF4ng b\xE1o cho T\xF2a \xE1n. M\u1EABu 01/DS, 03/DS; thay \u0111\u1ED5i: 02/DS, 04/DS."
+    },
+    {
+      title: "Ki\u1EC3m s\xE1t t\u1EEB \u0111\u01A1n",
+      body: "Ki\u1EC3m s\xE1t vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n kh\u1EDFi ki\u1EC7n, \u0111\u01A1n y\xEAu c\u1EA7u v\xE0 vi\u1EC7c th\u1EE5 l\xFD. Ki\u1EBFn ngh\u1ECB vi\u1EC7c tr\u1EA3 l\u1EA1i \u0111\u01A1n: m\u1EABu 29/DS, trong 10 ng\xE0y k\u1EC3 t\u1EEB ng\xE0y nh\u1EADn v\u0103n b\u1EA3n tr\u1EA3 l\u1EA1i \u0111\u01A1n (\u0110i\u1EC1u 194 B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng d\xE2n s\u1EF1)."
+    },
+    {
+      title: "Tham gia phi\xEAn t\xF2a, phi\xEAn h\u1ECDp",
+      body: "Tham gia phi\xEAn h\u1ECDp s\u01A1 th\u1EA9m vi\u1EC7c d\xE2n s\u1EF1 v\xE0 phi\xEAn t\xF2a s\u01A1 th\u1EA9m trong c\xE1c tr\u01B0\u1EDDng h\u1EE3p \u0110i\u1EC1u 21 kho\u1EA3n 2; tham gia phi\xEAn t\xF2a, phi\xEAn h\u1ECDp ph\xFAc th\u1EA9m, gi\xE1m \u0111\u1ED1c th\u1EA9m, t\xE1i th\u1EA9m (\u0110i\u1EC1u 21 kho\u1EA3n 3)."
+    },
+    {
+      title: "Ki\u1EBFn ngh\u1ECB, kh\xE1ng ngh\u1ECB",
+      body: "M\u1EABu 05/DS l\xE0 ki\u1EBFn ngh\u1ECB kh\u1EAFc ph\u1EE5c vi ph\u1EA1m \u0111\u1ED1i v\u1EDBi v\u1EE5 vi\u1EC7c d\xE2n s\u1EF1 c\u1EE5 th\u1EC3. H\u1EA1n kh\xE1ng ngh\u1ECB ph\xFAc th\u1EA9m v\xE0 gi\xE1m \u0111\u1ED1c th\u1EA9m t\xEDnh \u1EDF m\u1EE5c T\xEDnh h\u1EA1n theo B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng d\xE2n s\u1EF1, kh\xF4ng theo Quy ch\u1EBF 436."
+    },
+    {
+      title: "H\xE0nh ch\xEDnh, kinh doanh, lao \u0111\u1ED9ng, vi\u1EC7c kh\xE1c",
+      body: "Quyết định 195/QĐ-VKSTC ngày 30/6/2026 thay thế hệ thống biểu mẫu kèm Quyết định 410; tệp Word kèm Quyết định 195 chỉ có mẫu dân sự, chưa có mẫu hành chính, hòa giải, đối thoại. Bộ 65 mẫu 01/HC–65/HC và 21 mẫu 01/PL09–21/PL09 kèm Quyết định 410 chỉ để tham khảo. Thời hạn vụ án hành chính theo Luật Tố tụng hành chính, không lấy hạn Bộ luật Tố tụng dân sự để áp cho án hành chính. Hướng dẫn số 28/HD-VKSTC ngày 24/10/2025 của Vụ 10 là văn bản khác. Không trộn với Quyết định 436/QĐ-VKSTC ngày 09/12/2020 về quy trình phá sản."
+    }
+  ];
+  return __toCommonJS(standalone_exports);
+})();
+</script>
+<script>
+(function () {
+  const S = KsDs;
+  let track = "chuan-bi";
+  let opts = Object.assign({}, S.EMPTY_OPTS);
+  let bieuG = "";
+  const el = (id) => document.getElementById(id);
+  function today() {
+    const n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&" + "amp;").replace(/</g, "&" + "lt;").replace(/>/g, "&" + "gt;");
+  }
+  el("moc").value = today();
+  function pill(at, kind) {
+    const u = S.urgencyOf(at);
+    const cls = u === "overdue" ? "over" : (u === "ok" ? "ok" : "soon");
+    return '<span class="pill ' + cls + '">' + S.remainLabel(at, new Date(), kind === "working" ? "working" : "calendar") + "</span>";
+  }
+  function renderPp() {
+    const warn = '<div class="card" style="background:#fffbeb;border-color:#fcd34d"><p class="kicker">' + esc(S.QD436) + "</p><p class='muted'>" + esc(S.QD436_NOTE) + "</p></div>";
+    const DS_PP_CAM = ["ds-tuan-thu", "ds-tham-gia", "ds-pt-gdt", "ds-tu-don", "ds-chuan-bi", "ds-phien", "ds-kn-pt", "ds-gdt", "ds-khong-hc"];
+    const DS_KHUNG_CAM = ["", "ds-phan-cong", "ds-ks-don", "ds-khung-tg", "ds-kien-nghi", "ds-hc-kdtm"];
+    const cards = S.PHUONG_PHAP.map(function (c, i) {
+      return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + "</p><p class='muted'>" + esc(c.body) + '</p><div class="row no-print"><button class="btn" type="button" data-cam-nang="' + DS_PP_CAM[i] + '">Tài liệu tham khảo</button></div></div>';
+    }).join("");
+    const khung = S.KHUNG_BLTTDS.map(function (c, i) {
+      const btn = DS_KHUNG_CAM[i] ? '<div class="row no-print"><button class="btn" type="button" data-cam-nang="' + DS_KHUNG_CAM[i] + '">Tài liệu tham khảo</button></div>' : "";
+      return '<div class="card teal" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + "</p><p class='muted'>" + esc(c.body) + "</p>" + btn + "</div>";
+    }).join("");
+    const DS_EXTRA = [
+      { id: "ds-hanh-chinh", title: "Hành chính — Khiếu kiện, quyết định hành chính", body: "Câu hỏi – đáp về khiếu kiện, quyết định hành chính và thi hành án hành chính trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-dat-dai", title: "DÂN SỰ • Đất đai, GCN, chuyển nhượng", body: "Câu hỏi – đáp về đất đai, giấy chứng nhận và chuyển nhượng trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-hon-nhan", title: "DÂN SỰ • Hôn nhân, ly hôn, cấp dưỡng", body: "Câu hỏi – đáp về hôn nhân, ly hôn và cấp dưỡng trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-thua-ke", title: "DÂN SỰ • Thừa kế, di chúc, di sản", body: "Câu hỏi – đáp về thừa kế, di chúc và di sản trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-tranh-chap", title: "DÂN SỰ • Tranh chấp, hợp đồng, tài sản", body: "Câu hỏi – đáp về tranh chấp, hợp đồng và tài sản trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-boi-thuong", title: "DÂN SỰ • Bồi thường, hợp đồng, tài sản", body: "Câu hỏi – đáp về bồi thường thiệt hại và hợp đồng trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-lao-dong", title: "DÂN SỰ • Lao động, BHXH", body: "Câu hỏi – đáp về lao động và bảo hiểm xã hội trong Cẩm nang tra cứu, bản 01/11/2026." }
+    ];
+    const extra = DS_EXTRA.map(function (c) {
+      return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + '</p><p class="muted">' + esc(c.body) + '</p><div class="row no-print"><button class="btn" type="button" data-cam-nang="' + c.id + '">Tài liệu tham khảo</button></div></div>';
+    }).join("");
+    el("pane-phuongphap").innerHTML = warn + '<div class="grid g2" style="margin-top:10px">' + cards + '</div><div class="grid g2" style="margin-top:10px">' + khung + '</div><div class="grid g2" style="margin-top:10px">' + extra + "</div>";
+  }
+  const BIEU_195 = [{"id": "qd", "label": "Quyết định", "items": [{"so": "01/DS", "title": "Quyết định phân công Kiểm sát viên (Kiểm tra viên) kiểm sát việc tuân theo pháp luật trong tố tụng dân sự", "file": "qd195/mau-ds-01.docx"}, {"so": "02/DS", "title": "Quyết định thay đổi Kiểm sát viên (Kiểm tra viên) kiểm sát việc tuân theo pháp luật trong tố tụng dân sự", "file": "qd195/mau-ds-02.docx"}, {"so": "03/DS", "title": "Quyết định phân công Kiểm sát viên tham gia phiên tòa (phiên họp)", "file": "qd195/mau-ds-03.docx"}, {"so": "04/DS", "title": "Quyết định thay đổi Kiểm sát viên tham gia phiên tòa (phiên họp)", "file": "qd195/mau-ds-04.docx"}, {"so": "14/DS", "title": "Quyết định giám định lại", "file": "qd195/mau-ds-14.docx"}, {"so": "20/DS", "title": "Quyết định kháng nghị phúc thẩm đối với bản án (quyết định)", "file": "qd195/mau-ds-20.docx"}, {"so": "21/DS", "title": "Quyết định kháng nghị phúc thẩm đối với quyết định của Tòa án nhân dân", "file": "qd195/mau-ds-21.docx"}, {"so": "22/DS", "title": "Quyết định kháng nghị phúc thẩm đối với quyết định của Tòa án nhân dân giải quyết việc xét đơn yêu cầu", "file": "qd195/mau-ds-22.docx"}, {"so": "23/DS", "title": "Quyết định thay đổi (bổ sung) quyết định kháng nghị phúc thẩm", "file": "qd195/mau-ds-23.docx"}, {"so": "24/DS", "title": "Quyết định rút toàn bộ (một phần) quyết định kháng nghị phúc thẩm", "file": "qd195/mau-ds-24.docx"}, {"so": "57/DS", "title": "Quyết định kháng nghị giám đốc thẩm (tái thẩm) đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-57.docx"}, {"so": "58/DS", "title": "Quyết định thay đổi (bổ sung) quyết định kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-58.docx"}, {"so": "59/DS", "title": "Quyết định rút toàn bộ (một phần) quyết định kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-59.docx"}]}, {"id": "kn", "label": "Kiến nghị", "items": [{"so": "05/DS", "title": "Kiến nghị khắc phục vi phạm pháp luật trong việc giải quyết vụ án (việc)", "file": "qd195/mau-ds-05.docx"}, {"so": "06/DS", "title": "Kiến nghị tổng hợp vi phạm", "file": "qd195/mau-ds-06.docx"}, {"so": "07/DS", "title": "Kiến nghị khắc phục, phòng ngừa vi phạm pháp luật", "file": "qd195/mau-ds-07.docx"}, {"so": "25/DS", "title": "Kiến nghị quyết định (thông báo về việc không ra quyết định) áp dụng (thay đổi, hủy bỏ) biện pháp khẩn cấp tạm thời", "file": "qd195/mau-ds-25.docx"}, {"so": "29/DS", "title": "Kiến nghị việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-29.docx"}, {"so": "31/DS", "title": "Kiến nghị đối với quyết định giải quyết khiếu nại (kiến nghị) về việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-31.docx"}, {"so": "33/DS", "title": "Kiến nghị về việc chuyển (không chuyển) hồ sơ vụ án (việc)", "file": "qd195/mau-ds-33.docx"}, {"so": "34/DS", "title": "Kiến nghị quyết định đưa vụ án ra xét xử sơ thẩm theo thủ tục rút gọn", "file": "qd195/mau-ds-34.docx"}, {"so": "67/DS", "title": "Kiến nghị về việc xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-67.docx"}]}, {"id": "bc", "label": "Báo cáo, tờ trình", "items": [{"so": "08/DS", "title": "Báo cáo thỉnh thị đường lối giải quyết vụ án (việc)", "file": "qd195/mau-ds-08.docx"}, {"so": "12/DS", "title": "Báo cáo (thông báo) kết quả phiên tòa (phiên họp)", "file": "qd195/mau-ds-12.docx"}, {"so": "35/DS", "title": "Báo cáo đề xuất về việc giải quyết vụ án (việc) theo thủ tục sơ thẩm", "file": "qd195/mau-ds-35.docx"}, {"so": "38/DS", "title": "Báo cáo đề nghị kháng nghị phúc thẩm đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-38.docx"}, {"so": "44/DS", "title": "Báo cáo đề xuất việc giải quyết vụ án (việc) theo thủ tục phúc thẩm", "file": "qd195/mau-ds-44.docx"}, {"so": "53/DS", "title": "Báo cáo đề xuất việc giải quyết đơn (thông báo, kiến nghị) đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-53.docx"}, {"so": "54/DS", "title": "Báo cáo đề xuất quan điểm của Viện kiểm sát đối với quyết định kháng nghị giám đốc thẩm (tái thẩm) của Chánh án Tòa án nhân dân cấp tỉnh (tối cao)", "file": "qd195/mau-ds-54.docx"}, {"so": "55/DS", "title": "Tờ trình về việc đề nghị kháng nghị giám đốc thẩm (tái thẩm) đối với bản án (quyết định)", "file": "qd195/mau-ds-55.docx"}, {"so": "63/DS", "title": "Báo cáo đề xuất việc xem xét kiến nghị theo thủ tục đặc biệt đối với quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-63.docx"}, {"so": "64/DS", "title": "Tờ trình đề nghị ban hành kiến nghị xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao theo thủ tục đặc biệt", "file": "qd195/mau-ds-64.docx"}, {"so": "65/DS", "title": "Báo cáo đề xuất về quan điểm của Viện kiểm sát nhân dân tối cao đối với kiến nghị của Ủy ban Pháp luật và Tư pháp của Quốc hội (đề nghị của Chánh án Tòa án nhân dân tối cao)", "file": "qd195/mau-ds-65.docx"}]}, {"id": "pb", "label": "Phát biểu", "items": [{"so": "30/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xem xét, giải quyết kiến nghị (khiếu nại) về việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-30.docx"}, {"so": "36/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa (phiên họp) sơ thẩm", "file": "qd195/mau-ds-36.docx"}, {"so": "39/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xét kháng cáo quá hạn", "file": "qd195/mau-ds-39.docx"}, {"so": "41/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xét chậm nộp biên lai thu tiền tạm ứng án phí phúc thẩm", "file": "qd195/mau-ds-41.docx"}, {"so": "45/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa (phiên họp) phúc thẩm", "file": "qd195/mau-ds-45.docx"}, {"so": "60/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa giám đốc thẩm (tái thẩm) (trường hợp Chánh án Tòa án nhân dân tối cao (cấp tỉnh) kháng nghị)", "file": "qd195/mau-ds-60.docx"}, {"so": "61/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa giám đốc thẩm (tái thẩm) (trường hợp Viện trưởng Viện kiểm sát nhân dân tối cao (cấp tỉnh) kháng nghị)", "file": "qd195/mau-ds-61.docx"}, {"so": "68/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét kiến nghị của Viện trưởng Viện kiểm sát nhân dân tối cao theo thủ tục đặc biệt", "file": "qd195/mau-ds-68.docx"}, {"so": "69/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét kiến nghị của Ủy ban Pháp luật và Tư pháp của Quốc hội (đề nghị của Chánh án Tòa án nhân dân tối cao)", "file": "qd195/mau-ds-69.docx"}, {"so": "70/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-70.docx"}]}, {"id": "pk", "label": "Phiếu kiểm sát, phiếu chuyển", "items": [{"so": "18/DS", "title": "Phiếu chuyển trả hồ sơ vụ án (việc)", "file": "qd195/mau-ds-18.docx"}, {"so": "27/DS", "title": "Phiếu kiểm sát thông báo trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-27.docx"}, {"so": "32/DS", "title": "Phiếu kiểm sát thông báo về việc thụ lý vụ án (thông báo thụ lý việc dân sự)", "file": "qd195/mau-ds-32.docx"}, {"so": "37/DS", "title": "Phiếu kiểm sát bản án (quyết định) của Tòa án cấp sơ thẩm", "file": "qd195/mau-ds-37.docx"}, {"so": "40/DS", "title": "Phiếu kiểm sát quyết định chấp nhận (không chấp nhận) việc kháng cáo quá hạn", "file": "qd195/mau-ds-40.docx"}, {"so": "42/DS", "title": "Phiếu kiểm sát quyết định chấp nhận (không chấp nhận) việc chậm nộp biên lai tạm ứng án phí phúc thẩm", "file": "qd195/mau-ds-42.docx"}, {"so": "43/DS", "title": "Phiếu kiểm sát thông báo về việc thụ lý vụ án (việc) để xét xử (giải quyết) phúc thẩm", "file": "qd195/mau-ds-43.docx"}, {"so": "46/DS", "title": "Phiếu kiểm sát bản án (quyết định) của Tòa án cấp phúc thẩm", "file": "qd195/mau-ds-46.docx"}, {"so": "62/DS", "title": "Phiếu kiểm sát quyết định giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-62.docx"}]}, {"id": "yc", "label": "Yêu cầu", "items": [{"so": "15/DS", "title": "Yêu cầu cung cấp tài liệu, chứng cứ", "file": "qd195/mau-ds-15.docx"}, {"so": "16/DS", "title": "Yêu cầu chuyển hồ sơ vụ án (việc)", "file": "qd195/mau-ds-16.docx"}, {"so": "17/DS", "title": "Yêu cầu chuyển hồ sơ vụ án (việc) (lần 2)", "file": "qd195/mau-ds-17.docx"}, {"so": "26/DS", "title": "Yêu cầu xác minh, thu thập tài liệu, chứng cứ", "file": "qd195/mau-ds-26.docx"}, {"so": "28/DS", "title": "Yêu cầu sao chụp bản sao đơn khởi kiện (đơn yêu cầu) và tài liệu, chứng cứ", "file": "qd195/mau-ds-28.docx"}, {"so": "47/DS", "title": "Yêu cầu hoãn thi hành án", "file": "qd195/mau-ds-47.docx"}]}, {"id": "tb", "label": "Thông báo, công văn", "items": [{"so": "09/DS", "title": "Công văn trả lời báo cáo thỉnh thị đường lối giải quyết vụ án (việc)", "file": "qd195/mau-ds-09.docx"}, {"so": "10/DS", "title": "Thông báo rút kinh nghiệm về kiểm sát việc giải quyết vụ án (việc)", "file": "qd195/mau-ds-10.docx"}, {"so": "11/DS", "title": "Thông báo đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm) đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-11.docx"}, {"so": "48/DS", "title": "Thông báo về xử lý đơn (thông báo, kiến nghị) đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-48.docx"}, {"so": "49/DS", "title": "Công văn về việc thông báo kết quả xử lý đơn đề nghị giám đốc thẩm", "file": "qd195/mau-ds-49.docx"}, {"so": "50/DS", "title": "Công văn về việc xác minh, thu thập tài liệu, chứng cứ", "file": "qd195/mau-ds-50.docx"}, {"so": "51/DS", "title": "Công văn về việc phối hợp công tác", "file": "qd195/mau-ds-51.docx"}, {"so": "56/DS", "title": "Thông báo về việc không kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-56.docx"}, {"so": "66/DS", "title": "Thông báo về việc không kiến nghị theo thủ tục đặc biệt", "file": "qd195/mau-ds-66.docx"}]}, {"id": "bb", "label": "Biên bản", "items": [{"so": "13/DS", "title": "Biên bản kiểm sát biên bản phiên tòa (phiên họp)", "file": "qd195/mau-ds-13.docx"}, {"so": "19/DS", "title": "Biên bản bàn giao hồ sơ vụ án (việc)", "file": "qd195/mau-ds-19.docx"}, {"so": "52/DS", "title": "Biên bản làm việc", "file": "qd195/mau-ds-52.docx"}]}];
+  const BIEU_195_PACKS = [{"href":"qd-195.pdf","label":"Tải Quyết định 195 (PDF)"},{"href":"qd195/bo-70-ds.docx","label":"Tải cả bộ 70 mẫu dân sự (Word)"}];
+  let bieuG195 = "";
+  function renderBieu195() {
+    el("packs195").innerHTML = BIEU_195_PACKS.map(function (p) {
+      return '<a class="btn" href="bieu-mau/' + p.href + '" download>' + esc(p.label) + "</a>";
+    }).join("");
+    const q = (el("bq195").value || "").toLowerCase();
+    const groups = BIEU_195.filter(function (g) { return !bieuG195 || g.id === bieuG195; });
+    el("bg195").innerHTML = '<button class="chip' + (!bieuG195 ? " on" : "") + '" type="button" data-bg195="">Tất cả · 70</button>' +
+      BIEU_195.map(function (g) {
+        return '<button class="chip' + (bieuG195 === g.id ? " on" : "") + '" type="button" data-bg195="' + g.id + '">' + esc(g.label) + " · " + g.items.length + "</button>";
+      }).join("");
+    el("bieu195-list").innerHTML = groups.map(function (g) {
+      const items = g.items.filter(function (it) {
+        return !q || (it.so + " " + it.title).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!items.length) return "";
+      return '<div class="card"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(g.label) + "</p><ul>" +
+        items.map(function (it) {
+          return '<li style="margin:8px 0"><b>Mẫu ' + esc(it.so) + "</b> — " + esc(it.title) +
+            ' <a class="btn" href="bieu-mau/' + it.file + '" download>Tải</a></li>';
+        }).join("") + "</ul></div>";
+    }).join("");
+  }
+  function renderBieu() {
+    renderBieu195();
+    el("qd410-note").textContent = S.QD410_NOTE;
+    el("packs").innerHTML = S.BIEU_410_PACKS.map(function (p) {
+      return '<a class="btn" href="bieu-mau/' + p.href + '" download>' + esc(p.label) + "</a>";
+    }).join("");
+    const q = (el("bq").value || "").toLowerCase();
+    const groups = S.BIEU_410.filter(function (g) { return !bieuG || g.id === bieuG; });
+    const total = S.BIEU_410.reduce(function (n, g) { return n + g.items.length; }, 0);
+    el("bg").innerHTML = '<button class="chip' + (!bieuG ? " on" : "") + '" type="button" data-bg="">Tất cả · ' + total + "</button>" +
+      S.BIEU_410.map(function (g) {
+        return '<button class="chip' + (bieuG === g.id ? " on" : "") + '" type="button" data-bg="' + g.id + '">' + esc(g.label) + " · " + g.items.length + "</button>";
+      }).join("");
+    el("bieu-list").innerHTML = groups.map(function (g) {
+      const items = g.items.filter(function (it) {
+        return !q || (it.so + " " + it.title + " " + (it.note || "")).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!items.length) return "";
+      return '<div class="card"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(g.label) + "</p><ul>" +
+        items.map(function (it) {
+          const label = it.file === "bieu-pl09.doc" ? "Tệp chung" : "Tải";
+          return '<li style="margin:8px 0"><b>Mẫu ' + esc(it.so) + "</b> — " + esc(it.title) + (it.note ? " — " + esc(it.note) : "") +
+            ' <a class="btn" href="bieu-mau/' + it.file + '" download>' + label + "</a></li>";
+        }).join("") + "</ul></div>";
+    }).join("");
+  }
+  function chipsFor() {
+    if (track === "xu-ly-don") return [["truc-tiep","Nộp trực tiếp","nhanDon"],["buu-chinh","Qua bưu chính","nhanDon"],["truc-tuyen","Gửi trực tuyến","nhanDon"]];
+    if (track === "kien-nghi-don") return [["lan-dau","Kiến nghị lần đầu","knDon"],["cap-tren","Kiến nghị cấp trên","knDon"]];
+    if (track === "chuan-bi") return [["ds-hn","Dân sự, hôn nhân (04 tháng)","loaiVu"],["kdtm-ld","Kinh doanh, lao động (02 tháng)","loaiVu"],["phucTap","Có gia hạn","toggle"]];
+    if (track === "phuc-tham") return [["phucTap","Được kéo dài","toggle"]];
+    if (track === "mo-phien") return [["so-tham","Sơ thẩm","phien"],["phuc-tham","Phúc thẩm","phien"],["lyDo","Lý do chính đáng","toggle"]];
+    if (track === "kn-ban-an") return [["cung-cap","Viện cùng cấp","cap"],["cap-tren","Viện cấp trên","cap"],["ksvVang","Kiểm sát viên không tham gia phiên tòa","toggle"]];
+    if (track === "kn-qd") return [["cung-cap","Viện cùng cấp","cap"],["cap-tren","Viện cấp trên","cap"]];
+    if (track === "gdt") return [["keoDai","Đủ điều kiện kéo dài thêm 02 năm","toggle"]];
+    return [];
+  }
+  function chipOn(c) {
+    if (c[2] === "toggle") return !!opts[c[0]];
+    return opts[c[2]] === c[0];
+  }
+  function renderTracks() {
+    el("tracks").innerHTML = S.TRACKS.map(function (t) {
+      return '<button class="khau' + (t.id === track ? " on" : "") + '" data-id="' + t.id + '" type="button"><b>' + esc(t.short) + "</b><br/>" + esc(t.label) + "<small>" + esc(t.hint) + "</small></button>";
+    }).join("");
+  }
+  function renderOpts() {
+    el("opts").innerHTML = chipsFor().map(function (c) {
+      return '<button class="chip' + (chipOn(c) ? " on" : "") + '" type="button" data-k="' + c[2] + '" data-v="' + c[0] + '">' + esc(c[1]) + "</button>";
+    }).join("") || '<p class="muted">Khâu này không có tình huống thêm.</p>';
+  }
+  function renderOut() {
+    const r = S.computeKsDs(track, opts, { moc: el("moc").value });
+    if (!r) { el("out").innerHTML = '<p class="muted">Nhập ngày trên hồ sơ để tính hạn.</p>'; return; }
+    const items = r.milestones.map(function (ms) {
+      return '<div class="item"><div><div class="kicker">' + esc(ms.spanLabel) + "</div><div style='font-weight:700'>" + esc(ms.label) + "</div><div class='muted'>" + esc(ms.cite) + (ms.hint ? " — " + esc(ms.hint) : "") + "</div></div><div style='text-align:right'><b>" + S.formatVi(ms.at) + "</b><div>" + pill(ms.at, ms.kind) + "</div></div></div>";
+    }).join("");
+    el("out").innerHTML = '<div class="card"><p style="font-weight:800;color:var(--navy);margin:0 0 8px">' + esc(r.title) + "</p>" + items +
+      "<ul>" + r.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+  }
+  function renderMatrix() {
+    const q = (el("mq").value || "").toLowerCase();
+    const rows = S.TRA_CUU.filter(function (r) {
+      return !q || (r.nhom + " " + r.moc + " " + r.han + " " + r.cite).toLowerCase().indexOf(q) >= 0;
+    });
+    el("matrix").innerHTML = S.TRA_NHOM.map(function (nhom) {
+      const rs = rows.filter(function (r) { return r.nhom === nhom; });
+      if (!rs.length) return "";
+      return '<div class="card" style="margin-top:10px;padding:0;overflow:hidden"><div style="background:var(--navy);color:#fff;padding:10px 12px"><b>' + esc(nhom) + "</b> · " + rs.length + " mốc</div><table><tbody>" +
+        rs.map(function (r) {
+          return "<tr><td><b>" + esc(r.moc) + "</b><div class='muted' style='font-size:10px'>" + esc(r.cite) + "</div></td><td>" + esc(r.han) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }).join("");
+  }
+  function show(tab) {
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === tab); });
+    ["phuongphap","bieu","tinh","tra"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
+    if (tab === "bieu") renderBieu();
+    if (tab === "tra") renderMatrix();
+    if (tab === "tinh") { renderTracks(); renderOpts(); renderOut(); }
+  }
+  el("tracks").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-id]");
+    if (!b) return;
+    track = b.getAttribute("data-id");
+    renderTracks(); renderOpts(); renderOut();
+  });
+  el("opts").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const k = b.getAttribute("data-k");
+    const v = b.getAttribute("data-v");
+    if (k === "toggle") opts[v] = !opts[v];
+    else opts[k] = v;
+    renderOpts(); renderOut();
+  });
+  el("moc").addEventListener("input", renderOut);
+  el("bq").addEventListener("input", renderBieu);
+  el("bq195").addEventListener("input", renderBieu195);
+  el("bg195").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-bg195]");
+    if (!b) return;
+    bieuG195 = b.getAttribute("data-bg195");
+    renderBieu195();
+  });
+  el("bg").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-bg]");
+    if (!b) return;
+    bieuG = b.getAttribute("data-bg");
+    renderBieu();
+  });
+  el("mq").addEventListener("input", renderMatrix);
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-tab]");
+    if (!b) return;
+    show(b.getAttribute("data-tab"));
+  });
+  renderPp(); renderBieu(); renderTracks(); renderOpts(); renderOut(); renderMatrix();
+})();
+</script>
+<!-- KNKS: Trợ lý ảo Kiểm sát văn bản tư pháp + Soạn QĐ phân công KSV (module dùng chung, lĩnh vực ands) -->
+<script src="../../static/js/knks-cam-nang.js"></script>
+<script src="../../static/js/knks-linh-vuc.js"></script>
+<script src="../../static/js/tro-ly-ao.js"></script>
+<script src="../../static/js/soan-qd-phan-cong.js"></script>
+<script>KNKS.attach({ linhVuc: "ands" });</script>
+</body>
+</html>

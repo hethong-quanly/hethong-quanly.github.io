@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ẩn danh văn bản — Kỹ năng Kiểm sát</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../static/vendor/jszip.min.js"></script>
+  <style>
+    :root {
+      --sky-dark: #1e5a8a; --plum-dark: #5a1f30; --bronze: #c9952e; --bronze-light: #e8c675;
+      --navy: #0c2340; --paper: #fbf8f1; --ink: #1c2128; --muted: #5e6772; --line: #d9d2c5;
+      --crimson: #8b2332; --ok: #1f6b4a; --teal: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Be Vietnam Pro", Arial, sans-serif; color: var(--ink); background: #eef7f9; }
+    button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    .privacy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--navy); color: var(--paper); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
+    .privacy small { color: var(--bronze-light); }
+    .drop { border: 2px dashed #cbd5e1; background: #fff; border-radius: 16px; padding: 28px 20px; text-align: center; }
+    .drop.over { border-color: var(--teal); background: #f0fdfa; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px;
+      padding: 0 16px; border-radius: 10px; border: 1px solid transparent; font: inherit; font-weight: 700; font-size: 14px; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--sky-dark); }
+    .btn-ghost { background: #fff; border-color: #d9d2c5; color: var(--ink); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-danger { background: transparent; color: var(--crimson); border-color: #f1c5c8; }
+    .err { margin-top: 12px; color: var(--crimson); font-size: 13px; font-weight: 600; }
+    textarea { width: 100%; min-height: 140px; margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid #d9d2c5;
+      font: inherit; font-size: 13px; }
+    .grid { display: grid; gap: 14px; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 340px 1fr; } }
+    .card { background: #fff; border: 1px solid rgba(203,213,225,.5); border-radius: 14px; padding: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chip { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
+    .chip.on { background: #0c2340; color: #fff; border-color: #0c2340; }
+    .styles { display: flex; flex-wrap: wrap; gap: 6px; }
+    .styles button { font-size: 12px; }
+    .styles button.on { outline: 2px solid var(--bronze); }
+    .find { max-height: 280px; overflow: auto; font-size: 12px; }
+    .find label { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; }
+    .preview { white-space: pre-wrap; word-break: break-word; font-size: 13px; line-height: 1.65; max-height: 520px; overflow: auto;
+      font-family: "Times New Roman", "Source Serif 4", serif; }
+    .preview mark { background: rgba(201,149,46,.32); border-radius: 2px; padding: 0 1px; }
+    .preview mark[data-cat="hoten"], .preview mark[data-cat="cccd"], .preview mark[data-cat="ngaysinh"] { background: rgba(139,35,50,.24); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--teal); text-transform: uppercase; }
+    .win { font-size: 11px; color: var(--muted); margin-top: 16px; text-align: center; }
+    a.winlink { color: var(--sky-dark); font-weight: 700; }
+  </style>
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="privacy">
+      <div data-i18n="andanh.privacy">
+        <strong>Xử lý trên máy của bạn</strong> — không gửi tệp lên mạng.
+      </div>
+      <button class="btn btn-ghost" type="button" id="btnHelp" style="color:#e8c675;background:transparent;border-color:rgba(232,198,117,.4)" data-i18n="andanh.help">Hướng dẫn</button>
+    </div>
+    <p class="kicker" data-i18n="andanh.kicker">Công cụ nghiệp vụ · chạy trên trình duyệt</p>
+    <h1 data-i18n="andanh.h1">Tự động che thông tin trong văn bản</h1>
+    <p class="muted" data-i18n="andanh.lead">Chọn file Word (.docx), .txt hoặc dán văn bản. Công cụ nhận diện họ tên, CCCD, SĐT, địa chỉ, ngày sinh, STK, email, biển số, MST.</p>
+    <div id="idle">
+      <div class="drop" id="drop">
+        <p style="font-weight:800;margin:0 0 6px" data-i18n="andanh.dropTitle">Chọn văn bản cần che thông tin</p>
+        <p class="muted" style="margin:0" data-i18n="andanh.dropHint">Kéo thả file .docx / .txt vào đây</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="btnBrowse" data-i18n="andanh.browse">Chọn tệp .docx / .txt</button>
+          <button class="btn btn-ghost" type="button" id="btnSample" data-i18n="andanh.sample">Dùng văn bản mẫu</button>
+          <button class="btn btn-ghost" type="button" id="btnPaste" data-i18n="andanh.paste">Hoặc dán nội dung</button>
+        </div>
+        <div id="pasteBox" hidden>
+          <textarea id="pasteVal" placeholder="Dán cáo trạng, bản án, báo cáo…" data-i18n-placeholder="andanh.pastePh"></textarea>
+          <div class="row"><button class="btn btn-primary" type="button" id="btnPasteGo" data-i18n="andanh.pasteGo">Nhận diện văn bản đã dán</button></div>
+        </div>
+        <p class="err" id="idleErr" hidden></p>
+      </div>
+    </div>
+    <div id="work" hidden>
+      <div class="toolbar">
+        <strong id="fileName"></strong>
+        <span class="muted" id="countLine"></span>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost" type="button" id="btnReplace" data-i18n="andanh.replace">Đổi tệp</button>
+        <button class="btn btn-danger" type="button" id="btnClear" data-i18n="andanh.clear">Xóa phiên</button>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="kicker" data-i18n="andanh.style">Kiểu che</div>
+          <div class="styles" id="styles"></div>
+          <div class="kicker" style="margin-top:12px" data-i18n="andanh.cats">Nhóm phát hiện</div>
+          <div class="chips" id="cats"></div>
+          <label class="muted" style="display:block;margin:10px 0 4px" data-i18n="andanh.custom">Thêm chuỗi cần ẩn (mỗi dòng một chuỗi)</label>
+          <textarea id="custom" style="min-height:70px" placeholder="Biệt danh, tên riêng…" data-i18n-placeholder="andanh.customPh"></textarea>
+          <div class="toolbar" style="margin-top:10px">
+            <button class="btn btn-ok" type="button" id="btnDl" data-i18n="andanh.dl">Tải văn bản đã ẩn</button>
+            <button class="btn btn-ghost" type="button" id="btnCopy" data-i18n="common.copy">Sao chép</button>
+          </div>
+          <div class="find" id="findList"></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="kicker" style="margin:0" data-i18n="andanh.preview">Xem trước</div>
+            <button class="btn btn-ghost" type="button" id="modeSrc" data-i18n="andanh.modeSrc">Gốc đã đánh dấu</button>
+            <button class="btn btn-ghost" type="button" id="modeRed" data-i18n="andanh.modeRed">Đã ẩn</button>
+          </div>
+          <div class="preview" id="preview"></div>
+        </div>
+      </div>
+    </div>
+    <p class="win" data-i18n-html="andanh.win.html">Cần bản Windows độc lập? <a class="winlink" href="../Tool/AnDanh/AnDanhTool.zip">Tải AnDanhTool.zip</a> rồi chạy AnDanhTool.exe.</p>
+  </div>
+  <input id="file" type="file" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden />
+  <div id="help" hidden style="position:fixed;inset:0;background:rgba(12,35,64,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px">
+    <div class="card" style="max-width:560px;max-height:80vh;overflow:auto">
+      <h2 style="margin-top:0" data-i18n="andanh.helpTitle">Hướng dẫn</h2>
+      <p class="muted" data-i18n="andanh.help1">1. Chọn file .docx/.txt hoặc dán văn bản. 2. Rà soát danh sách. 3. Chọn kiểu che. 4. Tải file đã ẩn.</p>
+      <p class="muted" data-i18n="andanh.help2">Mọi xử lý chạy trong trình duyệt. Không gửi tệp lên máy chủ.</p>
+      <button class="btn btn-primary" type="button" id="helpClose" data-i18n="common.close">Đóng</button>
+    </div>
+  </div>
+<script src="andanh.js"></script>
+<script src="andanh-docx.js"></script>
+<script src="andanh-ui.js"></script>
+</body>
+</html>

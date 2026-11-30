@@ -1,0 +1,98 @@
+{
+  "id": "/kynangkiemsat/",
+  "name": "Kỹ năng Kiểm sát — VKSND TP Cần Thơ",
+  "short_name": "KN Kiểm sát",
+  "description": "Bộ công cụ hỗ trợ kỹ năng nghiệp vụ kiểm sát: tính hạn, THADS, THAHS, KN-TC, ẩn danh văn bản, hỏi đáp nghiệp vụ. Cài được trên điện thoại và máy tính.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./?vao=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef7f9",
+  "theme_color": "#1e5a8a",
+  "categories": [
+    "productivity",
+    "government"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kỹ năng kiểm sát thi hành án hình sự",
+      "short_name": "KS THAHS",
+      "description": "Hồ sơ, chế độ, tính hạn, giảm án, tạm giữ, tạm giam",
+      "url": "./Tool/KiemSatThahs/index.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tính tuổi — Tính thời hạn",
+      "short_name": "Tính thời hạn",
+      "description": "Tính tuổi, thời hạn tố tụng, tạm giữ, tạm giam",
+      "url": "./Data/TinhTuoiThoiHan.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "static/anh-man-hinh/trang-chu-rong.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Bảng kỹ năng nghiệp vụ kiểm sát trên máy tính"
+    },
+    {
+      "src": "static/anh-man-hinh/tinh-thoi-han-rong.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tính thời hạn tạm giữ kèm căn cứ pháp lý"
+    },
+    {
+      "src": "static/anh-man-hinh/tro-ly-ao-hep.png",
+      "sizes": "412x915",
+      "type": "image/png",
+      "label": "Trợ lý ảo kiểm sát văn bản trong kỹ năng THAHS"
+    }
+  ],
+  "author": "Thiên Phúc",
+  "developer": {
+    "name": "Thiên Phúc"
+  }
+}
