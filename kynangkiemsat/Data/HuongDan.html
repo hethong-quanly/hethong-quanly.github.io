@@ -365,6 +365,23 @@
             box-shadow: 0 8px 24px rgba(93, 169, 217, 0.4);
         }
 
+        a.welcome-card.generator-card {
+            grid-column: 1 / -1;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .welcome-card .card-icon.gen-icon {
+            background: linear-gradient(135deg, #059669, #0f766e);
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+        }
+
+        .welcome-card .btn-action.gen-btn {
+            background: linear-gradient(135deg, #059669, #0f766e);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+        }
+
         /* Footer */
         .footer {
             text-align: center;
@@ -449,6 +466,14 @@
                         <i class="fa-solid fa-arrow-right"></i> Xem slide
                     </button>
                 </div>
+                <a class="welcome-card generator-card" href="TaoSoDo.html">
+                    <div class="card-icon gen-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3 data-i18n="mm.guideTitle">Tạo ảnh sơ đồ ngay tại đây</h3>
+                    <p data-i18n="mm.guideDesc">Dán dàn ý hoặc mở tệp .txt, .md, .docx. Phần mềm nhận diện cấu trúc và vẽ sơ đồ; đoạn văn không có dàn ý có thể gửi AI. Sửa nhánh rồi tải PNG, SVG hoặc PDF.</p>
+                    <span class="btn-action gen-btn"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="mm.guideBtn">Mở trình tạo sơ đồ</span></span>
+                </a>
             </div>
         </div>
 

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+  <title>Tạo sơ đồ tư duy — Kỹ năng Kiểm sát</title>
+  <script src="../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../theme-tool.css" />
+  <link rel="stylesheet" href="../static/css/cong-cu.css" />
+  <link rel="stylesheet" href="so-do.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8">
+        <circle cx="7" cy="12" r="3.1" fill="#fff" stroke="none"></circle>
+        <circle cx="18" cy="6" r="2.3"></circle>
+        <circle cx="18" cy="18" r="2.3"></circle>
+        <path d="M10 11.1C12 9.8 14.2 7.6 15.8 6.7M10 12.9C12 14.2 14.2 16.4 15.8 17.3" stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <div>
+      <h1 data-i18n-html="mm.h1.html">Tạo <span>sơ đồ tư duy</span></h1>
+      <p data-i18n="mm.sub">Dán dàn ý — máy nhận diện cấu trúc, hoặc nhờ AI</p>
+    </div>
+    <a class="back" href="HuongDan.html" data-i18n="mm.back">Hướng dẫn</a>
+  </header>
+  <div class="wrap" id="mm-app">
+    <p class="muted" data-i18n="mm.lead">Dán dàn ý hoặc mở tệp .txt, .md, .docx. Máy nhận diện thụt dòng, gạch đầu dòng, tiêu đề Markdown và kiểu đánh số I. / 1. / 1.1. / a). Dòng đầu, hoặc dòng «Tên trung tâm», là ô giữa.</p>
+    <div class="note" data-i18n-html="mm.privacy.html"><strong>Trên máy:</strong> dàn ý không rời thiết bị này. <strong>Khi dùng AI:</strong> nội dung được gửi tới máy chủ trung gian của ứng dụng (Cloudflare) rồi tới nhà cung cấp AI (Groq, có thể sang Gemini). Hãy ẩn danh trước; không gửi tài liệu mật. AI chỉ được sắp xếp và rút gọn đúng nội dung bạn đã viết. Kết quả có thể sai — hãy sửa trên sơ đồ trước khi xuất.</div>
+    <label class="chk"><input type="checkbox" id="aiOk" /> <span data-i18n="mm.aiOk">Tôi hiểu: bấm «Dùng AI nhận diện» sẽ gửi nội dung ra ngoài, và văn bản đã được ẩn danh.</span></label>
+
+    <div class="card" id="drop">
+      <p class="kicker" data-i18n="mm.inputLabel">Nội dung dàn ý</p>
+      <textarea id="src" data-i18n-placeholder="mm.placeholder" placeholder="Dòng đầu là tên trung tâm. Tiếp theo I., 1., a) hoặc gạch đầu dòng…"></textarea>
+      <p class="muted" data-i18n="mm.drop">Hoặc kéo thả tệp vào ô soạn</p>
+      <div class="tool-row">
+        <button class="btn btn-primary" type="button" id="btnBuild" data-i18n="mm.build">Tạo sơ đồ</button>
+        <button class="btn btn-ghost" type="button" id="btnLocal" data-i18n="mm.local">Nhận diện trên máy</button>
+        <button class="btn btn-ai" type="button" id="btnAi" data-i18n="mm.ai">Dùng AI nhận diện</button>
+        <button class="btn btn-ghost" type="button" id="btnImport" data-i18n="mm.import">Mở tệp .txt, .md, .docx</button>
+      </div>
+      <input type="file" id="file" accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+      <p id="status" class="ok" data-no-i18n></p>
+    </div>
+
+    <div class="card" id="mapCard">
+      <div class="badge-row">
+        <p class="kicker" style="margin:0" data-i18n="mm.layout">Bố cục</p>
+        <span class="badge" id="modeBadge" data-no-i18n hidden></span>
+      </div>
+      <div class="toolbar">
+        <div class="field">
+          <div class="seg" role="group">
+            <button type="button" id="layoutBoth" class="on" data-layout="both" data-i18n="mm.layoutBoth">Hai phía</button>
+            <button type="button" id="layoutLtr" data-layout="ltr" data-i18n="mm.layoutLtr">Trái sang phải</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="theme" data-i18n="mm.theme">Màu</label>
+          <select id="theme">
+            <option value="emerald" data-i18n="mm.themeEmerald">Lục</option>
+            <option value="ocean" data-i18n="mm.themeOcean">Biển</option>
+            <option value="plum" data-i18n="mm.themePlum">Mận</option>
+            <option value="amber" data-i18n="mm.themeAmber">Hổ phách</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bg" data-i18n="mm.bg">Nền ảnh</label>
+          <select id="bg">
+            <option value="white" data-i18n="mm.bgWhite">Trắng</option>
+            <option value="transparent" data-i18n="mm.bgClear">Trong suốt</option>
+          </select>
+        </div>
+        <div class="field">
+          <button class="btn btn-ghost" type="button" id="btnFit" data-i18n="mm.fit">Vừa màn hình</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <button class="btn btn-ok" type="button" id="btnPng" data-i18n="mm.png" disabled>Tải PNG</button>
+        <button class="btn btn-ghost" type="button" id="btnSvg" data-i18n="mm.svg" disabled>Tải SVG</button>
+        <button class="btn btn-ghost" type="button" id="btnPdf" data-i18n="mm.pdf" disabled>Tải PDF</button>
+        <button class="btn btn-ghost" type="button" id="btnShare" data-i18n="mm.share" disabled>Chia sẻ</button>
+      </div>
+      <p class="muted" data-i18n="mm.pdfHint">PDF luôn nền trắng.</p>
+      <p class="muted" id="mapEmpty" data-i18n="mm.mapEmpty">Sơ đồ sẽ hiện ở đây sau khi bạn tạo.</p>
+      <div class="map-view" id="mapView" hidden></div>
+    </div>
+
+    <div class="card" id="editorCard" hidden>
+      <p class="kicker" data-i18n="mm.edit">Sửa nhánh</p>
+      <p class="muted" data-i18n="mm.editHint">Sửa chữ, thêm hoặc xoá nhánh, thu gọn, rồi hãy xuất file.</p>
+      <div id="editor" data-no-i18n></div>
+    </div>
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <script src="../static/js/cong-cu.js"></script>
+  <script src="so-do.js"></script>
+</body>
+</html>

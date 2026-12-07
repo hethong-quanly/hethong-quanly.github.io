@@ -1,7 +1,7 @@
 /* Kỹ năng Kiểm sát — service worker.
    Cache HTML tools + static assets so the installed app works offline.
    Skip large Windows zips, Tesseract, video. CDN fonts/css cached at runtime. */
-const CACHE = "knks-v61";
+const CACHE = "knks-v62";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
@@ -104,6 +104,9 @@ const PRECACHE = [
   "./static/vendor/pdf-lib.min.js",
   "./Data/TinhTuoiThoiHan.html",
   "./Data/HuongDan.html",
+  "./Data/TaoSoDo.html",
+  "./Data/so-do.js",
+  "./Data/so-do.css",
   "./Data/Slide.html"
 ];
 
@@ -112,6 +115,7 @@ const CDN = [
   "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap",
   "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap",
   "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap",
+  "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap",
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",

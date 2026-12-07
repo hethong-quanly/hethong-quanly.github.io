@@ -1,0 +1,112 @@
+/* Trình tạo sơ đồ tư duy — bổ sung cho cong-cu.css */
+body {
+  font-family: "Be Vietnam Pro", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+.hdr p { letter-spacing: 0; text-transform: none; font-size: 12.5px; line-height: 1.35; max-width: 40rem; }
+.wrap { max-width: 1100px; }
+textarea#src {
+  font-family: inherit;
+  min-height: 168px;
+  line-height: 1.45;
+}
+.note strong { font-weight: 800; }
+.chk { align-items: flex-start; }
+.chk input { margin-top: 3px; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tool-row .btn { flex: 1 1 auto; }
+.btn-ai {
+  background: #5b21b6;
+  color: #fff;
+}
+.btn-ai:hover { filter: brightness(1.06); }
+html[data-theme="dark"] .btn-ai { background: #6d28d9; color: #fff; }
+html[data-theme="dark"] .btn-ok { background: #0f766e; color: #fff; }
+#editor { overflow-x: auto; }
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.seg button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.seg button.on { background: var(--navy); color: #fff; }
+html[data-theme="dark"] .seg { background: #121c26; }
+html[data-theme="dark"] .seg button { color: var(--ink); }
+html[data-theme="dark"] .seg button.on { background: #1e5a8a; color: #fff; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.toolbar .field { min-width: 140px; }
+.toolbar label { margin-top: 0; }
+.toolbar select { min-height: 38px; }
+.badge-row { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+#modeBadge[hidden] { display: none; }
+
+.map-view {
+  margin-top: 12px;
+  overflow: auto;
+  max-height: 72vh;
+  min-height: 220px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.45) 1px, transparent 0) 0 0 / 18px 18px,
+    #f8fafc;
+}
+html[data-theme="dark"] .map-view {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.22) 1px, transparent 0) 0 0 / 18px 18px,
+    #0f1720;
+}
+.map-view svg { display: block; max-width: none; }
+.map-view.fit svg { width: 100%; height: auto; }
+.map-view .mm-node { cursor: pointer; }
+.map-view text { font-family: "Be Vietnam Pro", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+.ed { margin-top: 6px; }
+.ed-row { display: flex; gap: 4px; align-items: center; margin: 4px 0; }
+.ed-row input { flex: 1 1 auto; min-width: 0; min-height: 40px; }
+.ed-mini {
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+}
+.ed-mini.danger { color: #9f1239; }
+.ed-kids { margin-left: 12px; padding-left: 8px; border-left: 2px solid #d5e0ea; }
+html[data-theme="dark"] .ed-mini { background: #121c26; color: var(--ink); }
+html[data-theme="dark"] .ed-kids { border-left-color: #2c3d4e; }
+.ed-row.on input { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15); }
+
+#status:empty { display: none; }
+#status { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--navy); }
+html[data-theme="dark"] #status { color: #99f6e4; }
+
+@media (max-width: 640px) {
+  .hdr h1 { font-size: 18px; }
+  textarea#src { min-height: 140px; }
+  .tool-row .btn { flex: 1 1 calc(50% - 8px); }
+  .map-view { max-height: 68vh; min-height: 200px; }
+  .seg button { padding: 0 8px; font-size: 12px; }
+}

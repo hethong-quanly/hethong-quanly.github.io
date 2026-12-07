@@ -398,6 +398,74 @@
   add("tuoi.sub", "Công cụ tính toán thời gian tố tụng", "Criminal-procedure time calculator");
   add("hd.title", "Hướng dẫn - Tạo sơ đồ tư duy tự động", "Guide — Generate a mind map automatically");
   add("hd.h1", "HƯỚNG DẪN - Tạo sơ đồ tư duy tự động", "GUIDE — Generate a mind map automatically");
+  add("mm.title", "Tạo sơ đồ tư duy — Kỹ năng Kiểm sát", "Mind map maker — procuratorial Skills");
+  add("mm.h1.html", "Tạo <span>sơ đồ tư duy</span>", "Make a <span>mind map</span>");
+  add("mm.sub", "Dán dàn ý — máy nhận diện cấu trúc, hoặc nhờ AI", "Paste an outline — this device reads the structure, or ask AI");
+  add("mm.back", "Hướng dẫn", "Guide");
+  add("mm.lead", "Dán dàn ý hoặc mở tệp .txt, .md, .docx. Máy nhận diện thụt dòng, gạch đầu dòng, tiêu đề Markdown và kiểu đánh số I. / 1. / 1.1. / a). Dòng đầu, hoặc dòng «Tên trung tâm», là ô giữa.", "Paste an outline or open a .txt, .md or .docx file. This device reads indentation, bullets, Markdown headings and numbering such as I. / 1. / 1.1. / a). The first line, or a “Central topic” line, becomes the centre.");
+  add("mm.inputLabel", "Nội dung dàn ý", "Outline");
+  add("mm.placeholder", "Dòng đầu là tên trung tâm. Tiếp theo I., 1., a) hoặc gạch đầu dòng…", "The first line is the central topic. Then use I., 1., a) or bullets…");
+  add("mm.import", "Mở tệp .txt, .md, .docx", "Open a .txt, .md or .docx file");
+  add("mm.drop", "Hoặc kéo thả tệp vào ô soạn", "Or drop a file on the text box");
+  add("mm.build", "Tạo sơ đồ", "Create the map");
+  add("mm.local", "Nhận diện trên máy", "Detect on this device");
+  add("mm.ai", "Dùng AI nhận diện", "Detect with AI");
+  add("mm.privacy.html", "<strong>Trên máy:</strong> dàn ý không rời thiết bị này. <strong>Khi dùng AI:</strong> nội dung được gửi tới máy chủ trung gian của ứng dụng (Cloudflare) rồi tới nhà cung cấp AI (Groq, có thể sang Gemini). Hãy ẩn danh trước; không gửi tài liệu mật. AI chỉ được sắp xếp và rút gọn đúng nội dung bạn đã viết. Kết quả có thể sai — hãy sửa trên sơ đồ trước khi xuất.", "<strong>On this device:</strong> the outline never leaves this device. <strong>With AI:</strong> the text is sent to this app's relay (Cloudflare) and then to an AI provider (Groq, and possibly Gemini). Anonymize it first; do not send confidential documents. AI may only rearrange and shorten what you wrote. The result can be wrong — edit the map before you export.");
+  add("mm.aiOk", "Tôi hiểu: bấm «Dùng AI nhận diện» sẽ gửi nội dung ra ngoài, và văn bản đã được ẩn danh.", "I understand: “Detect with AI” sends the text off this device, and the text has been anonymized.");
+  add("mm.layout", "Bố cục", "Layout");
+  add("mm.layoutBoth", "Hai phía", "Both sides");
+  add("mm.layoutLtr", "Trái sang phải", "Left to right");
+  add("mm.theme", "Màu", "Colors");
+  add("mm.themeEmerald", "Lục", "Green");
+  add("mm.themeOcean", "Biển", "Sea");
+  add("mm.themePlum", "Mận", "Plum");
+  add("mm.themeAmber", "Hổ phách", "Amber");
+  add("mm.bg", "Nền ảnh", "Image background");
+  add("mm.bgWhite", "Trắng", "White");
+  add("mm.bgClear", "Trong suốt", "Transparent");
+  add("mm.fit", "Vừa màn hình", "Fit to width");
+  add("mm.png", "Tải PNG", "Download PNG");
+  add("mm.svg", "Tải SVG", "Download SVG");
+  add("mm.pdf", "Tải PDF", "Download PDF");
+  add("mm.pdfHint", "PDF luôn nền trắng.", "PDF is always on a white background.");
+  add("mm.share", "Chia sẻ", "Share");
+  add("mm.edit", "Sửa nhánh", "Edit branches");
+  add("mm.editHint", "Sửa chữ, thêm hoặc xoá nhánh, thu gọn, rồi hãy xuất file.", "Edit the wording, add or delete a branch, collapse one, then export.");
+  add("mm.add", "Thêm nhánh con", "Add a child branch");
+  add("mm.del", "Xoá nhánh", "Delete branch");
+  add("mm.collapse", "Thu gọn", "Collapse");
+  add("mm.expand", "Mở nhánh", "Expand");
+  add("mm.newNode", "Nhánh mới", "New branch");
+  add("mm.defaultTitle", "Sơ đồ tư duy", "Mind map");
+  add("mm.mapEmpty", "Sơ đồ sẽ hiện ở đây sau khi bạn tạo.", "The map will appear here after you create it.");
+  add("mm.mapAria", "Sơ đồ tư duy", "Mind map");
+  add("mm.needText", "Hãy dán dàn ý hoặc mở một tệp.", "Paste an outline or open a file.");
+  add("mm.localOk", "Đã nhận diện trên máy — không gửi nội dung đi. {n} ô.", "Read on this device — nothing was sent. {n} nodes.");
+  add("mm.sentenceOk", "Không thấy dàn ý rõ, đã tách câu trên máy — không gửi nội dung đi. Bạn có thể bấm «Dùng AI nhận diện».", "No clear outline, so sentences were split on this device — nothing was sent. You can use “Detect with AI”.");
+  add("mm.proseAsk", "Đây là đoạn văn, chưa có dàn ý. Đánh dấu ô xác nhận rồi bấm «Dùng AI nhận diện», hoặc bấm «Nhận diện trên máy» để tách câu tại chỗ.", "This is a paragraph, not an outline. Tick the confirmation box and use “Detect with AI”, or use “Detect on this device” to split sentences locally.");
+  add("mm.consentNeed", "Hãy đánh dấu ô xác nhận trước khi gửi cho AI.", "Tick the confirmation box before sending text to AI.");
+  add("mm.aiSending", "Đang gửi cho AI… Nội dung đang rời thiết bị.", "Sending to AI… The text is leaving this device.");
+  add("mm.aiOkMsg", "AI đã sắp xếp lại — hãy đối chiếu với bản gốc. {n} ô.", "AI rearranged the text — compare it with the original. {n} nodes.");
+  add("mm.aiFail", "AI không trả được sơ đồ ({msg}).", "AI could not return a map ({msg}).");
+  add("mm.errLimit", "Hết lượt AI dùng chung. Thử lại sau.", "The shared AI quota is used up. Try again later.");
+  add("mm.errOrigin", "Máy chủ AI từ chối trang này.", "The AI relay refused this site.");
+  add("mm.errBig", "Nội dung quá dài để gửi.", "The text is too long to send.");
+  add("mm.errNet", "Không kết nối được máy chủ AI.", "Could not reach the AI relay.");
+  add("mm.fileBad", "Chỉ nhận tệp .txt, .md hoặc .docx.", "Only .txt, .md or .docx files are accepted.");
+  add("mm.docxOld", "Tệp .doc cũ: hãy lưu lại thành .docx.", "An old .doc file: save it as .docx first.");
+  add("mm.tooLong", "Bản gửi AI đã được cắt còn {n} ký tự.", "The text sent to AI was cut to {n} characters.");
+  add("mm.truncated", "Đã giới hạn độ sâu hoặc số nhánh cho dễ đọc.", "Depth or the number of branches was limited so the map stays readable.");
+  add("mm.overlap", "Một số nhãn không thấy trong văn bản gốc — hãy sửa trước khi xuất.", "Some labels do not appear in the original text — edit them before exporting.");
+  add("mm.badJson", "JSON không hợp lệ", "invalid JSON");
+  add("mm.exported", "Đã tải {name}.", "Downloaded {name}.");
+  add("mm.shared", "Đã mở bảng chia sẻ.", "The share sheet is open.");
+  add("mm.shareFail", "Máy không chia sẻ được tệp — đã tải xuống thay thế.", "This device cannot share the file — it was downloaded instead.");
+  add("mm.noMap", "Hãy tạo sơ đồ trước khi xuất.", "Create a map before exporting.");
+  add("mm.guideTitle", "Tạo ảnh sơ đồ ngay tại đây", "Create the mind-map image here");
+  add("mm.guideDesc", "Dán dàn ý hoặc mở tệp .txt, .md, .docx. Phần mềm nhận diện cấu trúc và vẽ sơ đồ; đoạn văn không có dàn ý có thể gửi AI. Sửa nhánh rồi tải PNG, SVG hoặc PDF.", "Paste an outline or open a .txt, .md or .docx file. The app reads the structure and draws the map; a paragraph with no outline can be sent to AI. Edit the branches, then download PNG, SVG or PDF.");
+  add("mm.guideBtn", "Mở trình tạo sơ đồ", "Open the mind-map maker");
+  add("mm.badgeLocal", "Trên máy", "On device");
+  add("mm.badgeAi", "Qua AI", "Via AI");
   add("lai.title", "Tính Lãi Suất Chuyên Dụng", "Specialized Interest Rate Calculator");
   add("lai.h1", "PHẦN MỀM HỖ TRỢ TÍNH LÃI SUẤT CHUYÊN DỤNG", "SPECIALIZED INTEREST RATE CALCULATOR");
   add("anphi.title", "Phương pháp tính án phí, lệ phí và phí THADS", "Method for calculating court fees, charges and civil judgment enforcement fees");
@@ -1386,6 +1454,7 @@
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
     "Data/HuongDan.html": "hd.title",
+    "Data/TaoSoDo.html": "mm.title",
     "Tool/App_tinh_lai_suat/index.html": "lai.title",
     "Tool/App_DS/index.html": "anphi.title",
     "Tool/KiemSatAnHs/index.html": "ks.anhs.title",
