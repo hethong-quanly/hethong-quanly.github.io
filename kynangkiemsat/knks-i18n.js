@@ -121,8 +121,8 @@
   add("tool.docx-to-md-tool.desc", "Chuyển .docx sang Markdown giữ tiêu đề, in đậm, danh sách, bảng — trước khi đưa cho AI. Chạy trên trình duyệt, không gửi tệp đi.", "Convert .docx to Markdown while keeping headings, bold text, lists and tables — before sending text to AI. Runs in the browser; files are not uploaded.");
   add("tool.pdf-to-md-tool.title", "Chuyển PDF, ảnh scan sang Markdown (có OCR tiếng Việt)", "PDF/scan to Markdown & Vietnamese OCR");
   add("tool.pdf-to-md-tool.desc", "Trích chữ từ PDF và nhận dạng chữ (OCR) cho bản scan, ảnh chụp ngay trên máy — xuất .md/.txt để đưa cho AI. Không gửi tệp lên mạng.", "Extract text from PDFs and run OCR on scans and photos on your device — export .md/.txt for AI. Files are not uploaded.");
-  add("tool.scan-pdf-word.title", "Chuyển file scan, hình ảnh thành PDF hoặc Word", "Turn scans and photos into PDF or Word");
-  add("tool.scan-pdf-word.desc", "Chụp liên tục bằng camera, nắn bốn góc, chọn bộ lọc, rồi xuất PDF hoặc Word trên máy.", "Capture a batch with the camera, straighten with four corners, pick a filter, then export PDF or Word on the device.");
+  add("tool.scan-pdf-word.title", "Chuyển file scan, hình ảnh, PDF sang PDF, Word hoặc Markdown", "Turn scans, photos and PDFs into PDF, Word or Markdown");
+  add("tool.scan-pdf-word.desc", "Chụp liên tiếp bằng camera, nắn bốn góc, chọn bộ lọc, nhận dạng chữ tiếng Việt, rồi xuất PDF, Word, Markdown hoặc TXT trên máy.", "Capture a batch with the camera, straighten with four corners, pick a filter, run Vietnamese text recognition, then export PDF, Word, Markdown or TXT on the device.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -264,9 +264,21 @@
   add("pdf.note", "Kết quả OCR có thể sai dấu, sai số với bản scan mờ — luôn đối chiếu bản gốc trước khi sử dụng.", "OCR may misread diacritics or numbers on a blurry scan — always check the original before use.");
   add("pdf.pages", "Trang", "Pages");
 
-  add("scan.title", "Chuyển ảnh scan thành PDF hoặc Word — Kỹ năng Kiểm sát", "Scans and photos to PDF or Word — procuratorial Skills");
-  add("scan.h1.html", "Chuyển ảnh scan <span>thành PDF hoặc Word</span>", "Turn scans and photos <span>into PDF or Word</span>");
-  add("scan.lead.html", "Chụp nhiều trang liên tiếp, nắn mép giấy, rồi xuất <strong>PDF</strong> hoặc <strong>Word</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.", "Capture pages in a row, straighten the paper edges, then export <strong>PDF</strong> or <strong>Word</strong>. Processing runs on your device; files are not uploaded.");
+  add("scan.title", "Chuyển scan, ảnh, PDF sang PDF, Word hoặc Markdown — Kỹ năng Kiểm sát", "Scans, photos and PDFs to PDF, Word or Markdown — procuratorial Skills");
+  add("scan.h1.html", "Chuyển scan, ảnh, PDF <span>sang PDF, Word, Markdown</span>", "Turn scans, photos and PDFs <span>into PDF, Word or Markdown</span>");
+  add("scan.lead.html", "Chụp nhiều trang, nắn mép giấy, nhận dạng chữ tiếng Việt, rồi xuất <strong>PDF</strong>, <strong>Word</strong>, <strong>Markdown</strong> hoặc <strong>TXT</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.", "Capture pages, straighten the edges, recognize Vietnamese text, then export <strong>PDF</strong>, <strong>Word</strong>, <strong>Markdown</strong> or <strong>TXT</strong>. Processing runs on your device; files are not uploaded.");
+  add("scan.toExport", "Chọn định dạng xuất", "Choose an export format");
+  add("scan.textOnly", "Lấy chữ, bỏ qua chỉnh ảnh", "Extract text, skip image edits");
+  add("scan.asMd", "Markdown (.md)", "Markdown (.md)");
+  add("scan.asTxt", "Văn bản (.txt)", "Plain text (.txt)");
+  add("scan.mdHint", "PDF có lớp chữ được trích ngay. Trang scan và ảnh dùng nhận dạng chữ tiếng Việt khi bật tùy chọn.", "A PDF with a text layer is extracted as-is. Scans and photos use Vietnamese text recognition when that option is on.");
+  add("scan.needOcr", "Ảnh và trang scan cần bật nhận dạng chữ.", "Photos and scanned pages need text recognition turned on.");
+  add("scan.emptyPage", "(trang không có chữ)", "(this page has no text)");
+  add("scan.pageMark", "Trang {n}", "Page {n}");
+  add("scan.stopped", "Đã dừng.", "Stopped.");
+  add("scan.copyDone", "Đã sao chép.", "Copied.");
+  add("pdf.moved", "Công cụ này đã gộp vào trang chuyển PDF, Word và Markdown. Đang mở trang đó.", "This tool now opens the combined PDF, Word and Markdown page.");
+  add("pdf.movedLink", "Mở công cụ", "Open the tool");
   add("scan.scanner", "Trình duyệt không điều khiển được máy scan nối qua TWAIN hoặc WIA. Nếu dùng máy scan hoặc ứng dụng scan, hãy lưu ra ảnh JPG, PNG, WEBP hoặc PDF rồi đưa vào đây bằng kéo thả, chọn tệp, hoặc chia sẻ vào ứng dụng đã cài.", "The browser cannot drive a scanner connected through TWAIN or WIA. If you use a scanner or a scanner app, save the pages as JPG, PNG, WEBP or PDF, then bring them in by drag and drop, choosing files, or sharing into the installed app.");
   add("scan.step1", "1. Chụp", "1. Capture");
   add("scan.step2", "2. Chỉnh", "2. Adjust");
@@ -282,7 +294,6 @@
   add("scan.pick", "Chọn ảnh hoặc PDF", "Choose images or PDF");
   add("scan.phoneHint", "Bấm nút tròn để chụp từng trang. Số trên ảnh thu nhỏ là số trang đã chụp.", "Tap the round button once per page. The number on the thumbnail is how many pages you have captured.");
   add("scan.toEdit", "Sửa các trang", "Edit pages");
-  add("scan.toExport", "Xuất PDF hoặc Word", "Export PDF or Word");
   add("scan.camHint", "Đặt tờ giấy trong khung, đủ sáng, rồi bấm nút tròn. Chụp tiếp các trang khác, xong thì bấm Xong.", "Place the page in the frame with enough light, then tap the round button. Capture the next pages, then tap Done.");
   add("scan.camFallback", "Camera trực tiếp chưa mở được. Bấm nút tròn để mở camera của máy, mỗi lần một trang.", "Live camera is unavailable. Tap the round button to open the system camera, one page at a time.");
   add("scan.snap", "Chụp", "Capture");

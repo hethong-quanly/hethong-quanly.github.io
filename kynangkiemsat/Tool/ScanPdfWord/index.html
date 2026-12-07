@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
-  <title>Chuyển ảnh scan thành PDF hoặc Word — Kỹ năng Kiểm sát</title>
+  <title>Chuyển scan, ảnh, PDF sang PDF, Word hoặc Markdown — Kỹ năng Kiểm sát</title>
   <script src="../../theme.js" data-knks-theme></script>
   <link rel="stylesheet" href="../../theme-tool.css" />
   <link rel="stylesheet" href="../../static/css/cong-cu.css" />
@@ -74,7 +74,7 @@
   <header class="hdr">
     <div class="hdr-icon">SCN</div>
     <div>
-      <h1 data-i18n-html="scan.h1.html">Chuyển ảnh scan <span>thành PDF hoặc Word</span></h1>
+      <h1 data-i18n-html="scan.h1.html">Chuyển scan, ảnh, PDF <span>sang PDF, Word, Markdown</span></h1>
       <p data-i18n="common.runsLocal">Chạy trên trình duyệt, không gửi tệp đi</p>
     </div>
   </header>
@@ -96,7 +96,7 @@
     <p class="note" id="limitNote" hidden></p>
 
     <section id="panelStart">
-      <p class="muted" data-i18n-html="scan.lead.html">Chụp nhiều trang liên tiếp, nắn mép giấy, rồi xuất <strong>PDF</strong> hoặc <strong>Word</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.</p>
+      <p class="muted" data-i18n-html="scan.lead.html">Chụp nhiều trang, nắn mép giấy, nhận dạng chữ tiếng Việt, rồi xuất <strong>PDF</strong>, <strong>Word</strong>, <strong>Markdown</strong> hoặc <strong>TXT</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.</p>
       <p class="note" data-i18n="scan.scanner">Trình duyệt không điều khiển được máy scan nối qua TWAIN hoặc WIA. Nếu dùng máy scan hoặc ứng dụng scan, hãy lưu ra ảnh JPG, PNG, WEBP hoặc PDF rồi đưa vào đây bằng kéo thả, chọn tệp, hoặc chia sẻ vào ứng dụng đã cài.</p>
       <div class="card">
         <div class="drop" id="drop">
@@ -109,8 +109,9 @@
         </div>
         <div class="strip" id="stripStart" hidden></div>
         <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnTextOnly" hidden data-i18n="scan.textOnly">Lấy chữ, bỏ qua chỉnh ảnh</button>
           <button class="btn btn-ghost" type="button" id="btnToEdit" hidden data-i18n="scan.toEdit">Sửa các trang</button>
-          <button class="btn btn-ok" type="button" id="btnToExport" hidden data-i18n="scan.toExport">Xuất PDF hoặc Word</button>
+          <button class="btn btn-ok" type="button" id="btnToExport" hidden data-i18n="scan.toExport">Chọn định dạng xuất</button>
         </div>
         <p class="muted" id="status" role="status"></p>
       </div>
@@ -176,7 +177,7 @@
         </div>
         <div class="strip" id="stripEdit"></div>
         <p class="muted" id="editMsg" role="status"></p>
-        <button class="btn btn-ok" type="button" id="btnEditExport" data-i18n="scan.toExport">Xuất PDF hoặc Word</button>
+        <button class="btn btn-ok" type="button" id="btnEditExport" data-i18n="scan.toExport">Chọn định dạng xuất</button>
       </div>
     </section>
 
@@ -186,6 +187,8 @@
         <div class="choice-row">
           <label class="choice"><input type="radio" name="kind" id="outPdf" value="pdf" checked /> <span data-i18n="scan.asPdf">PDF</span></label>
           <label class="choice"><input type="radio" name="kind" id="outWord" value="word" /> <span data-i18n="scan.asWord">Word</span></label>
+          <label class="choice"><input type="radio" name="kind" id="outMd" value="md" /> <span data-i18n="scan.asMd">Markdown (.md)</span></label>
+          <label class="choice"><input type="radio" name="kind" id="outTxt" value="txt" /> <span data-i18n="scan.asTxt">Văn bản (.txt)</span></label>
         </div>
         <p class="muted" id="pdfHint" data-i18n="scan.pdfHint">Mỗi trang là một ảnh, đúng thứ tự đang xếp.</p>
         <div id="pdfOpts">
@@ -208,10 +211,18 @@
           <label class="chk" id="keepWrap" hidden><input type="checkbox" id="optKeep" checked /> <span data-i18n="scan.ocrKeep">Giữ ảnh kèm chữ</span></label>
           <p class="note" data-i18n="scan.ocrWarn">Chữ nhận dạng có thể sai dấu hoặc sai số. Hãy đối chiếu bản giấy trước khi dùng.</p>
         </div>
+        <div id="textOpts" hidden>
+          <p class="muted" data-i18n="scan.mdHint">PDF có lớp chữ được trích ngay. Trang scan và ảnh dùng nhận dạng chữ tiếng Việt khi bật tùy chọn.</p>
+          <label class="chk"><input type="checkbox" id="optTextOcr" checked /> <span data-i18n="pdf.optOcr">Tự nhận dạng chữ (OCR) cho trang scan / ảnh</span></label>
+          <label class="chk"><input type="checkbox" id="optTextForce" /> <span data-i18n="pdf.optForce">OCR cả trang đã có lớp chữ (khi chữ trích ra bị lỗi phông)</span></label>
+          <p class="muted" data-i18n="pdf.ocrHint">Lần OCR đầu tiên tải bộ nhận dạng tiếng Việt (~9,6 MB) từ chính ứng dụng. OCR mất khoảng 5–20 giây mỗi trang tùy máy.</p>
+          <p class="note" data-i18n="pdf.note">Kết quả OCR có thể sai dấu, sai số với bản scan mờ — luôn đối chiếu bản gốc trước khi sử dụng.</p>
+        </div>
         <div class="progress" id="exportBar" hidden><div id="exportFill"></div></div>
         <p class="muted" id="exportMsg" role="status"></p>
         <div class="row">
           <button class="btn btn-ghost" type="button" id="btnBackEdit" data-i18n="scan.back">Quay lại</button>
+          <button class="btn btn-ghost" type="button" id="btnStop" hidden data-i18n="common.stop">Dừng</button>
           <button class="btn btn-ok" type="button" id="btnExport" data-i18n="scan.export">Xuất tệp</button>
         </div>
       </div>
@@ -223,8 +234,10 @@
         <p class="muted" id="doneMeta"></p>
         <div class="row">
           <button class="btn btn-ok" type="button" id="btnDownload" data-i18n="scan.download">Tải xuống</button>
+          <button class="btn btn-ghost" type="button" id="btnCopy" hidden data-i18n="common.copy">Sao chép</button>
           <button class="btn btn-primary" type="button" id="btnShare" data-i18n="scan.share">Chia sẻ</button>
         </div>
+        <pre class="preview" id="textPreview" hidden></pre>
         <p class="note" data-i18n="scan.noteShare">Đính kèm tệp chỉ làm được bằng nút Chia sẻ: máy mở bảng chia sẻ (Zalo, Email, Messenger, Viber, Telegram và ứng dụng khác). Các nút bên dưới chỉ mở kênh đó với một liên kết, không gắn tệp.</p>
         <div class="links">
           <a class="btn btn-ghost" id="mailLink" data-i18n="scan.email">Email</a>

@@ -3,8 +3,8 @@ HƯỚNG DẪN SỬ DỤNG — CHUYỂN PDF, ẢNH SCAN SANG MARKDOWN
 
 Phạm vi: Dành cho Kiểm sát viên.
 Bản dùng: chạy ngay trên trình duyệt (điện thoại hoặc máy tính), không cần cài đặt.
-Mở tại: https://hethong-quanly.github.io/kynangkiemsat/Tool/PdfToMd/index.html
-(hoặc trong ứng dụng Kỹ năng Kiểm sát, chọn thẻ tương ứng ở trang chủ)
+Mở tại: https://hethong-quanly.github.io/kynangkiemsat/Tool/ScanPdfWord/index.html
+(địa chỉ cũ Tool/PdfToMd/index.html tự mở trang này. Trong ứng dụng, chọn thẻ chuyển scan, ảnh, PDF.)
 
 BẢO MẬT: tệp được xử lý ngay trên máy của bạn, KHÔNG gửi lên mạng.
 Sau lần mở đầu tiên có mạng, công cụ dùng được cả khi không có mạng.

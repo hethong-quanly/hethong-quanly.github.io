@@ -21,6 +21,8 @@
   var lastBlob = null;
   var lastName = "";
   var lastMime = "";
+  var lastText = "";
+  var stopExport = false;
   var renderTimer = 0;
 
   function $(id) { return document.getElementById(id); }
@@ -411,7 +413,47 @@
   function previewOf(page, maxEdge) {
     return filterCanvas(fit(geometry(page), maxEdge || 1100), page);
   }
-  function makePage(canvas) {
+  function median(a) {
+    if (!a.length) return 0;
+    a = a.slice().sort(function (x, y) { return x - y; });
+    return a[a.length >> 1];
+  }
+  function pageToMd(content) {
+    var items = (content.items || []).filter(function (it) { return it.str != null; });
+    var lines = [], cur = null;
+    items.forEach(function (it) {
+      var y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10, x = it.transform[4];
+      if (!cur || Math.abs(cur.y - y) > h * 0.5) { cur = { y: y, h: h, parts: [] }; lines.push(cur); }
+      cur.parts.push({ x: x, s: it.str, w: it.width || 0 });
+      cur.h = Math.max(cur.h, h);
+      if (it.hasEOL) cur = null;
+    });
+    var med = median(lines.map(function (l) { return l.h; }));
+    var out = [], prevY = null, prevH = med;
+    lines.forEach(function (l) {
+      l.parts.sort(function (a, b) { return a.x - b.x; });
+      var txt = "", end = null;
+      l.parts.forEach(function (p) {
+        if (end != null && p.x - end > l.h * 0.25 && !/\s$/.test(txt) && !/^\s/.test(p.s)) txt += " ";
+        txt += p.s;
+        end = p.x + p.w;
+      });
+      txt = txt.replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      var gap = prevY == null ? 0 : Math.abs(prevY - l.y);
+      if (prevY != null && gap > Math.max(prevH, l.h) * 1.8) out.push("");
+      if (med && l.h >= med * 1.35 && txt.length < 120) {
+        if (out.length && out[out.length - 1] !== "") out.push("");
+        out.push((l.h >= med * 1.7 ? "# " : "## ") + txt);
+        out.push("");
+      } else out.push(txt);
+      prevY = l.y;
+      prevH = l.h;
+    });
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function makePage(canvas, extra) {
+    extra = extra || {};
     return {
       id: ++seq,
       src: fit(canvas, EDGE),
@@ -421,7 +463,9 @@
       contrast: 0,
       v: 1,
       geo: null,
-      geoKey: ""
+      geoKey: "",
+      textLayer: extra.textLayer || "",
+      sourceName: extra.sourceName || "camera"
     };
   }
   function notifyLimit() {
@@ -433,9 +477,9 @@
     setKeyed($("editMsg"), "scan.limit", vars);
     setKeyed($("camMsg"), "scan.limit", vars);
   }
-  function addPage(canvas) {
+  function addPage(canvas, extra) {
     if (pages.length >= MAX) { notifyLimit(); return false; }
-    pages.push(makePage(canvas));
+    pages.push(makePage(canvas, extra));
     cur = pages.length - 1;
     return true;
   }
@@ -463,6 +507,8 @@
     setKeyed($("docDate"), "scan.dateLine", { date: todayLabel() });
     $("btnToEdit").hidden = !n;
     $("btnToExport").hidden = !n;
+    var hasText = pages.some(function (p) { return (p.textLayer || "").replace(/\s/g, "").length >= 20; });
+    $("btnTextOnly").hidden = !hasText;
     $("stripStart").hidden = !n;
     if (n) setKeyed($("pageLabel"), "scan.pageLabel", { n: cur + 1, total: n });
   }
@@ -811,6 +857,8 @@
     for (var i = 1; i <= doc.numPages; i++) {
       if (pages.length + out.length >= MAX) { out.limited = true; break; }
       var page = await doc.getPage(i);
+      var textLayer = "";
+      try { textLayer = pageToMd(await page.getTextContent()); } catch (e1) { textLayer = ""; }
       var base = page.getViewport({ scale: 1 });
       var scale = Math.min(2, EDGE / Math.max(base.width, base.height));
       var vp = page.getViewport({ scale: scale });
@@ -820,7 +868,7 @@
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, c.width, c.height);
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
-      out.push(c);
+      out.push({ canvas: c, textLayer: textLayer });
     }
     return out;
   }
@@ -834,7 +882,9 @@
         if (k === "pdf") {
           var cs = await pdfToCanvases(f);
           if (cs.limited) notifyLimit();
-          cs.forEach(function (c) { if (addPage(c)) n++; });
+          cs.forEach(function (item) {
+            if (addPage(item.canvas, { textLayer: item.textLayer, sourceName: f.name || "pdf" })) n++;
+          });
         } else {
           if (camMode === "retake" && !$("cam").hidden && pages.length && list.length === 1 && f === list[0] && $("fileCam").dataset.retake === "1") {
             replaceCurrent(await fileToCanvas(f));
@@ -845,7 +895,7 @@
             renderAll();
             return;
           }
-          if (addPage(await fileToCanvas(f))) n++;
+          if (addPage(await fileToCanvas(f), { sourceName: f.name || "image" })) n++;
         }
       } catch (e) {
         var key = e && e.code === "lock" ? "scan.pdfLock" : (k === "pdf" ? "scan.pdfBad" : "scan.imgBad");
@@ -854,7 +904,11 @@
     }
     if (n && $("limitNote").hidden) setKeyed($("status"), "scan.added", { n: n });
     if (!$("cam").hidden) updateCamThumb();
-    else if (n) { cur = pages.length - 1; cornerMode = true; showPanel("edit"); }
+    else if (n) {
+      var digital = pages.some(function (p) { return (p.textLayer || "").replace(/\s/g, "").length >= 20; });
+      if (digital) showPanel("start");
+      else { cur = pages.length - 1; cornerMode = true; showPanel("edit"); }
+    }
     renderAll();
   }
   function safeName(raw) {
@@ -877,6 +931,7 @@
   async function renderOutputs(withOcr) {
     var out = [];
     for (var i = 0; i < pages.length; i++) {
+      if (stopExport) throw new Error("stop");
       setKeyed($("exportMsg"), "scan.rendering", { n: i + 1, total: pages.length });
       $("exportFill").style.width = Math.round((i / pages.length) * 100) + "%";
       var toned = filterCanvas(geometry(pages[i]), pages[i]);
@@ -1000,20 +1055,102 @@
       $(id).rel = "noopener";
     });
   }
+  function outputKind() {
+    var el = document.querySelector('input[name="kind"]:checked');
+    return el ? el.value : "pdf";
+  }
   function syncOut() {
-    var word = $("outWord").checked;
-    $("pdfOpts").hidden = word;
-    $("pdfHint").hidden = word;
+    var kind = outputKind();
+    var word = kind === "word";
+    var text = kind === "md" || kind === "txt";
+    $("pdfOpts").hidden = kind !== "pdf";
+    $("pdfHint").hidden = kind !== "pdf";
     $("wordOpts").hidden = !word;
+    $("textOpts").hidden = !text;
     $("keepWrap").hidden = !word || !$("optOcr").checked;
+  }
+  function showDoneFile(blob, name, mime, preview) {
+    lastBlob = blob; lastName = name; lastMime = mime; lastText = preview || "";
+    $("doneName").textContent = name;
+    $("doneName").dataset.k = "";
+    setKeyed($("doneMeta"), "scan.doneMeta", { pages: String(pages.length), size: formatSize(blob.size) });
+    $("doneMsg").textContent = "";
+    $("btnCopy").hidden = !preview;
+    $("textPreview").hidden = !preview;
+    $("textPreview").textContent = preview || "";
+    fillShareLinks();
+    showPanel("done");
+  }
+  function toPlain(md) {
+    return md.replace(/<!-- (.*?) -->/g, function (_, inner) { return "--- " + inner + " ---"; }).replace(/^#+ /gm, "");
+  }
+  async function textOfPage(p, label) {
+    var layer = p.textLayer || "";
+    var thin = layer.replace(/\s/g, "").length < 20;
+    var useOcr = $("optTextOcr").checked && (thin || $("optTextForce").checked);
+    if (!useOcr) return layer;
+    if (stopExport) throw new Error("stop");
+    setKeyed($("exportMsg"), "scan.ocrRun", label);
+    return ocrCanvas(filterCanvas(geometry(p), p));
+  }
+  async function exportText(ext) {
+    var groups = [];
+    var index = {};
+    pages.forEach(function (p) {
+      var key = p.sourceName || "camera";
+      if (index[key] == null) { index[key] = groups.length; groups.push({ name: key, pages: [] }); }
+      groups[index[key]].pages.push(p);
+    });
+    var files = [];
+    var preview = [];
+    var any = false;
+    for (var g = 0; g < groups.length; g++) {
+      var parts = [];
+      var list = groups[g].pages;
+      for (var i = 0; i < list.length; i++) {
+        if (stopExport) throw new Error("stop");
+        $("exportFill").style.width = Math.round(((g + i / list.length) / groups.length) * 100) + "%";
+        var body = await textOfPage(list[i], { n: i + 1, total: list.length });
+        if ((body || "").trim()) any = true;
+        else body = tr("scan.emptyPage");
+        var mark = tr("scan.pageMark", { n: String(i + 1) });
+        parts.push("<!-- " + mark + " -->\n\n" + body);
+      }
+      var md = "# " + C.baseName(groups[g].name) + "\n\n" + parts.join("\n\n") + "\n";
+      var out = ext === "txt" ? toPlain(md) : md;
+      files.push({ name: C.baseName(groups[g].name) + "." + ext, text: out });
+      preview.push(out);
+    }
+    if (!any) { setKeyed($("exportMsg"), "scan.needOcr"); return; }
+    var joined = preview.join("\n");
+    var base = safeName($("docName").value);
+    var blob, name, mime;
+    if (files.length === 1) {
+      blob = new Blob([files[0].text], { type: "text/plain;charset=utf-8" });
+      name = base + "." + ext;
+      mime = "text/plain";
+    } else {
+      var JSZip = await C.jszip();
+      var zip = new JSZip();
+      files.forEach(function (f) { zip.file(f.name, f.text); });
+      blob = await zip.generateAsync({ type: "blob" });
+      name = base + ".zip";
+      mime = "application/zip";
+    }
+    $("exportFill").style.width = "100%";
+    showDoneFile(blob, name, mime, joined);
   }
   async function doExport() {
     if (!pages.length) { setKeyed($("exportMsg"), "scan.needPage"); return; }
     var btn = $("btnExport");
     btn.disabled = true;
+    stopExport = false;
+    $("btnStop").hidden = false;
     $("exportBar").hidden = false;
     try {
-      var word = $("outWord").checked;
+      var kind = outputKind();
+      if (kind === "md" || kind === "txt") { await exportText(kind); return; }
+      var word = kind === "word";
       var ocr = word && $("optOcr").checked;
       var keep = !word || !ocr || $("optKeep").checked;
       var items = await renderOutputs(ocr);
@@ -1034,17 +1171,13 @@
         name = base + ".docx";
         mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
       }
-      lastBlob = blob; lastName = name; lastMime = mime;
-      $("doneName").textContent = name;
-      $("doneName").dataset.k = "";
-      setKeyed($("doneMeta"), "scan.doneMeta", { pages: String(pages.length), size: formatSize(blob.size) });
-      $("doneMsg").textContent = "";
-      fillShareLinks();
-      showPanel("done");
+      showDoneFile(blob, name, mime, "");
     } catch (e) {
-      setKeyed($("exportMsg"), "scan.exportFail");
+      if (e && e.message === "stop") setKeyed($("exportMsg"), "scan.stopped");
+      else setKeyed($("exportMsg"), "scan.exportFail");
     } finally {
       btn.disabled = false;
+      $("btnStop").hidden = true;
     }
   }
   async function doShare() {
@@ -1179,6 +1312,21 @@
     document.addEventListener("pointercancel", onPointerUp);
     $("outPdf").addEventListener("change", syncOut);
     $("outWord").addEventListener("change", syncOut);
+    $("outMd").addEventListener("change", syncOut);
+    $("outTxt").addEventListener("change", syncOut);
+    $("btnStop").addEventListener("click", function () { stopExport = true; });
+    $("btnTextOnly").addEventListener("click", function () {
+      $("outMd").checked = true;
+      syncOut();
+      showPanel("out");
+    });
+    $("btnCopy").addEventListener("click", function () {
+      var t = $("textPreview").textContent || "";
+      if (!t) return;
+      var done = function () { setKeyed($("doneMsg"), "scan.copyDone"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+      else done();
+    });
     $("optOcr").addEventListener("change", syncOut);
     $("btnExport").addEventListener("click", doExport);
     $("btnDownload").addEventListener("click", function () { if (lastBlob) C.download(lastBlob, lastName); });
@@ -1195,7 +1343,7 @@
   window.ScanTool = {
     pages: function () {
       return pages.map(function (p) {
-        return { filter: p.filter, brightness: p.brightness, contrast: p.contrast, corners: p.corners.map(function (c) { return { x: c.x, y: c.y }; }) };
+        return { filter: p.filter, brightness: p.brightness, contrast: p.contrast, text: (p.textLayer || "").slice(0, 120), corners: p.corners.map(function (c) { return { x: c.x, y: c.y }; }) };
       });
     },
     count: function () { return pages.length; }
