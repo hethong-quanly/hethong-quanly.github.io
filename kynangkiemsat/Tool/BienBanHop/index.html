@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Chuyển giọng nói thành văn bản — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <style>
+    [hidden] { display: none !important; }
+    .grid2 { display: grid; gap: 8px; }
+    @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+    .recbar { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 22px; min-width: 5.5ch; }
+    .meter { flex: 1; height: 28px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #0d9488, #c9952e); border-radius: inherit; }
+    .choice { display: flex; align-items: flex-start; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-weight: 650; font-size: 14px; }
+    .choice input { width: auto; min-height: 0; margin-top: 3px; }
+    .seg { border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-top: 8px; background: #fff; }
+    .seg-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .seg-top .time { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 12px; color: var(--teal); }
+    .langchip { font-size: 11px; font-weight: 800; background: #e0f2f1; color: #0f766e; border-radius: 999px; padding: 2px 8px; }
+    .seg textarea { min-height: 72px; margin-top: 6px; }
+    .spk-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; margin-top: 6px; }
+    .warnbox { background: #fff8e1; border-color: #ffe082; }
+    html[data-theme="dark"] .choice,
+    html[data-theme="dark"] .seg,
+    html[data-theme="dark"] .meter { background: #121c26; }
+    html[data-theme="dark"] .langchip { background: #0f2f2c; color: #5eead4; }
+    html[data-theme="dark"] .warnbox { background: #3a2a0a; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions .btn { flex: 1 1 140px; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon" data-no-i18n>MIC</div>
+    <div>
+      <h1 data-i18n-html="stt.h1.html">Giọng nói <span>thành biên bản</span></h1>
+      <p data-i18n="stt.sub">Mặc định trên máy — âm thanh không gửi đi</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="muted" data-i18n-html="stt.lead.html">Ghi từ micro hoặc đưa tệp âm thanh, video vào. Nhận dạng chạy <strong>trên máy</strong> (Whisper đa ngôn ngữ). Lần đầu cần mạng để tải mô hình; bản ghi không được gửi kèm. Bạn tự gán người nói — ứng dụng không tự tách giọng.</p>
+
+    <div class="card">
+      <p class="kicker" data-i18n="stt.stepIn">1. Nguồn âm thanh</p>
+      <div class="drop" id="drop">
+        <p style="font-weight:700" data-i18n="stt.drop">Kéo thả mp3, m4a, wav, ogg, webm hoặc mp4 vào đây</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn btn-primary" type="button" id="btnRec" data-i18n="stt.rec">Ghi âm</button>
+          <button class="btn btn-ghost" type="button" id="btnPause" hidden data-i18n="stt.pause">Tạm dừng</button>
+          <button class="btn btn-ghost" type="button" id="btnStop" hidden data-i18n="stt.stopRec">Dừng ghi</button>
+          <button class="btn btn-ghost" type="button" id="btnPick" data-i18n="stt.pick">Chọn tệp</button>
+        </div>
+        <input id="file" type="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.wav,.ogg,.webm,.mp4" hidden />
+      </div>
+      <div class="recbar" id="recbar" hidden>
+        <span class="timer" id="timer" data-no-i18n>00:00</span>
+        <div class="meter" aria-hidden="true"><i id="level"></i></div>
+      </div>
+      <p class="muted" id="wakeLine" data-no-i18n></p>
+      <p class="muted" id="fileInfo" data-no-i18n></p>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="btnRaw" hidden data-i18n="stt.raw">Tải bản ghi gốc</button>
+      </div>
+      <p class="note" data-i18n="stt.leave">Nếu đang ghi mà rời trang, bản ghi đang dở có thể mất. Hãy bấm Dừng ghi trước.</p>
+    </div>
+
+    <div class="card">
+      <p class="kicker" data-i18n="stt.stepEngine">2. Cách nhận dạng</p>
+      <label for="model" data-i18n="stt.modelLabel">Cỡ mô hình trên máy</label>
+      <select id="model">
+        <option value="tiny" data-i18n="stt.model.tiny">Nhỏ — whisper-tiny, khoảng 44 MB, nhanh, kém hơn với tiếng Việt</option>
+        <option value="base" selected data-i18n="stt.model.base">Vừa — whisper-base, khoảng 80 MB, nên dùng</option>
+        <option value="small" data-i18n="stt.model.small">Lớn hơn — whisper-small, khoảng 252 MB, nặng với điện thoại</option>
+      </select>
+      <p class="muted" id="modelHint" data-no-i18n></p>
+      <label for="lang" data-i18n="stt.langLabel">Ngôn ngữ</label>
+      <select id="lang">
+        <option value="auto" selected data-i18n="stt.lang.auto">Tự nhận từng đoạn</option>
+        <option value="vi" data-i18n="stt.lang.vi">Tiếng Việt</option>
+        <option value="en" data-i18n="stt.lang.en">Tiếng Anh</option>
+        <option value="zh" data-i18n="stt.lang.zh">Tiếng Trung</option>
+        <option value="fr" data-i18n="stt.lang.fr">Tiếng Pháp</option>
+        <option value="de" data-i18n="stt.lang.de">Tiếng Đức</option>
+        <option value="es" data-i18n="stt.lang.es">Tiếng Tây Ban Nha</option>
+        <option value="ru" data-i18n="stt.lang.ru">Tiếng Nga</option>
+        <option value="ja" data-i18n="stt.lang.ja">Tiếng Nhật</option>
+        <option value="ko" data-i18n="stt.lang.ko">Tiếng Hàn</option>
+        <option value="th" data-i18n="stt.lang.th">Tiếng Thái</option>
+        <option value="km" data-i18n="stt.lang.km">Tiếng Khmer</option>
+        <option value="lo" data-i18n="stt.lang.lo">Tiếng Lào</option>
+        <option value="id" data-i18n="stt.lang.id">Tiếng Indonesia</option>
+        <option value="pt" data-i18n="stt.lang.pt">Tiếng Bồ Đào Nha</option>
+        <option value="ar" data-i18n="stt.lang.ar">Tiếng Ả Rập</option>
+        <option value="hi" data-i18n="stt.lang.hi">Tiếng Hindi</option>
+        <option value="it" data-i18n="stt.lang.it">Tiếng Ý</option>
+        <option value="nl" data-i18n="stt.lang.nl">Tiếng Hà Lan</option>
+        <option value="pl" data-i18n="stt.lang.pl">Tiếng Ba Lan</option>
+        <option value="tr" data-i18n="stt.lang.tr">Tiếng Thổ Nhĩ Kỳ</option>
+        <option value="uk" data-i18n="stt.lang.uk">Tiếng Ukraina</option>
+        <option value="ms" data-i18n="stt.lang.ms">Tiếng Mã Lai</option>
+        <option value="my" data-i18n="stt.lang.my">Tiếng Myanmar</option>
+      </select>
+      <p class="muted" data-i18n="stt.langNote">Whisper nhận khoảng 99 ngôn ngữ. Danh sách là các ngôn ngữ hay gặp; chọn Tự nhận để gán nhãn từng đoạn, kể cả ngôn ngữ không có trong danh sách.</p>
+      <label class="chk"><input type="checkbox" id="optTranslate" /> <span data-i18n="stt.translate">Dịch sang tiếng Anh trên máy</span></label>
+      <p class="muted" data-i18n="stt.translateNote">Whisper chỉ dịch sang tiếng Anh. Ứng dụng không dịch sang tiếng Việt trên máy và không bịa bản dịch.</p>
+      <label class="choice warnbox"><input type="checkbox" id="optOnline" /> <span data-i18n="stt.online">Chế độ nhanh — gửi bản ghi ra dịch vụ bên ngoài</span></label>
+      <p class="note" data-i18n-html="stt.onlineNote.html">Tắt theo mặc định. Khi bật, cả tệp âm thanh đi qua máy chủ trung gian Cloudflare tới <strong>Groq (Hoa Kỳ)</strong> để nhận dạng. Máy chủ trung gian không lưu bản ghi. Công cụ vẫn chạy đủ nếu máy chủ này chưa được cập nhật: hãy để ô này tắt.</p>
+      <div id="onlineModelWrap" hidden>
+        <label for="onlineModel" data-i18n="stt.onlineModelLabel">Mô hình bên ngoài</label>
+        <select id="onlineModel">
+          <option value="whisper-large-v3-turbo" selected data-i18n="stt.onlineTurbo">whisper-large-v3-turbo (nhanh hơn)</option>
+          <option value="whisper-large-v3" data-i18n="stt.onlineLarge">whisper-large-v3</option>
+        </select>
+        <p class="muted" data-i18n="stt.onlineLimit">Một tệp tối đa khoảng 25 MB. Chế độ nhanh gán một ngôn ngữ cho cả tệp, không gán từng đoạn. Tệp dài hơn hãy dùng chế độ trên máy hoặc cắt nhỏ.</p>
+      </div>
+      <div class="progress" id="barWrap" hidden><div id="bar"></div></div>
+      <p class="muted" id="status" data-no-i18n role="status"></p>
+      <div class="actions">
+        <button class="btn btn-ok" type="button" id="btnGo" data-i18n="stt.go">Nhận dạng</button>
+        <button class="btn btn-ghost" type="button" id="btnCancel" hidden data-i18n="common.stop">Dừng</button>
+      </div>
+      <div id="limitBox">
+        <p class="muted" id="limitNote" data-i18n="stt.limitNote">Điện thoại xử lý chậm hơn thời gian bản ghi, và bản dài có thể làm trình duyệt hết bộ nhớ. Bản ghi dài hơn 20 phút sẽ hỏi xác nhận trước khi nhận dạng; bản dài hơn 3 giờ không được nhận. Safari trên iPhone không có WebGPU ổn định; bản ghi micro có tạm dừng tùy đời máy. Nên dùng mô hình Vừa, và chia cuộc họp rất dài thành vài tệp.</p>
+        <p class="muted" id="androidNote" data-i18n="stt.androidNote">Ứng dụng Android đã cài có thể chưa được cấp quyền micro. Nếu bạn dùng bản APK, hãy chọn tệp âm thanh hoặc mở công cụ bằng trình duyệt.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="kicker" data-i18n="stt.stepHead">3. Phần đầu biên bản</p>
+      <p class="muted" data-i18n="stt.headNote">Điền những gì bạn biết. Ô để trống sẽ thành chỗ trống trong tệp Word. Ứng dụng không tự điền số hiệu, căn cứ, người ký hay ngày ký.</p>
+      <div class="grid2">
+        <div>
+          <label for="fOrg" data-i18n="stt.f.org">Cơ quan, đơn vị</label>
+          <input id="fOrg" autocomplete="organization" data-i18n-placeholder="stt.ph.org" placeholder="Tên cơ quan do bạn nhập" />
+        </div>
+        <div>
+          <label for="fMeet" data-i18n="stt.f.meet">Tên cuộc họp</label>
+          <input id="fMeet" data-i18n-placeholder="stt.ph.meet" placeholder="Tên cuộc họp" />
+        </div>
+        <div>
+          <label for="fStart" data-i18n="stt.f.start">Thời gian bắt đầu</label>
+          <input id="fStart" type="datetime-local" />
+        </div>
+        <div>
+          <label for="fEnd" data-i18n="stt.f.end">Thời gian kết thúc</label>
+          <input id="fEnd" type="datetime-local" />
+        </div>
+        <div>
+          <label for="fPlace" data-i18n="stt.f.place">Địa điểm</label>
+          <input id="fPlace" data-i18n-placeholder="stt.ph.place" placeholder="Địa điểm" />
+        </div>
+        <div>
+          <label for="fChair" data-i18n="stt.f.chair">Chủ trì</label>
+          <input id="fChair" data-i18n-placeholder="stt.ph.person" placeholder="Họ và tên" />
+        </div>
+        <div>
+          <label for="fClerk" data-i18n="stt.f.clerk">Thư ký</label>
+          <input id="fClerk" data-i18n-placeholder="stt.ph.person" placeholder="Họ và tên" />
+        </div>
+      </div>
+      <label for="fAttend" data-i18n="stt.f.attend">Thành phần tham dự</label>
+      <textarea id="fAttend" data-i18n-placeholder="stt.ph.attend" placeholder="Mỗi người một dòng, nếu bạn muốn ghi"></textarea>
+    </div>
+
+    <div class="card">
+      <p class="kicker" data-i18n="stt.stepEdit">4. Lời thoại và kết luận</p>
+      <p class="muted" data-i18n="stt.editNote">Sửa chữ, gán hoặc đổi tên người nói. Nhãn ngôn ngữ là ngôn ngữ Whisper nhận được trên đoạn đó.</p>
+      <div id="speakers" data-no-i18n></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="btnAddSpk" data-i18n="stt.addSpk">Thêm người nói</button>
+      </div>
+      <div id="segments" data-no-i18n></div>
+      <p class="muted" id="emptySeg" data-i18n="stt.empty">Chưa có lời thoại.</p>
+      <label for="fSum" data-i18n="stt.f.sum">Kết luận</label>
+      <textarea id="fSum" data-i18n-placeholder="stt.ph.sum" placeholder="Bạn viết kết luận. Có thể nhờ gợi ý, rồi sửa lại."></textarea>
+      <label class="choice warnbox"><input type="checkbox" id="optSum" /> <span data-i18n="stt.sumOpt">Gửi chữ lời thoại (không gửi âm thanh) để gợi ý kết luận</span></label>
+      <p class="muted" data-i18n="stt.sumNote">Chỉ chạy khi bạn bấm nút bên dưới. Văn bản đi qua cùng máy chủ trung gian tới dịch vụ AI ở nước ngoài. Gợi ý luôn sửa được và có thể sai.</p>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="btnSum" data-i18n="stt.sumBtn">Gợi ý kết luận</button>
+      </div>
+      <p class="muted" id="sumStatus" data-no-i18n role="status"></p>
+      <label class="chk"><input type="checkbox" id="optGroup" checked /> <span data-i18n="stt.group">Trong biên bản, gộp các đoạn liền nhau của cùng một người</span></label>
+      <div class="actions">
+        <button class="btn btn-ok" type="button" id="btnMinutes" data-i18n="stt.dlMinutes">Tải biên bản Word</button>
+        <button class="btn btn-ghost" type="button" id="btnPlain" data-i18n="stt.dlPlain">Tải lời thoại Word</button>
+        <button class="btn btn-ghost" type="button" id="btnTxt" data-i18n="stt.dlTxt">Tải .txt</button>
+        <button class="btn btn-primary" type="button" id="btnShare" data-i18n="stt.share">Chia sẻ tệp</button>
+      </div>
+      <p class="muted" id="outStatus" data-no-i18n role="status"></p>
+    </div>
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <script src="../../static/js/cong-cu.js"></script>
+  <script type="module" src="bien-ban.js"></script>
+</body>
+</html>

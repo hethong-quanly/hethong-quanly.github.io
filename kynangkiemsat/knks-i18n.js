@@ -123,6 +123,8 @@
   add("tool.pdf-to-md-tool.desc", "Trích chữ từ PDF và nhận dạng chữ (OCR) cho bản scan, ảnh chụp ngay trên máy — xuất .md/.txt để đưa cho AI. Không gửi tệp lên mạng.", "Extract text from PDFs and run OCR on scans and photos on your device — export .md/.txt for AI. Files are not uploaded.");
   add("tool.scan-pdf-word.title", "Chuyển file scan, hình ảnh, PDF sang PDF, Word hoặc Markdown", "Turn scans, photos and PDFs into PDF, Word or Markdown");
   add("tool.scan-pdf-word.desc", "Chụp liên tiếp bằng camera, nắn bốn góc, chọn bộ lọc, nhận dạng chữ tiếng Việt, rồi xuất PDF, Word, Markdown hoặc TXT trên máy.", "Capture a batch with the camera, straighten with four corners, pick a filter, run Vietnamese text recognition, then export PDF, Word, Markdown or TXT on the device.");
+  add("tool.bien-ban-hop.title", "Chuyển giọng nói thành văn bản — biên bản cuộc họp", "Speech to text — meeting minutes");
+  add("tool.bien-ban-hop.desc", "Ghi âm hoặc đưa tệp âm thanh, video vào; nhận tiếng Việt, tiếng Anh, tiếng Trung và các ngôn ngữ phổ biến trên máy; xuất biên bản Word. Âm thanh không gửi đi trừ khi bạn tự bật chế độ nhanh.", "Record or import an audio or video file; recognize Vietnamese, English, Chinese and other common languages on the device; export Word minutes. Audio is not uploaded unless you turn on fast mode yourself.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -1379,6 +1381,7 @@
     "Tool/DocxToMd/index.html": "docx.title",
     "Tool/PdfToMd/index.html": "pdf.title",
     "Tool/ScanPdfWord/index.html": "scan.title",
+    "Tool/BienBanHop/index.html": "stt.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
@@ -1473,6 +1476,7 @@
   add("privacy.s1e", "Khi cài thành ứng dụng (PWA), các trang được lưu tạm (cache) trên máy để mở nhanh hơn.", "When installed as an app (PWA), pages are cached on the device so they open faster.");
   add("privacy.s1f.html", "Ứng dụng Android (tải APK tại trang <a href=\"cai-dat.html\">Cài ứng dụng</a>) chỉ mở trang web này toàn màn hình; không xin quyền danh bạ, vị trí, máy ảnh hay bộ nhớ, không có quảng cáo, không thu thập dữ liệu.", "The Android app (APK from the <a href=\"cai-dat.html\">Install</a> page) only opens this website full screen; it does not request contacts, location, camera or storage permissions, has no ads, and collects no data.");
   add("privacy.s1g", "Các công cụ ẩn danh văn bản, đổi tên file, chuyển Word/PDF/ảnh sang Markdown (kể cả nhận dạng chữ OCR) chạy hoàn toàn trên máy của bạn; tệp không được gửi lên mạng.", "The anonymizer, file renamer and Word/PDF/image-to-Markdown tools (including OCR) run entirely on your device; files are not uploaded.");
+  add("privacy.s1h.html", "<strong>Biên bản cuộc họp</strong>: nhận dạng giọng nói mặc định chạy trên máy. Bản ghi không được tải lên. Lần đầu trình duyệt tải mô hình nhận dạng từ Hugging Face (chỉ tệp mô hình; bản ghi ở lại máy) và giữ lại cho lần sau.", "<strong>Meeting minutes</strong>: speech recognition runs on your device by default. The recording is not uploaded. The first run downloads the speech model from Hugging Face (the model file only; the recording stays on the device) and the browser keeps it for next time.");
   add("privacy.s2", "2. AI là tuỳ chọn — dữ liệu sẽ được gửi ra nước ngoài", "2. AI is optional — data will be sent abroad");
   add("privacy.s2a.html", "Mục «Trợ lý ảo kiểm sát văn bản» có thể dùng thêm AI <strong>chỉ khi bạn tự bật</strong>, tự nhập API key của mình và tích ô xác nhận đã ẩn danh.", "The “Document Supervision Virtual Assistant” can use AI <strong>only when you turn it on yourself</strong>, enter your own API key and tick the box confirming that the text has been anonymized.");
   add("privacy.s2b.html", "Khi bật AI, nội dung văn bản và câu hỏi được gửi tới máy chủ của nhà cung cấp AI đặt <strong>ở nước ngoài</strong> (Groq — Hoa Kỳ; Google Gemini). Tác giả ứng dụng không kiểm soát việc lưu trữ của các nhà cung cấp này.", "When AI is on, the document text and your questions are sent to the AI provider’s servers <strong>abroad</strong> (Groq — United States; Google Gemini). The app author does not control how those providers store data.");
@@ -1488,7 +1492,8 @@
   add("privacy.s3c", "Kết quả AI chỉ để tham khảo, có thể sai hoặc bịa điều luật. Kiểm sát viên phải đối chiếu văn bản gốc và chịu trách nhiệm về ý kiến, kiến nghị, kháng nghị.", "AI results are for reference only and may be wrong or may invent legal provisions. The procurator must check the original instruments and remains responsible for opinions, recommendations and protests.");
   add("privacy.s4", "5. Liên hệ", "5. Contact");
   add("privacy.s4p.html", "Thiên Phúc © 2026 · Liên hệ: <a href=\"tel:0939103666\">0939103666</a> · Email: <a href=\"mailto:mrphuc2009@gmail.com\">mrphuc2009@gmail.com</a>.", "Thiên Phúc © 2026 · Contact: <a href=\"tel:0939103666\">0939103666</a> · Email: <a href=\"mailto:mrphuc2009@gmail.com\">mrphuc2009@gmail.com</a>.");
-  add("privacy.foot", "Cập nhật ngày 24/11/2026 (bổ sung Phòng hỏi đáp nghiệp vụ).", "Updated 24/11/2026 (Professional Q&A room added).");
+  add("privacy.s2i.html", "<strong>Biên bản cuộc họp — chế độ nhanh và gợi ý kết luận</strong> chỉ chạy khi bạn tự bật. Chế độ nhanh gửi cả bản ghi qua máy chủ trung gian Cloudflare tới Groq (Hoa Kỳ). Gợi ý kết luận chỉ gửi chữ lời thoại, không gửi âm thanh, theo cùng đường đó. Máy chủ trung gian không lưu bản ghi và không lưu chữ. Để tắt, đừng bật hai ô này.", "<strong>Meeting minutes — fast mode and a draft conclusion</strong> run only if you turn them on. Fast mode sends the recording through the Cloudflare relay to Groq (United States). A draft conclusion sends the transcript text only, not the audio, along the same path. The relay does not store the recording or the text. Leave both options off to keep the audio on your device.");
+  add("privacy.foot", "Cập nhật ngày 07/12/2026 (bổ sung biên bản cuộc họp).", "Updated 07/12/2026 (meeting minutes added).");
 
 
   add("privacy.hd.title", "3. Phòng hỏi đáp nghiệp vụ (nội dung công khai)", "3. Professional Q&A room (public content)");
@@ -1504,6 +1509,145 @@
   add("hdqa.title", "Hỏi đáp nghiệp vụ — Kỹ năng Kiểm sát", "Professional Q&A — procuratorial Skills");
 
   add("ai.langRule", "LANGUAGE: Answer in clear, professional English. Keep the original Vietnamese titles of legal instruments (Luật, Bộ luật, Nghị định, Thông tư, Nghị quyết, Quyết định, Điều, khoản) and cite article and clause numbers accurately. Do not invent citations. Address the user as “you”. Be concise.", "LANGUAGE: Answer in clear, professional English. Keep the original Vietnamese titles of legal instruments (Luật, Bộ luật, Nghị định, Thông tư, Nghị quyết, Quyết định, Điều, khoản) and cite article and clause numbers accurately. Do not invent citations. Address the user as “you”. Be concise.");
+
+  add("stt.title", "Chuyển giọng nói thành văn bản — Kỹ năng Kiểm sát", "Speech to text — procuratorial Skills");
+  add("stt.h1.html", "Giọng nói <span>thành biên bản</span>", "Speech <span>to minutes</span>");
+  add("stt.sub", "Mặc định trên máy — âm thanh không gửi đi", "On-device by default — audio is not uploaded");
+  add("stt.lead.html", "Ghi từ micro hoặc đưa tệp âm thanh, video vào. Nhận dạng chạy <strong>trên máy</strong> (Whisper đa ngôn ngữ). Lần đầu cần mạng để tải mô hình; bản ghi không được gửi kèm. Bạn tự gán người nói — ứng dụng không tự tách giọng.", "Record from the microphone or bring in an audio or video file. Recognition runs <strong>on this device</strong> (multilingual Whisper). The first run needs a network to download the model; the recording is not part of that download. You assign speakers yourself — the app does not separate voices.");
+  add("stt.stepIn", "1. Nguồn âm thanh", "1. Audio source");
+  add("stt.drop", "Kéo thả mp3, m4a, wav, ogg, webm hoặc mp4 vào đây", "Drop an mp3, m4a, wav, ogg, webm or mp4 file here");
+  add("stt.rec", "Ghi âm", "Record");
+  add("stt.pause", "Tạm dừng", "Pause");
+  add("stt.resume", "Ghi tiếp", "Resume");
+  add("stt.stopRec", "Dừng ghi", "Stop");
+  add("stt.pick", "Chọn tệp", "Choose a file");
+  add("stt.raw", "Tải bản ghi gốc", "Download the original recording");
+  add("stt.leave", "Nếu đang ghi mà rời trang, bản ghi đang dở có thể mất. Hãy bấm Dừng ghi trước.", "If you leave this page while recording, the take in progress can be lost. Stop the recording first.");
+  add("stt.stepEngine", "2. Cách nhận dạng", "2. Recognition");
+  add("stt.modelLabel", "Cỡ mô hình trên máy", "On-device model size");
+  add("stt.model.tiny", "Nhỏ — whisper-tiny, khoảng 44 MB, nhanh, kém hơn với tiếng Việt", "Tiny — whisper-tiny, about 44 MB, faster, weaker on Vietnamese");
+  add("stt.model.base", "Vừa — whisper-base, khoảng 80 MB, nên dùng", "Base — whisper-base, about 80 MB, recommended");
+  add("stt.model.small", "Lớn hơn — whisper-small, khoảng 252 MB, nặng với điện thoại", "Small — whisper-small, about 252 MB, heavy on a phone");
+  add("stt.modelHint", "Lần đầu sẽ tải khoảng {mb} MB từ Hugging Face ({id}, bản nén). Bản ghi không nằm trong lần tải đó.", "The first run downloads about {mb} MB from Hugging Face ({id}, quantized). The recording is not part of that download.");
+  add("stt.langLabel", "Ngôn ngữ", "Language");
+  add("stt.lang.auto", "Tự nhận từng đoạn", "Detect each segment");
+  add("stt.lang.vi", "Tiếng Việt", "Vietnamese");
+  add("stt.lang.en", "Tiếng Anh", "English");
+  add("stt.lang.zh", "Tiếng Trung", "Chinese");
+  add("stt.lang.fr", "Tiếng Pháp", "French");
+  add("stt.lang.de", "Tiếng Đức", "German");
+  add("stt.lang.es", "Tiếng Tây Ban Nha", "Spanish");
+  add("stt.lang.ru", "Tiếng Nga", "Russian");
+  add("stt.lang.ja", "Tiếng Nhật", "Japanese");
+  add("stt.lang.ko", "Tiếng Hàn", "Korean");
+  add("stt.lang.th", "Tiếng Thái", "Thai");
+  add("stt.lang.km", "Tiếng Khmer", "Khmer");
+  add("stt.lang.lo", "Tiếng Lào", "Lao");
+  add("stt.lang.id", "Tiếng Indonesia", "Indonesian");
+  add("stt.lang.pt", "Tiếng Bồ Đào Nha", "Portuguese");
+  add("stt.lang.ar", "Tiếng Ả Rập", "Arabic");
+  add("stt.lang.hi", "Tiếng Hindi", "Hindi");
+  add("stt.lang.it", "Tiếng Ý", "Italian");
+  add("stt.lang.nl", "Tiếng Hà Lan", "Dutch");
+  add("stt.lang.pl", "Tiếng Ba Lan", "Polish");
+  add("stt.lang.tr", "Tiếng Thổ Nhĩ Kỳ", "Turkish");
+  add("stt.lang.uk", "Tiếng Ukraina", "Ukrainian");
+  add("stt.lang.ms", "Tiếng Mã Lai", "Malay");
+  add("stt.lang.my", "Tiếng Myanmar", "Myanmar");
+  add("stt.langCode", "Ngôn ngữ {code}", "Language {code}");
+  add("stt.langNote", "Whisper nhận khoảng 99 ngôn ngữ. Danh sách là các ngôn ngữ hay gặp; chọn Tự nhận để gán nhãn từng đoạn, kể cả ngôn ngữ không có trong danh sách.", "Whisper covers about 99 languages. The list shows common ones; choose Detect each segment to label every part, including languages that are not listed.");
+  add("stt.translate", "Dịch sang tiếng Anh trên máy", "Translate to English on this device");
+  add("stt.translateNote", "Whisper chỉ dịch sang tiếng Anh. Ứng dụng không dịch sang tiếng Việt trên máy và không bịa bản dịch.", "Whisper translates into English only. This app does not translate into Vietnamese on the device, and it does not invent a translation.");
+  add("stt.online", "Chế độ nhanh — gửi bản ghi ra dịch vụ bên ngoài", "Fast mode — send the recording to an external service");
+  add("stt.onlineNote.html", "Tắt theo mặc định. Khi bật, cả tệp âm thanh đi qua máy chủ trung gian Cloudflare tới <strong>Groq (Hoa Kỳ)</strong> để nhận dạng. Máy chủ trung gian không lưu bản ghi. Công cụ vẫn chạy đủ nếu máy chủ này chưa được cập nhật: hãy để ô này tắt.", "Off by default. When on, the whole audio file goes through the Cloudflare relay to <strong>Groq (United States)</strong> for recognition. The relay does not store the recording. The tool still works if that server has not been updated: leave this box off.");
+  add("stt.onlineConfirm", "Chế độ nhanh gửi cả bản ghi tới dịch vụ bên ngoài (Groq, Hoa Kỳ) qua máy chủ trung gian của ứng dụng. Không dùng cho cuộc họp nhạy. Tiếp tục?", "Fast mode sends the whole recording to an external service (Groq, United States) through the app relay. Do not use it for a sensitive meeting. Continue?");
+  add("stt.onlineModelLabel", "Mô hình bên ngoài", "External model");
+  add("stt.onlineTurbo", "whisper-large-v3-turbo (nhanh hơn)", "whisper-large-v3-turbo (faster)");
+  add("stt.onlineLarge", "whisper-large-v3", "whisper-large-v3");
+  add("stt.onlineLimit", "Một tệp tối đa khoảng 25 MB. Chế độ nhanh gán một ngôn ngữ cho cả tệp, không gán từng đoạn. Tệp dài hơn hãy dùng chế độ trên máy hoặc cắt nhỏ.", "One file, about 25 MB at most. Fast mode assigns one language to the whole file, not to each segment. For a longer file, use on-device mode or split the file.");
+  add("stt.limitNote", "Điện thoại xử lý chậm hơn thời gian bản ghi, và bản dài có thể làm trình duyệt hết bộ nhớ. Bản ghi dài hơn 20 phút sẽ hỏi xác nhận trước khi nhận dạng; bản dài hơn 3 giờ không được nhận. Safari trên iPhone không có WebGPU ổn định; bản ghi micro có tạm dừng tùy đời máy. Nên dùng mô hình Vừa, và chia cuộc họp rất dài thành vài tệp.", "A phone is slower than the length of the recording, and a long take can run the browser out of memory. A recording longer than 20 minutes asks for confirmation before transcription, and a recording longer than 3 hours is not accepted. Safari on iPhone does not have a reliable WebGPU path, and pause during a microphone take depends on the iOS version. Prefer the Base model, and split a very long meeting into several files.");
+  add("stt.androidNote", "Ứng dụng Android đã cài có thể chưa được cấp quyền micro. Nếu bạn dùng bản APK, hãy chọn tệp âm thanh hoặc mở công cụ bằng trình duyệt.", "The installed Android app may not have microphone permission yet. If you use the APK, choose an audio file or open this tool in the browser.");
+  add("stt.go", "Nhận dạng", "Transcribe");
+  add("stt.stepHead", "3. Phần đầu biên bản", "3. Minutes header");
+  add("stt.headNote", "Điền những gì bạn biết. Ô để trống sẽ thành chỗ trống trong tệp Word. Ứng dụng không tự điền số hiệu, căn cứ, người ký hay ngày ký.", "Fill in what you know. An empty box stays blank in the Word file. The app does not invent a form number, a legal basis, a signer or a signing date.");
+  add("stt.f.org", "Cơ quan, đơn vị", "Agency or unit");
+  add("stt.f.meet", "Tên cuộc họp", "Meeting name");
+  add("stt.f.start", "Thời gian bắt đầu", "Start time");
+  add("stt.f.end", "Thời gian kết thúc", "End time");
+  add("stt.f.place", "Địa điểm", "Place");
+  add("stt.f.chair", "Chủ trì", "Chair");
+  add("stt.f.clerk", "Thư ký", "Secretary");
+  add("stt.f.attend", "Thành phần tham dự", "People present");
+  add("stt.f.sum", "Kết luận", "Conclusions");
+  add("stt.ph.org", "Tên cơ quan do bạn nhập", "Agency name you type");
+  add("stt.ph.meet", "Tên cuộc họp", "Meeting name");
+  add("stt.ph.place", "Địa điểm", "Place");
+  add("stt.ph.person", "Họ và tên", "Full name");
+  add("stt.ph.attend", "Mỗi người một dòng, nếu bạn muốn ghi", "One person per line, if you want them listed");
+  add("stt.ph.sum", "Bạn viết kết luận. Có thể nhờ gợi ý, rồi sửa lại.", "Write the conclusions yourself. You can ask for a draft, then edit it.");
+  add("stt.stepEdit", "4. Lời thoại và kết luận", "4. Transcript and conclusions");
+  add("stt.editNote", "Sửa chữ, gán hoặc đổi tên người nói. Nhãn ngôn ngữ là ngôn ngữ Whisper nhận được trên đoạn đó.", "Edit the words, and assign or rename speakers. The language label is the language Whisper detected for that segment.");
+  add("stt.addSpk", "Thêm người nói", "Add a speaker");
+  add("stt.delSpk", "Xóa", "Remove");
+  add("stt.speaker", "Người nói {n}", "Speaker {n}");
+  add("stt.spkAria", "Người nói của đoạn này", "Speaker for this segment");
+  add("stt.empty", "Chưa có lời thoại.", "No transcript yet.");
+  add("stt.sumOpt", "Gửi chữ lời thoại (không gửi âm thanh) để gợi ý kết luận", "Send the transcript text (not the audio) to draft conclusions");
+  add("stt.sumNote", "Chỉ chạy khi bạn bấm nút bên dưới. Văn bản đi qua cùng máy chủ trung gian tới dịch vụ AI ở nước ngoài. Gợi ý luôn sửa được và có thể sai.", "This runs only when you press the button below. The text goes through the same relay to an AI service abroad. The draft stays editable and can be wrong.");
+  add("stt.sumBtn", "Gợi ý kết luận", "Draft conclusions");
+  add("stt.sumNeed", "Hãy tích ô gửi chữ lời thoại trước.", "Tick the box to send the transcript text first.");
+  add("stt.needText", "Chưa có lời thoại để gợi ý.", "There is no transcript to draft from.");
+  add("stt.sumConfirm", "Gửi chữ lời thoại (không gửi âm thanh) ra dịch vụ AI ở nước ngoài để gợi ý kết luận? Bạn sẽ sửa được kết quả.", "Send the transcript text (not the audio) to an AI service abroad to draft conclusions? You can edit the result.");
+  add("stt.sumWait", "Đang xin gợi ý…", "Asking for a draft…");
+  add("stt.sumSystem", "Bạn chỉ được viết phần kết luận cuộc họp từ đúng lời thoại người dùng đưa. Không thêm sự kiện, tên người, ngày, số hiệu, căn cứ pháp lý hay quyết định nào không có trong lời thoại. Nếu lời thoại không đủ, hãy nói là chưa đủ căn cứ. Viết ngắn, bằng ngôn ngữ của lời thoại.", "Write only meeting conclusions that follow the transcript the user provides. Do not add events, names, dates, document numbers, legal bases or decisions that are not in the transcript. If the transcript is not enough, say so. Keep it short, in the language of the transcript.");
+  add("stt.sumDone", "Đã điền gợi ý vào ô Kết luận. Hãy đọc và sửa.", "A draft is in the Conclusions box. Read it and edit it.");
+  add("stt.sumFail", "Không nhận được gợi ý. Bạn vẫn viết kết luận bằng tay.", "No draft came back. You can still write the conclusions yourself.");
+  add("stt.group", "Trong biên bản, gộp các đoạn liền nhau của cùng một người", "In the minutes, join consecutive segments from the same speaker");
+  add("stt.dlMinutes", "Tải biên bản Word", "Download minutes (Word)");
+  add("stt.dlPlain", "Tải lời thoại Word", "Download transcript (Word)");
+  add("stt.dlTxt", "Tải .txt", "Download .txt");
+  add("stt.share", "Chia sẻ tệp", "Share file");
+  add("stt.saved", "Đã tạo {name}", "Saved {name}");
+  add("stt.exportFail", "Không tạo được tệp.", "Could not build the file.");
+  add("stt.shared", "Đã mở bảng chia sẻ.", "The share sheet is open.");
+  add("stt.shareFail", "Máy này không chia sẻ được tệp. Hãy dùng nút tải xuống.", "This device cannot share a file. Use a download button.");
+  add("stt.fileReady", "{name} · {size} · {dur}", "{name} · {size} · {dur}");
+  add("stt.badType", "Chỉ nhận mp3, m4a, wav, ogg, webm, mp4.", "Only mp3, m4a, wav, ogg, webm and mp4 are accepted.");
+  add("stt.reading", "Đang đọc tệp…", "Reading the file…");
+  add("stt.decodeFail", "Trình duyệt không đọc được âm thanh trong tệp này.", "This browser could not read the audio in this file.");
+  add("stt.noRec", "Trình duyệt này không ghi được từ micro. Hãy chọn một tệp.", "This browser cannot record from the microphone. Choose a file instead.");
+  add("stt.micDeny", "Chưa được dùng micro. Hãy cho phép trong trình duyệt, hoặc chọn một tệp.", "Microphone access was not granted. Allow it in the browser, or choose a file.");
+  add("stt.recording", "Đang ghi. Màn hình sẽ cố giữ sáng.", "Recording. The screen will try to stay awake.");
+  add("stt.paused", "Đang tạm dừng.", "Paused.");
+  add("stt.wakeOn", "Đang giữ màn hình sáng trong lúc ghi.", "The screen stays awake while you record.");
+  add("stt.wakeNo", "Trình duyệt không giữ được màn hình sáng. Đừng để máy tự khóa giữa chừng.", "This browser cannot keep the screen awake. Do not let the device lock midway.");
+  add("stt.needAudio", "Hãy ghi âm hoặc chọn một tệp trước.", "Record or choose a file first.");
+  add("stt.decoding", "Đang chuyển âm thanh về dạng mô hình đọc được…", "Converting the audio for the model…");
+  add("stt.downloading", "Đang tải mô hình {name}: {mb} / {total} MB", "Downloading the {name} model: {mb} / {total} MB");
+  add("stt.device", "Máy đang chạy bằng {device}.", "Running on {device}.");
+  add("stt.webgpu", "WebGPU", "WebGPU");
+  add("stt.wasm", "WASM", "WASM");
+  add("stt.chunk", "Đoạn {n} / {total}", "Segment {n} / {total}");
+  add("stt.sending", "Đang gửi bản ghi ra dịch vụ bên ngoài…", "Sending the recording to the external service…");
+  add("stt.longConfirm", "Bản ghi khoảng {n} phút. Điện thoại có thể hết bộ nhớ hoặc chạy lâu hơn thời lượng bản ghi. Tiếp tục?", "This recording is about {n} minutes. A phone may run out of memory or take longer than the recording. Continue?");
+  add("stt.tooLong", "Bản ghi dài hơn 3 giờ. Hãy chia thành vài tệp ngắn hơn.", "This recording is longer than 3 hours. Split it into shorter files.");
+  add("stt.tooBig", "Tệp lớn hơn khoảng 25 MB nên chế độ nhanh không nhận. Hãy tắt chế độ nhanh để chạy trên máy, hoặc cắt tệp.", "The file is over about 25 MB, so fast mode will not take it. Turn fast mode off to run on this device, or split the file.");
+  add("stt.done", "Xong {n} đoạn. Hãy sửa chữ và gán người nói.", "Done, {n} segments. Edit the words and assign speakers.");
+  add("stt.emptyOut", "Không nhận được chữ. Thử bản ghi rõ hơn hoặc mô hình lớn hơn.", "No words came back. Try a clearer recording or a larger model.");
+  add("stt.stopped", "Đã dừng.", "Stopped.");
+  add("stt.stopping", "Sẽ dừng sau đoạn đang chạy…", "Stopping after the current segment…");
+  add("stt.onlineFail", "Chế độ nhanh không chạy (máy chủ chưa cập nhật, hết lượt, hoặc lỗi mạng). Tắt ô chế độ nhanh để nhận dạng trên máy.", "Fast mode did not run (the server is not updated, the quota is used up, or the network failed). Turn fast mode off to recognize on this device.");
+  add("stt.fail", "Nhận dạng trên máy không xong. Kiểm tra mạng cho lần tải mô hình đầu, rồi thử lại.", "On-device recognition did not finish. Check the network for the first model download, then try again.");
+  add("stt.doc.nation", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "SOCIALIST REPUBLIC OF VIET NAM");
+  add("stt.doc.motto", "Độc lập - Tự do - Hạnh phúc", "Independence - Freedom - Happiness");
+  add("stt.doc.title", "BIÊN BẢN CUỘC HỌP", "MEETING MINUTES");
+  add("stt.doc.plainTitle", "LỜI THOẠI", "TRANSCRIPT");
+  add("stt.doc.content", "I. NỘI DUNG", "I. CONTENT");
+  add("stt.doc.noDiar", "Nhãn người nói do người lập biên bản ghi, không phải kết quả tự tách giọng.", "Speaker labels were typed by the person who prepared these minutes. Voices were not separated automatically.");
+  add("stt.doc.conclusion", "II. KẾT LUẬN", "II. CONCLUSIONS");
+  add("stt.doc.clerk", "THƯ KÝ", "SECRETARY");
+  add("stt.doc.chair", "CHỦ TRÌ", "CHAIR");
+  add("stt.doc.sign", "(Ký, ghi rõ họ và tên)", "(Sign and write your full name)");
 
   function dict() { return isEn() ? EN : VI; }
 
