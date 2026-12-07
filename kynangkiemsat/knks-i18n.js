@@ -121,6 +121,8 @@
   add("tool.docx-to-md-tool.desc", "Chuyển .docx sang Markdown giữ tiêu đề, in đậm, danh sách, bảng — trước khi đưa cho AI. Chạy trên trình duyệt, không gửi tệp đi.", "Convert .docx to Markdown while keeping headings, bold text, lists and tables — before sending text to AI. Runs in the browser; files are not uploaded.");
   add("tool.pdf-to-md-tool.title", "Chuyển PDF, ảnh scan sang Markdown (có OCR tiếng Việt)", "PDF/scan to Markdown & Vietnamese OCR");
   add("tool.pdf-to-md-tool.desc", "Trích chữ từ PDF và nhận dạng chữ (OCR) cho bản scan, ảnh chụp ngay trên máy — xuất .md/.txt để đưa cho AI. Không gửi tệp lên mạng.", "Extract text from PDFs and run OCR on scans and photos on your device — export .md/.txt for AI. Files are not uploaded.");
+  add("tool.scan-pdf-word.title", "Chuyển file scan, hình ảnh thành PDF hoặc Word", "Turn scans and photos into PDF or Word");
+  add("tool.scan-pdf-word.desc", "Chụp liên tục bằng camera, nắn bốn góc, chọn bộ lọc, rồi xuất PDF hoặc Word trên máy.", "Capture a batch with the camera, straighten with four corners, pick a filter, then export PDF or Word on the device.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -261,6 +263,112 @@
   add("pdf.md", "Tải .md", "Download .md");
   add("pdf.note", "Kết quả OCR có thể sai dấu, sai số với bản scan mờ — luôn đối chiếu bản gốc trước khi sử dụng.", "OCR may misread diacritics or numbers on a blurry scan — always check the original before use.");
   add("pdf.pages", "Trang", "Pages");
+
+  add("scan.title", "Chuyển ảnh scan thành PDF hoặc Word — Kỹ năng Kiểm sát", "Scans and photos to PDF or Word — procuratorial Skills");
+  add("scan.h1.html", "Chuyển ảnh scan <span>thành PDF hoặc Word</span>", "Turn scans and photos <span>into PDF or Word</span>");
+  add("scan.lead.html", "Chụp nhiều trang liên tiếp, nắn mép giấy, rồi xuất <strong>PDF</strong> hoặc <strong>Word</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.", "Capture pages in a row, straighten the paper edges, then export <strong>PDF</strong> or <strong>Word</strong>. Processing runs on your device; files are not uploaded.");
+  add("scan.scanner", "Trình duyệt không điều khiển được máy scan nối qua TWAIN hoặc WIA. Nếu dùng máy scan hoặc ứng dụng scan, hãy lưu ra ảnh JPG, PNG, WEBP hoặc PDF rồi đưa vào đây bằng kéo thả, chọn tệp, hoặc chia sẻ vào ứng dụng đã cài.", "The browser cannot drive a scanner connected through TWAIN or WIA. If you use a scanner or a scanner app, save the pages as JPG, PNG, WEBP or PDF, then bring them in by drag and drop, choosing files, or sharing into the installed app.");
+  add("scan.step1", "1. Chụp", "1. Capture");
+  add("scan.step2", "2. Chỉnh", "2. Adjust");
+  add("scan.step3", "3. Xuất", "3. Export");
+  add("scan.step4", "4. Chia sẻ", "4. Share");
+  add("scan.nameLabel", "Tên tài liệu", "Document name");
+  add("scan.dateLine", "Ngày {date}", "Date {date}");
+  add("scan.countZero", "Chưa có trang", "No pages yet");
+  add("scan.count", "{n} trang", "{n} pages");
+  add("scan.pageLabel", "Trang {n} / {total}", "Page {n} / {total}");
+  add("scan.drop", "Kéo thả ảnh hoặc PDF vào đây", "Drop images or PDF files here");
+  add("scan.cam", "Mở camera", "Open camera");
+  add("scan.pick", "Chọn ảnh hoặc PDF", "Choose images or PDF");
+  add("scan.phoneHint", "Bấm nút tròn để chụp từng trang. Số trên ảnh thu nhỏ là số trang đã chụp.", "Tap the round button once per page. The number on the thumbnail is how many pages you have captured.");
+  add("scan.toEdit", "Sửa các trang", "Edit pages");
+  add("scan.toExport", "Xuất PDF hoặc Word", "Export PDF or Word");
+  add("scan.camHint", "Đặt tờ giấy trong khung, đủ sáng, rồi bấm nút tròn. Chụp tiếp các trang khác, xong thì bấm Xong.", "Place the page in the frame with enough light, then tap the round button. Capture the next pages, then tap Done.");
+  add("scan.camFallback", "Camera trực tiếp chưa mở được. Bấm nút tròn để mở camera của máy, mỗi lần một trang.", "Live camera is unavailable. Tap the round button to open the system camera, one page at a time.");
+  add("scan.snap", "Chụp", "Capture");
+  add("scan.camDone", "Xong", "Done");
+  add("scan.camClose", "Đóng", "Close");
+  add("scan.camImport", "Thêm từ tệp", "Add from files");
+  add("scan.camWait", "Camera chưa sẵn sàng. Chờ hình hiện rồi chụp lại.", "The camera is not ready yet. Wait for the picture, then capture again.");
+  add("scan.corners", "Sửa bốn góc", "Edit four corners");
+  add("scan.cornersDone", "Xong bốn góc", "Corners done");
+  add("scan.cornersHelp", "Kéo bốn góc vào mép giấy. Trang sẽ được nắn thẳng.", "Drag the four corners onto the page edges. The page will be straightened.");
+  add("scan.detect", "Tìm lại mép", "Detect edges");
+  add("scan.edgeOk", "Đã tìm mép giấy. Kéo góc nếu lệch.", "Page edges found. Drag a corner if it is off.");
+  add("scan.noEdge", "Chưa thấy mép giấy. Hãy kéo bốn góc.", "No page edge found. Drag the four corners.");
+  add("scan.rotL", "Xoay trái", "Rotate left");
+  add("scan.rotR", "Xoay phải", "Rotate right");
+  add("scan.rotated", "Đã xoay trang.", "Page rotated.");
+  add("scan.retake", "Chụp lại", "Retake");
+  add("scan.add", "Thêm trang", "Add pages");
+  add("scan.delete", "Xóa", "Delete");
+  add("scan.deleteAsk", "Xóa trang này?", "Delete this page?");
+  add("scan.cancel", "Hủy", "Cancel");
+  add("scan.f.original", "Gốc", "Original");
+  add("scan.f.magic", "Tự động", "Magic");
+  add("scan.magicTitle", "Làm rõ nền giấy", "Auto enhance");
+  add("scan.f.gray", "Xám", "Grayscale");
+  add("scan.f.bw", "Đen trắng", "Black and white");
+  add("scan.f.lighten", "Làm sáng", "Lighten");
+  add("scan.scopeOne", "Trang này", "This page");
+  add("scan.scopeAll", "Mọi trang", "All pages");
+  add("scan.bright", "Độ sáng (tối / sáng)", "Brightness (dark / light)");
+  add("scan.contrast", "Tương phản", "Contrast");
+  add("scan.back", "Quay lại", "Back");
+  add("scan.ask", "Xuất các trang đã chỉnh thành tệp nào?", "Which file should the adjusted pages become?");
+  add("scan.asPdf", "PDF", "PDF");
+  add("scan.pdfHint", "Mỗi trang là một ảnh, đúng thứ tự đang xếp.", "Each page is an image, in the current order.");
+  add("scan.asWord", "Word", "Word");
+  add("scan.wordHint", "Ảnh nhúng trong tài liệu Word. Có thể thêm chữ nhận dạng để sửa.", "Images embedded in a Word document. You can add recognized text for editing.");
+  add("scan.size", "Cỡ trang", "Page size");
+  add("scan.a4", "A4", "A4");
+  add("scan.letter", "Letter", "Letter");
+  add("scan.autoSize", "Tự khớp", "Auto");
+  add("scan.margin", "Lề trang", "Page margin");
+  add("scan.mNone", "Không lề", "No margin");
+  add("scan.mNarrow", "Hẹp", "Narrow");
+  add("scan.mNormal", "Vừa", "Normal");
+  add("scan.ocr", "Thêm chữ nhận dạng để sửa trong Word", "Add recognized text so it can be edited in Word");
+  add("scan.ocrKeep", "Giữ ảnh kèm chữ", "Keep the image with the text");
+  add("scan.ocrWarn", "Chữ nhận dạng có thể sai dấu hoặc sai số. Hãy đối chiếu bản giấy trước khi dùng.", "Recognized text may miss diacritics or digits. Check it against the paper copy before use.");
+  add("scan.export", "Xuất tệp", "Export file");
+  add("scan.exporting", "Đang xuất…", "Exporting…");
+  add("scan.rendering", "Đang dựng trang {n}/{total}", "Building page {n}/{total}");
+  add("scan.ocrRun", "Đang nhận dạng chữ, trang {n}/{total}", "Recognizing text, page {n}/{total}");
+  add("scan.ocrLoad", "Đang nạp bộ nhận dạng tiếng Việt…", "Loading the Vietnamese recognition pack…");
+  add("scan.download", "Tải xuống", "Download");
+  add("scan.share", "Chia sẻ", "Share");
+  add("scan.shareText", "Tệp scan", "Scanned file");
+  add("scan.mailSub", "Tệp scan", "Scanned file");
+  add("scan.mailBody", "Tệp được tạo trên máy. Hãy đính kèm sau khi tải xuống. Liên kết này không chứa tệp.", "The file was created on this device. Attach it after downloading. This link does not include the file.");
+  add("scan.noteShare", "Đính kèm tệp chỉ làm được bằng nút Chia sẻ: máy mở bảng chia sẻ (Zalo, Email, Messenger, Viber, Telegram và ứng dụng khác). Các nút bên dưới chỉ mở kênh đó với một liên kết, không gắn tệp.", "A file can be attached only with the Share button: the device opens the share sheet (Zalo, Email, Messenger, Viber, Telegram and other apps). The buttons below only open that channel with a link; they do not attach the file.");
+  add("scan.email", "Email", "Email");
+  add("scan.telegram", "Telegram", "Telegram");
+  add("scan.zalo", "Zalo", "Zalo");
+  add("scan.viber", "Viber", "Viber");
+  add("scan.facebook", "Facebook", "Facebook");
+  add("scan.again", "Xuất định dạng khác", "Export another format");
+  add("scan.morePages", "Thêm trang", "Add pages");
+  add("scan.doneMeta", "{pages} trang · {size}", "{pages} pages · {size}");
+  add("scan.added", "Đã thêm {n} trang.", "Added {n} pages.");
+  add("scan.badType", "Bỏ qua tệp không phải ảnh hoặc PDF: {name}", "Skipped a file that is not an image or PDF: {name}");
+  add("scan.pdfLock", "PDF đang khóa mật khẩu, chưa mở được: {name}", "This PDF is password-locked and could not be opened: {name}");
+  add("scan.pdfBad", "Không đọc được PDF: {name}", "Could not read the PDF: {name}");
+  add("scan.imgBad", "Không mở được ảnh: {name}", "Could not open the image: {name}");
+  add("scan.limit", "Tối đa {n} trang mỗi tài liệu.", "At most {n} pages per document.");
+  add("scan.needPage", "Hãy thêm ít nhất một trang.", "Add at least one page.");
+  add("scan.exportFail", "Không xuất được tệp. Hãy thử lại.", "The file could not be exported. Please try again.");
+  add("scan.shareFail", "Máy không nhận tệp để chia sẻ. Hãy tải xuống, rồi đính kèm trong Zalo, Email hoặc ứng dụng khác.", "This device cannot share the file from the browser. Download it, then attach it in Zalo, Email or another app.");
+  add("scan.shareOk", "Đã mở bảng chia sẻ.", "The share sheet is open.");
+  add("scan.sharedIn", "Đã nhận {n} tệp từ bảng chia sẻ.", "Received {n} files from the share sheet.");
+  add("scan.ocrEmpty", "Chưa nhận ra chữ. Hãy giữ ảnh, hoặc chụp rõ hơn rồi thử lại.", "No text was recognized. Keep the image, or capture a clearer page and try again.");
+  add("scan.importing", "Đang đọc tệp…", "Reading files…");
+  add("scan.thumb", "Trang {n}", "Page {n}");
+  add("scan.c0", "Góc trên trái", "Top-left corner");
+  add("scan.c1", "Góc trên phải", "Top-right corner");
+  add("scan.c2", "Góc dưới phải", "Bottom-right corner");
+  add("scan.c3", "Góc dưới trái", "Bottom-left corner");
+  add("scan.previewAlt", "Trang đang sửa", "Page being edited");
 
   add("troly.title", "Trợ lý ảo Kiểm sát văn bản tư pháp — Kỹ năng Kiểm sát", "Virtual Assistant for Supervising Judicial Documents — Prosecutorial Skills");
   add("troly.h1.html", "Trợ lý ảo <span>Kiểm sát văn bản tư pháp</span>", "Virtual Assistant <span>for Supervising Judicial Documents</span>");
@@ -1259,6 +1367,7 @@
     "Tool/FileRenamer/index.html": "renamer.title",
     "Tool/DocxToMd/index.html": "docx.title",
     "Tool/PdfToMd/index.html": "pdf.title",
+    "Tool/ScanPdfWord/index.html": "scan.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",

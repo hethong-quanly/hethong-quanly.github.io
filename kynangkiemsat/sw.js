@@ -1,7 +1,7 @@
 /* Kỹ năng Kiểm sát — service worker.
    Cache HTML tools + static assets so the installed app works offline.
    Skip large Windows zips, Tesseract, video. CDN fonts/css cached at runtime. */
-const CACHE = "knks-v56";
+const CACHE = "knks-v57";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
@@ -97,6 +97,9 @@ const PRECACHE = [
   "./Tool/DocxToMd/docx-md.js",
   "./Tool/PdfToMd/index.html",
   "./Tool/PdfToMd/pdf-md.js",
+  "./Tool/ScanPdfWord/index.html",
+  "./Tool/ScanPdfWord/scan-pdf-word.js",
+  "./static/vendor/pdf-lib.min.js",
   "./Data/TinhTuoiThoiHan.html",
   "./Data/HuongDan.html",
   "./Data/Slide.html"
@@ -226,10 +229,50 @@ async function cacheFirst(request) {
   return networkFirst(request);
 }
 
+function shareTargetPath(url) {
+  return /\/Tool\/ScanPdfWord\/index\.html$/i.test(url.pathname);
+}
+
+function shareDb() {
+  return new Promise(function (resolve, reject) {
+    const req = indexedDB.open("knks-scan-share", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("files")) req.result.createObjectStore("files");
+    };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error); };
+  });
+}
+
+async function receiveShare(req) {
+  const payload = [];
+  try {
+    const form = await req.formData();
+    const files = form.getAll("files");
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      if (!f || typeof f.arrayBuffer !== "function" || !f.size) continue;
+      payload.push({ name: f.name || "share", type: f.type || "application/octet-stream", buf: await f.arrayBuffer() });
+    }
+    const db = await shareDb();
+    await new Promise(function (resolve, reject) {
+      const tx = db.transaction("files", "readwrite");
+      tx.objectStore("files").put(payload, "inbox");
+      tx.oncomplete = function () { db.close(); resolve(); };
+      tx.onerror = function () { db.close(); reject(tx.error); };
+    });
+  } catch (e) { /* still open the tool */ }
+  return Response.redirect(abs("./Tool/ScanPdfWord/index.html?shared=1"), 303);
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (req.method === "POST" && url.origin === new URL(SCOPE).origin && shareTargetPath(url)) {
+    event.respondWith(receiveShare(req));
+    return;
+  }
+  if (req.method !== "GET") return;
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
   const sameOrigin = url.origin === new URL(SCOPE).origin;
   // Biểu mẫu .docx/.xlsx đã precache: phục vụ từ cache khi có (dùng được offline), không thì tải mạng (không cache thêm).

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Chuyển ảnh scan thành PDF hoặc Word — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <style>
+    [hidden] { display: none !important; }
+    .steps { display:flex; gap:6px; margin:12px 0 0; padding:0; list-style:none; }
+    .steps li { flex:1; text-align:center; font-size:11px; font-weight:700; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 4px; }
+    .steps li.on { background:#0f766e; color:#fff; border-color:#0f766e; }
+    .docbar { display:grid; gap:6px; margin-top:12px; }
+    @media (min-width:640px) { .docbar { grid-template-columns: 1fr auto; align-items:end; } }
+    .docmeta { display:flex; gap:10px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+    .drop { cursor:pointer; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+    .strip { display:flex; gap:8px; overflow-x:auto; padding:8px 2px 12px; }
+    .thumb { position:relative; flex:0 0 auto; width:72px; border-radius:10px; border:2px solid transparent; background:#fff; padding:0; text-align:left; }
+    .thumb.on { border-color:#0f766e; }
+    .thumb.dragover { border-color:#c9952e; }
+    .thumb img { width:72px; height:96px; object-fit:cover; border-radius:8px; display:block; background:#e2e8f0; }
+    .thumb .tn { position:absolute; left:4px; bottom:4px; background:rgba(15,23,42,.72); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:1px 6px; }
+    .thumb .x { position:absolute; top:-6px; right:-6px; width:26px; height:26px; border-radius:50%; border:0; background:#7f1d1d; color:#fff; font-weight:800; }
+    .viewer { background:#0f172a; border-radius:16px; min-height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .stage { position:relative; display:inline-block; max-width:100%; line-height:0; }
+    .stage img { display:block; max-width:100%; max-height:58vh; width:auto; height:auto; }
+    .quad { position:absolute; inset:0; width:100%; height:100%; }
+    .quad svg { width:100%; height:100%; display:block; }
+    .handle { position:absolute; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; border:3px solid #fff; background:#1e5a8a; box-shadow:0 2px 8px rgba(0,0,0,.35); touch-action:none; z-index:2; padding:0; }
+    .filters { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; overflow:visible; padding:8px 0; }
+    .fbtn, .scope button { border:1px solid var(--line); background:#fff; border-radius:999px; min-height:40px; padding:0 12px; font:inherit; font-size:13px; font-weight:700; white-space:nowrap; }
+    .fbtn { grid-column:span 2; display:inline-flex; align-items:center; justify-content:center; width:100%; min-width:0; padding:0 6px; font-size:12.5px; }
+    .fbtn:nth-child(4), .fbtn:nth-child(5) { grid-column:span 3; }
+    @media (min-width:640px) {
+      .filters { display:flex; flex-wrap:wrap; }
+      .fbtn, .fbtn:nth-child(4), .fbtn:nth-child(5) { width:auto; grid-column:auto; font-size:13px; padding:0 12px; }
+    }
+    .fbtn.on, .scope button[aria-pressed="true"] { background:#0f766e; color:#fff; border-color:#0f766e; }
+    .scope { display:flex; gap:6px; }
+    .sliders label { margin-top:8px; }
+    .choice-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .choice { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-weight:700; font-size:14px; }
+    .choice input { width:auto; min-height:0; }
+    .cam { position:fixed; inset:0; z-index:80; background:#000; color:#fff; display:flex; flex-direction:column; }
+    .cam[hidden] { display:none; }
+    .cam-top, .cam-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px; }
+    .cam-top { padding-top:calc(12px + env(safe-area-inset-top)); }
+    .cam-bottom { padding-bottom:calc(14px + env(safe-area-inset-bottom)); }
+    .cam video { flex:1; width:100%; min-height:0; object-fit:cover; background:#000; }
+    .cam-hint { margin:0 16px 8px; font-size:13px; text-align:center; color:#e2e8f0; }
+    .shutter { width:74px; height:74px; border-radius:50%; border:4px solid #fff; background:transparent; padding:0; display:grid; place-items:center; }
+    .shutter span { width:56px; height:56px; border-radius:50%; background:#fff; display:block; }
+    .cam-thumb { position:relative; width:52px; height:68px; }
+    .cam-thumb img { width:52px; height:68px; object-fit:cover; border-radius:8px; background:#111; }
+    .cam-thumb b { position:absolute; right:-6px; top:-6px; background:#f59e0b; color:#111; border-radius:999px; min-width:22px; text-align:center; font-size:12px; padding:1px 5px; }
+    .flash { pointer-events:none; position:absolute; inset:0; background:#fff; opacity:0; }
+    .flash.on { opacity:.85; transition:opacity .12s; }
+    .cam-tools { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:72px; }
+    .cam .btn { color:#fff; border-color:rgba(255,255,255,.4); background:transparent; }
+    .links { display:flex; flex-wrap:wrap; gap:8px; }
+    .links a { text-decoration:none; }
+    #camMsg:not(:empty) { background:#fff8e1; color:#6d4c00; margin:0 12px 8px; padding:8px 10px; border-radius:10px; font-weight:700; }
+    .modal { position:fixed; inset:0; z-index:90; background:rgba(6,22,48,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+    .modal-card { background:#fff; color:var(--ink); border-radius:16px; padding:18px 16px; width:min(340px, 100%); box-shadow:0 16px 40px rgba(0,0,0,.28); }
+    .modal-card p { margin:0 0 14px; font-size:16px; font-weight:800; text-align:center; }
+    html[data-theme="dark"] .modal-card { background:#15202b; color:#e2e8f0; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">SCN</div>
+    <div>
+      <h1 data-i18n-html="scan.h1.html">Chuyển ảnh scan <span>thành PDF hoặc Word</span></h1>
+      <p data-i18n="common.runsLocal">Chạy trên trình duyệt, không gửi tệp đi</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <ol class="steps" id="steps">
+      <li data-step="start" class="on" data-i18n="scan.step1">1. Chụp</li>
+      <li data-step="edit" data-i18n="scan.step2">2. Chỉnh</li>
+      <li data-step="out" data-i18n="scan.step3">3. Xuất</li>
+      <li data-step="done" data-i18n="scan.step4">4. Chia sẻ</li>
+    </ol>
+
+    <div class="docbar" id="docbar">
+      <div>
+        <label for="docName" data-i18n="scan.nameLabel">Tên tài liệu</label>
+        <input id="docName" autocomplete="off" />
+      </div>
+      <div class="docmeta"><span id="docDate"></span><span id="docCount"></span></div>
+    </div>
+    <p class="note" id="limitNote" hidden></p>
+
+    <section id="panelStart">
+      <p class="muted" data-i18n-html="scan.lead.html">Chụp nhiều trang liên tiếp, nắn mép giấy, rồi xuất <strong>PDF</strong> hoặc <strong>Word</strong>. Mọi xử lý chạy trên máy của bạn, không gửi tệp lên mạng.</p>
+      <p class="note" data-i18n="scan.scanner">Trình duyệt không điều khiển được máy scan nối qua TWAIN hoặc WIA. Nếu dùng máy scan hoặc ứng dụng scan, hãy lưu ra ảnh JPG, PNG, WEBP hoặc PDF rồi đưa vào đây bằng kéo thả, chọn tệp, hoặc chia sẻ vào ứng dụng đã cài.</p>
+      <div class="card">
+        <div class="drop" id="drop">
+          <p style="font-weight:700" data-i18n="scan.drop">Kéo thả ảnh hoặc PDF vào đây</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="btnCam" data-i18n="scan.cam">Mở camera</button>
+            <button class="btn btn-ghost" type="button" id="btnPick" data-i18n="scan.pick">Chọn ảnh hoặc PDF</button>
+          </div>
+          <p class="muted" data-i18n="scan.phoneHint">Bấm nút tròn để chụp từng trang. Số trên ảnh thu nhỏ là số trang đã chụp.</p>
+        </div>
+        <div class="strip" id="stripStart" hidden></div>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnToEdit" hidden data-i18n="scan.toEdit">Sửa các trang</button>
+          <button class="btn btn-ok" type="button" id="btnToExport" hidden data-i18n="scan.toExport">Xuất PDF hoặc Word</button>
+        </div>
+        <p class="muted" id="status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="panelEdit" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:0">
+          <p class="kicker" id="pageLabel" style="margin:0"></p>
+          <button class="btn btn-ghost" type="button" id="btnBackStart" data-i18n="scan.back">Quay lại</button>
+        </div>
+        <p class="muted" id="edgeNote"></p>
+        <div class="viewer">
+          <div class="stage" id="stage">
+            <img id="view" alt="" />
+            <div class="quad" id="quadLayer" hidden>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <mask id="hole">
+                    <rect width="100" height="100" fill="white"></rect>
+                    <polygon id="maskPoly" fill="black"></polygon>
+                  </mask>
+                </defs>
+                <rect width="100" height="100" fill="rgba(0,0,0,.5)" mask="url(#hole)"></rect>
+                <polygon id="linePoly" fill="none" stroke="#ffe566" stroke-width="1.2" vector-effect="non-scaling-stroke"></polygon>
+              </svg>
+              <button type="button" class="handle" data-c="0" data-i18n-aria="scan.c0" aria-label="Góc trên trái"></button>
+              <button type="button" class="handle" data-c="1" data-i18n-aria="scan.c1" aria-label="Góc trên phải"></button>
+              <button type="button" class="handle" data-c="2" data-i18n-aria="scan.c2" aria-label="Góc dưới phải"></button>
+              <button type="button" class="handle" data-c="3" data-i18n-aria="scan.c3" aria-label="Góc dưới trái"></button>
+            </div>
+          </div>
+        </div>
+        <p class="muted" id="cornerHelp" hidden data-i18n="scan.cornersHelp">Kéo bốn góc vào mép giấy. Trang sẽ được nắn thẳng.</p>
+        <div class="filters" role="group" id="filters">
+          <button type="button" class="fbtn" data-filter="original" data-i18n="scan.f.original">Gốc</button>
+          <button type="button" class="fbtn" data-filter="magic" data-i18n="scan.f.magic" data-i18n-title="scan.magicTitle" title="Làm rõ nền giấy">Tự động</button>
+          <button type="button" class="fbtn" data-filter="gray" data-i18n="scan.f.gray">Xám</button>
+          <button type="button" class="fbtn" data-filter="bw" data-i18n="scan.f.bw">Đen trắng</button>
+          <button type="button" class="fbtn" data-filter="lighten" data-i18n="scan.f.lighten">Làm sáng</button>
+        </div>
+        <div class="scope" role="group">
+          <button type="button" id="scopeOne" aria-pressed="true" data-i18n="scan.scopeOne">Trang này</button>
+          <button type="button" id="scopeAll" aria-pressed="false" data-i18n="scan.scopeAll">Mọi trang</button>
+        </div>
+        <div class="sliders">
+          <label for="bright" data-i18n="scan.bright">Độ sáng (tối / sáng)</label>
+          <input id="bright" type="range" min="-100" max="100" value="0" />
+          <label for="contrast" data-i18n="scan.contrast">Tương phản</label>
+          <input id="contrast" type="range" min="-100" max="100" value="0" />
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnCorners" data-i18n="scan.corners">Sửa bốn góc</button>
+          <button class="btn btn-ghost" type="button" id="btnCornersDone" hidden data-i18n="scan.cornersDone">Xong bốn góc</button>
+          <button class="btn btn-ghost" type="button" id="btnDetect" data-i18n="scan.detect">Tìm lại mép</button>
+          <button class="btn btn-ghost" type="button" id="btnRotL" data-i18n="scan.rotL">Xoay trái</button>
+          <button class="btn btn-ghost" type="button" id="btnRotR" data-i18n="scan.rotR">Xoay phải</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnRetake" data-i18n="scan.retake">Chụp lại</button>
+          <button class="btn btn-ghost" type="button" id="btnAdd" data-i18n="scan.add">Thêm trang</button>
+          <button class="btn btn-ghost" type="button" id="btnDelete" data-i18n="scan.delete">Xóa</button>
+        </div>
+        <div class="strip" id="stripEdit"></div>
+        <p class="muted" id="editMsg" role="status"></p>
+        <button class="btn btn-ok" type="button" id="btnEditExport" data-i18n="scan.toExport">Xuất PDF hoặc Word</button>
+      </div>
+    </section>
+
+    <section id="panelOut" hidden>
+      <div class="card">
+        <p class="kicker" data-i18n="scan.ask">Xuất các trang đã chỉnh thành tệp nào?</p>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="kind" id="outPdf" value="pdf" checked /> <span data-i18n="scan.asPdf">PDF</span></label>
+          <label class="choice"><input type="radio" name="kind" id="outWord" value="word" /> <span data-i18n="scan.asWord">Word</span></label>
+        </div>
+        <p class="muted" id="pdfHint" data-i18n="scan.pdfHint">Mỗi trang là một ảnh, đúng thứ tự đang xếp.</p>
+        <div id="pdfOpts">
+          <p class="kicker" data-i18n="scan.size">Cỡ trang</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="psize" value="a4" checked /> <span data-i18n="scan.a4">A4</span></label>
+            <label class="choice"><input type="radio" name="psize" value="letter" /> <span data-i18n="scan.letter">Letter</span></label>
+            <label class="choice"><input type="radio" name="psize" value="auto" /> <span data-i18n="scan.autoSize">Tự khớp</span></label>
+          </div>
+          <p class="kicker" data-i18n="scan.margin">Lề trang</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="pmargin" value="none" /> <span data-i18n="scan.mNone">Không lề</span></label>
+            <label class="choice"><input type="radio" name="pmargin" value="narrow" checked /> <span data-i18n="scan.mNarrow">Hẹp</span></label>
+            <label class="choice"><input type="radio" name="pmargin" value="normal" /> <span data-i18n="scan.mNormal">Vừa</span></label>
+          </div>
+        </div>
+        <div id="wordOpts" hidden>
+          <p class="muted" data-i18n="scan.wordHint">Ảnh nhúng trong tài liệu Word. Có thể thêm chữ nhận dạng để sửa.</p>
+          <label class="chk"><input type="checkbox" id="optOcr" /> <span data-i18n="scan.ocr">Thêm chữ nhận dạng để sửa trong Word</span></label>
+          <label class="chk" id="keepWrap" hidden><input type="checkbox" id="optKeep" checked /> <span data-i18n="scan.ocrKeep">Giữ ảnh kèm chữ</span></label>
+          <p class="note" data-i18n="scan.ocrWarn">Chữ nhận dạng có thể sai dấu hoặc sai số. Hãy đối chiếu bản giấy trước khi dùng.</p>
+        </div>
+        <div class="progress" id="exportBar" hidden><div id="exportFill"></div></div>
+        <p class="muted" id="exportMsg" role="status"></p>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnBackEdit" data-i18n="scan.back">Quay lại</button>
+          <button class="btn btn-ok" type="button" id="btnExport" data-i18n="scan.export">Xuất tệp</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelDone" hidden>
+      <div class="card">
+        <p class="kicker" id="doneName"></p>
+        <p class="muted" id="doneMeta"></p>
+        <div class="row">
+          <button class="btn btn-ok" type="button" id="btnDownload" data-i18n="scan.download">Tải xuống</button>
+          <button class="btn btn-primary" type="button" id="btnShare" data-i18n="scan.share">Chia sẻ</button>
+        </div>
+        <p class="note" data-i18n="scan.noteShare">Đính kèm tệp chỉ làm được bằng nút Chia sẻ: máy mở bảng chia sẻ (Zalo, Email, Messenger, Viber, Telegram và ứng dụng khác). Các nút bên dưới chỉ mở kênh đó với một liên kết, không gắn tệp.</p>
+        <div class="links">
+          <a class="btn btn-ghost" id="mailLink" data-i18n="scan.email">Email</a>
+          <a class="btn btn-ghost" id="tgLink" data-i18n="scan.telegram">Telegram</a>
+          <a class="btn btn-ghost" id="zaloLink" data-i18n="scan.zalo">Zalo</a>
+          <a class="btn btn-ghost" id="vbLink" data-i18n="scan.viber">Viber</a>
+          <a class="btn btn-ghost" id="fbLink" data-i18n="scan.facebook">Facebook</a>
+        </div>
+        <p class="muted" id="doneMsg" role="status"></p>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnAgain" data-i18n="scan.again">Xuất định dạng khác</button>
+          <button class="btn btn-ghost" type="button" id="btnMore" data-i18n="scan.morePages">Thêm trang</button>
+        </div>
+      </div>
+    </section>
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+
+  <div class="cam" id="cam" hidden>
+    <div class="cam-top">
+      <button class="btn" type="button" id="btnCamClose" data-i18n="scan.camClose">Đóng</button>
+      <button class="btn" type="button" id="btnCamImport" data-i18n="scan.camImport">Thêm từ tệp</button>
+      <button class="btn" type="button" id="btnCamDone" data-i18n="scan.camDone">Xong</button>
+    </div>
+    <p class="cam-hint" data-i18n="scan.camHint">Đặt tờ giấy trong khung, đủ sáng, rồi bấm nút tròn. Chụp tiếp các trang khác, xong thì bấm Xong.</p>
+    <p class="cam-hint" id="camFallback" hidden data-i18n="scan.camFallback">Camera trực tiếp chưa mở được. Bấm nút tròn để mở camera của máy, mỗi lần một trang.</p>
+    <div style="position:relative;flex:1;min-height:0;display:flex">
+      <video id="camVideo" playsinline autoplay muted></video>
+      <div class="flash" id="flash"></div>
+    </div>
+    <p class="cam-hint" id="camMsg" role="status"></p>
+    <div class="cam-bottom">
+      <div class="cam-thumb" id="camThumbWrap" hidden>
+        <img id="camThumb" alt="" />
+        <b id="camCount">0</b>
+      </div>
+      <button class="shutter" type="button" id="btnShutter" data-i18n-aria="scan.snap" aria-label="Chụp"><span></span></button>
+      <div class="cam-tools"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="delDialog" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delAsk">
+      <p id="delAsk" data-i18n="scan.deleteAsk">Xóa trang này?</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn btn-ghost" type="button" id="delCancel" data-i18n="scan.cancel">Hủy</button>
+        <button class="btn btn-ok" type="button" id="delOk" data-i18n="scan.delete">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="filePick" type="file" accept="image/*,application/pdf,.pdf" multiple hidden />
+  <input id="fileCam" type="file" accept="image/*" capture="environment" hidden />
+  <script src="../../static/vendor/pdf-lib.min.js"></script>
+  <script src="../../static/js/cong-cu.js"></script>
+  <script src="scan-pdf-word.js"></script>
+</body>
+</html>
