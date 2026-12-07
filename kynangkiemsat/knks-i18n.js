@@ -73,7 +73,7 @@
   add("toast.needNet", "Mục này cần kết nối mạng.", "This item requires a network connection.");
   add("confirm.ext", "Lưu ý: «{name}» là dịch vụ bên ngoài. Mọi nội dung bạn nhập sẽ được gửi lên máy chủ của bên thứ ba (có thể ở nước ngoài).\n\nChỉ nhập văn bản đã ẩn danh (che họ tên, CCCD, địa chỉ…), không nhập tài liệu mật. Kết quả chỉ để tham khảo.\n\nXem Chính sách dữ liệu: privacy.html\n\nTiếp tục mở?", "Note: “{name}” is an external service. Anything you enter will be sent to a third-party server (possibly abroad).\n\nOnly enter anonymized text (names, ID numbers, addresses masked). Do not enter classified documents. Results are for reference only.\n\nSee the Privacy policy: privacy.html\n\nContinue?");
   add("badge.skill", "KỸ NĂNG", "SKILL");
-  add("badge.method", "PHƯƠNG PHÁP", "METHOD");
+  add("badge.method", "CÔNG CỤ", "TOOL");
   add("badge.guide", "HƯỚNG DẪN", "GUIDE");
   add("badge.ai", "TRỢ LÝ ẢO", "AI ASSISTANT");
   add("day.0", "CN", "Sun"); add("day.1", "T2", "Mon"); add("day.2", "T3", "Tue");
