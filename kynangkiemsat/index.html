@@ -870,6 +870,10 @@
             } else {
                 document.body.classList.add('landing-locked');
             }
+            try {
+                var sp=new URLSearchParams(location.search);
+                if(sp.get('tool')) openTool(sp.get('tool'), sp.get('extra')||'');
+            } catch(e) {}
         }
 
         function fadeToDashboard(){
@@ -916,7 +920,7 @@
         function showTools(){ fadeToDashboard(); }
         function showLanding(){ fadeToLanding(); }
 
-        function openTool(toolId){
+        function openTool(toolId, extra){
             var tool=null;
             for(var i=0;i<TOOLS.length;i++){ if(TOOLS[i].id===toolId){ tool=TOOLS[i]; break; } }
             if(!tool) return;
@@ -929,7 +933,10 @@
             currentToolId=toolId; activeToolTitle=toolText(tool,'title'); isInToolView=true;
             dashboard.style.opacity='0'; dashboard.style.display='none'; dashboard.classList.remove('visible-layout');
             osLoading.classList.add('visible'); osWorkspace.style.display='block'; osTaskbar.classList.add('visible');
-            winTitle.textContent=tool.title; updateBreadcrumb(); toolIframe.src=tool.url;
+            winTitle.textContent=tool.title; updateBreadcrumb();
+            var url=tool.url;
+            if(extra){ extra=String(extra).replace(/^\?/,''); if(extra) url+=(url.indexOf('?')>=0?'&':'?')+extra; }
+            toolIframe.src=url;
             toolIframe.onload=function(){ osLoading.classList.remove('visible'); osWorkspace.classList.add('visible'); notifyIframeTheme(); };
             setTimeout(function(){ osLoading.classList.remove('visible'); osWorkspace.classList.add('visible'); },10000);
             isDashboardVisible=false;

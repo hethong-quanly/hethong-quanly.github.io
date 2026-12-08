@@ -196,8 +196,20 @@
     showItem(+p[0], +p[1]);
   }
 
+  function readDeep() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var f = sp.get("f"), i = sp.get("i");
+      if (f == null || i == null) return;
+      if (!D.tree[+f] || !D.tree[+f].items[+i]) return;
+      openFolders[+f] = true;
+      openRef = (+f) + "-" + (+i);
+    } catch (e) {}
+  }
+
   function boot() {
     if (!D) return;
+    readDeep();
     buildMenu();
     refreshOpen();
   }

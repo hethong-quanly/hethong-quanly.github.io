@@ -10650,6 +10650,12 @@ var VanBanPl = (() => {
     [...DB_AN_LE, ...CHM_AN_LE],
     (a) => String(a.soAnLe || a.id)
   );
+  try {
+    window.KNKS_ANLE = ANLE.map(function (a) {
+      return { id: a.id, so: a.soAnLe, ngay: a.ngayBanHanh || "", congBo: a.ngayCongBo || "", title: a.tieuDe || "" };
+    });
+    if (window.parent && window.parent !== window) window.parent.postMessage({ knksAnLe: window.KNKS_ANLE }, "*");
+  } catch (e) {}
   var CONGVAN = dedup(
     [...DB_CONG_VAN.map((c) => CV_HIEU_CHINH[c.soHieu] ? { ...c, ...CV_HIEU_CHINH[c.soHieu] } : c), ...CV_TANDTC_BO_SUNG],
     (c) => String(c.soHieu || c.id)
@@ -11065,6 +11071,7 @@ var VanBanPl = (() => {
   }
   var query = "";
   var alTrangThai = "";
+  var anLeNam = "";
   var sidebarOpen = false;
   var aiOpen = false;
   var aiInput = "";
@@ -11106,6 +11113,12 @@ var VanBanPl = (() => {
     }
     if (activeChild && activeChild.type === "al" && alTrangThai) {
       items = items.filter(function (a) { return a.trangThai === alTrangThai; });
+    }
+    if (activeChild && activeChild.type === "al" && anLeNam) {
+      items = items.filter(function (a) {
+        var m = String(a.ngayBanHanh || "").match(/(\d{4})/);
+        return m && m[1] === anLeNam;
+      });
     }
     return items;
   }
@@ -11352,6 +11365,7 @@ var VanBanPl = (() => {
       '</h2><div class="muted">' +
       items.length +
       " văn bản" +
+      (anLeNam ? " · Năm ban hành " + esc(anLeNam) : "") +
       (query ? " · Lọc: “" + esc(query) + "”" : "") +
       "</div></div>" +
       alStatusFilters() +
@@ -12004,6 +12018,33 @@ var VanBanPl = (() => {
       sendAi();
     }
   });
+
+  (function applyDeepLink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    var gid = sp.get("gid"), cid = sp.get("cid"), nam = sp.get("nam") || "", openKey = sp.get("open");
+    if (gid && cid) {
+      var found = findChild(gid, cid);
+      if (found) {
+        activeChild = found.child;
+        activeGroup = found.group.title;
+        if (nam && found.child.type === "al") anLeNam = nam;
+      }
+    }
+    if (openKey && V.findItemByKey) {
+      var opened = V.findItemByKey(KNOWLEDGE, openKey);
+      if (opened) {
+        var openedType = openKey.split(":")[0];
+        var openedCtx = V.findMenuChildForItem(opened, openedType);
+        if (openedCtx) {
+          activeChild = openedCtx.child;
+          activeGroup = openedCtx.group.title;
+          selected = opened;
+          selectedType = openedCtx.child.type;
+        }
+      }
+    }
+  })();
 
   renderSidebar();
   renderMain();

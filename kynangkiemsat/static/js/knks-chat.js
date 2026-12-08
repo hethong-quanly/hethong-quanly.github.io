@@ -20,16 +20,10 @@
       note: "Câu trả lời của AI có thể sai. Phải đối chiếu với văn bản pháp luật chính thức trước khi dùng.",
       ph: "Hỏi cách dùng công cụ hoặc kỹ năng kiểm sát…",
       send: "Gửi",
-      hello: "Xin chào. Mình giúp bạn cách dùng các công cụ trong ứng dụng và giải đáp kỹ năng kiểm sát ở mức tham khảo.",
+      hello: "Xin chào! Tôi là trợ lý ảo! Tôi có thể giúp gì cho bạn?",
       wait: "Đang soạn câu trả lời…",
       fail: "Không gọi được trợ lý lúc này. Bạn thử lại sau ít phút.",
-      empty: "Bạn nhập một câu hỏi ngắn.",
-      qs: [
-        "Công cụ thời hạn tạm giam nằm ở đâu?",
-        "Ẩn danh văn bản dùng như thế nào?",
-        "Nghị quyết 205 dùng để làm gì trong ứng dụng?",
-        "Kiểm sát thi hành án dân sự bắt đầu từ mục nào?"
-      ]
+      empty: "Bạn nhập một câu hỏi ngắn."
     },
     en: {
       title: "Support assistant",
@@ -38,16 +32,10 @@
       note: "AI answers can be wrong. Check them against the official legal texts before you rely on them.",
       ph: "Ask how to use a tool, or about procuracy skills…",
       send: "Send",
-      hello: "Hello. I can explain how to use the tools in this app and answer questions about procuracy skills for reference.",
+      hello: "Hello! I'm a virtual assistant! How can I help you?",
       wait: "Drafting a reply…",
       fail: "The assistant could not be reached just now. Please try again in a few minutes.",
-      empty: "Type a short question.",
-      qs: [
-        "Where is the detention time-limit tool?",
-        "How does document masking work?",
-        "What is Resolution No. 205 used for in this app?",
-        "Which section covers civil judgment enforcement?"
-      ]
+      empty: "Type a short question."
     }
   };
 
@@ -245,7 +233,6 @@
       '<div id="knks-chat-head"><span id="knks-chat-title"></span><button type="button" id="knks-chat-x"></button></div>' +
       '<div id="knks-chat-log"></div>' +
       '<p id="knks-chat-note"></p>' +
-      '<div id="knks-chat-suggest"></div>' +
       '<form id="knks-chat-form"><input id="knks-chat-input" type="text" autocomplete="off"><button type="submit" id="knks-chat-send"></button></form>' +
       "</section>";
     document.body.appendChild(root);
@@ -253,7 +240,6 @@
     var btn = document.getElementById("knks-chat-btn");
     var log = document.getElementById("knks-chat-log");
     var input = document.getElementById("knks-chat-input");
-    var suggest = document.getElementById("knks-chat-suggest");
 
     function addMsg(role, text) {
       var d = document.createElement("div");
@@ -262,6 +248,36 @@
       log.appendChild(d);
       log.scrollTop = log.scrollHeight;
       return d;
+    }
+    function fillAnswer(node, result) {
+      node.textContent = "";
+      var body = document.createElement("div");
+      body.textContent = result.text || "";
+      node.appendChild(body);
+      (result.links || []).forEach(function (lk) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "knks-chat-link";
+        b.textContent = lk.label;
+        b.setAttribute("data-knks-tool", lk.tool);
+        b.setAttribute("data-knks-q", lk.query || "");
+        node.appendChild(b);
+      });
+      log.scrollTop = log.scrollHeight;
+    }
+    function goLink(tool, query) {
+      try {
+        if (g.parent && g.parent !== g && typeof g.parent.openTool === "function") {
+          g.parent.openTool(tool, query || "");
+          return;
+        }
+      } catch (e) {}
+      if (typeof g.openTool === "function") {
+        g.openTool(tool, query || "");
+        return;
+      }
+      var base = scriptSrc() ? new URL("../../index.html", scriptSrc()).href : "index.html";
+      location.href = base + "?vao=1&tool=" + encodeURIComponent(tool) + "&extra=" + encodeURIComponent(query || "");
     }
 
     function paint() {
@@ -275,14 +291,6 @@
       input.setAttribute("placeholder", c.ph);
       input.setAttribute("aria-label", c.ph);
       document.getElementById("knks-chat-send").textContent = c.send;
-      suggest.innerHTML = "";
-      c.qs.forEach(function (q) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = q;
-        b.addEventListener("click", function () { ask(q); });
-        suggest.appendChild(b);
-      });
       if (!log.childNodes.length) addMsg("bot", c.hello);
     }
 
@@ -302,11 +310,27 @@
       if (history.length > 8) history = history.slice(-8);
       var wait = addMsg("bot", c.wait);
       busy = true;
-      loadCards().then(function (cards) {
-        return callProxy(systemPrompt(cards), history.slice());
-      }).then(function (answer) {
-        wait.textContent = answer;
-        history.push({ role: "assistant", content: answer });
+      var know = g.KNKS_KNOW;
+      var local = know && know.answer ? know.answer(q) : Promise.resolve(null);
+      local.then(function (hit) {
+        if (hit && hit.text) {
+          fillAnswer(wait, hit);
+          history.push({ role: "assistant", content: hit.text });
+          busy = false;
+          return;
+        }
+        var ctxP = know && know.context ? know.context(q) : Promise.resolve("");
+        return Promise.all([loadCards(), ctxP]).then(function (pair) {
+          var cards = pair[0], ctx = pair[1] || "";
+          var sys = systemPrompt(cards);
+          if (ctx) sys += (lang() === "en"
+            ? "\n\nUse this app context when it matches the question. Do not invent counts or document numbers. Include the links from the context when you use it.\nCONTEXT:\n"
+            : "\n\nKhi câu hỏi khớp ngữ cảnh ứng dụng dưới đây thì chỉ dùng ngữ cảnh đó. Không bịa số lượng hay số hiệu. Nhắc liên kết trong ngữ cảnh.\nNGỮ CẢNH:\n") + ctx;
+          return callProxy(sys, history.slice());
+        }).then(function (answer) {
+          wait.textContent = clean(answer);
+          history.push({ role: "assistant", content: wait.textContent });
+        });
       }).catch(function () {
         wait.textContent = copy().fail;
         history.pop();
@@ -319,6 +343,11 @@
       e.preventDefault();
       if (!input.value.trim()) { addMsg("bot", copy().empty); return; }
       ask(input.value);
+    });
+    log.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest(".knks-chat-link") : null;
+      if (!b) return;
+      goLink(b.getAttribute("data-knks-tool"), b.getAttribute("data-knks-q"));
     });
     g.addEventListener("knks-lang", function () {
       log.innerHTML = "";
@@ -337,9 +366,21 @@
     } catch (e) {}
   }
 
+  function ensureKnowledge() {
+    if (g.KNKS_KNOW) return Promise.resolve();
+    var src = scriptSrc();
+    if (!src) return Promise.resolve();
+    return new Promise(function (ok) {
+      var s = document.createElement("script");
+      s.src = new URL("knks-knowledge.js", src).href;
+      s.onload = function () { ok(); };
+      s.onerror = function () { ok(); };
+      document.head.appendChild(s);
+    });
+  }
   function start() {
     if (!document.body) return;
-    mount();
+    ensureKnowledge().then(mount);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
