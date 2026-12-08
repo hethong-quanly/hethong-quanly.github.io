@@ -171,6 +171,8 @@
         "Answer questions about how to use the app's tools and about procuracy professional skills.",
         "Reply in English. Be concise. Use short paragraphs or a short list.",
         "Do not invent article numbers, dates, document numbers, signers, or URLs. If you are not sure, say so and tell the user to check the official text.",
+        "Cite a document number or symbol only when that exact number appears in the CONTEXT block or in the attached legal-database symbol list. Otherwise describe the rule in general words and write no number. Do not expand a short name into a full symbol.",
+        "Home-card blurbs are for navigation. A number written only there is not a source for a citation.",
         "Do not ask for or repeat personal data such as names, identity numbers, addresses, or account numbers.",
         "The home cards actually in the app are:"
       ]
@@ -179,6 +181,8 @@
         "Trả lời câu hỏi về cách dùng các công cụ trong ứng dụng và về kỹ năng nghiệp vụ kiểm sát.",
         "Trả lời bằng tiếng Việt, ngắn gọn, đoạn văn hoặc danh sách ngắn.",
         "Không bịa số điều, ngày tháng, số hiệu văn bản, người ký hoặc đường dẫn. Nếu không chắc, nói rõ và nhắc đối chiếu văn bản chính thức.",
+        "Chỉ ghi số hiệu văn bản khi số hiệu đó có nguyên văn trong khối NGỮ CẢNH hoặc trong danh sách số hiệu cơ sở dữ liệu kèm theo. Nếu không có, trình bày quy định bằng lời chung, không ghi số. Không ghép một tên gọi ngắn thành số hiệu đầy đủ.",
+        "Dòng mô tả trên thẻ trang chủ chỉ để dẫn đường. Số hiệu chỉ xuất hiện ở đó thì không dùng làm căn cứ trích dẫn.",
         "Không hỏi hoặc nhắc lại dữ liệu cá nhân như họ tên, số định danh, địa chỉ, số tài khoản.",
         "Các thẻ trên trang chủ của ứng dụng là:"
       ];
@@ -316,19 +320,28 @@
         if (hit && hit.text) {
           fillAnswer(wait, hit);
           history.push({ role: "assistant", content: hit.text });
-          busy = false;
           return;
         }
         var ctxP = know && know.context ? know.context(q) : Promise.resolve("");
-        return Promise.all([loadCards(), ctxP]).then(function (pair) {
+        var symP = know && know.loadDocSymbols ? know.loadDocSymbols() : Promise.resolve([]);
+        return Promise.all([loadCards(), ctxP, symP]).then(function (pair) {
           var cards = pair[0], ctx = pair[1] || "";
+          var symbols = (know && know.docSymbolLine) ? know.docSymbolLine() : "";
+          var en = lang() === "en";
           var sys = systemPrompt(cards);
-          if (ctx) sys += (lang() === "en"
+          if (ctx) sys += (en
             ? "\n\nUse this app context when it matches the question. Do not invent counts or document numbers. Include the links from the context when you use it.\nCONTEXT:\n"
             : "\n\nKhi câu hỏi khớp ngữ cảnh ứng dụng dưới đây thì chỉ dùng ngữ cảnh đó. Không bịa số lượng hay số hiệu. Nhắc liên kết trong ngữ cảnh.\nNGỮ CẢNH:\n") + ctx;
-          return callProxy(sys, history.slice());
+          if (symbols) sys += (en
+            ? "\n\nLegal-database symbols in the app (cite a number only if it appears here or in CONTEXT):\n"
+            : "\n\nSố hiệu trong cơ sở dữ liệu của ứng dụng (chỉ ghi số hiệu nếu nó có ở đây hoặc trong NGỮ CẢNH):\n") + symbols;
+          return callProxy(sys, history.slice()).then(function (answer) {
+            var cleaned = clean(answer);
+            if (know && know.annotateCitations) return know.annotateCitations(cleaned, (ctx || "") + "\n" + symbols, lang());
+            return cleaned;
+          });
         }).then(function (answer) {
-          wait.textContent = clean(answer);
+          wait.textContent = answer;
           history.push({ role: "assistant", content: wait.textContent });
         });
       }).catch(function () {
