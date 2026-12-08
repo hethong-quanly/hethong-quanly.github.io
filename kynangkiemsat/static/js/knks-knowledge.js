@@ -796,6 +796,43 @@
     });
   }
 
+  var CONTEXT_GENERIC = {
+    can: 1, luu: 1, gi: 1, bi: 1, lam: 1, viec: 1, nao: 1, bao: 1, lau: 1,
+    giup: 1, nen: 1, what: 1, should: 1, when: 1, keep: 1, mind: 1, does: 1,
+    how: 1, long: 1, about: 1, your: 1, you: 1, please: 1
+  };
+
+  function contextTokOk(w) {
+    return !!w && w.length >= 3 && !STOP[w] && !GENERIC_WORD[w] && !GENERIC_UNI[w] && !CONTEXT_GENERIC[w] && !/^\d+$/.test(w);
+  }
+
+  function contextSignals(q) {
+    var toks = canon(q).split(" ").filter(Boolean);
+    var uni = [];
+    var bi = [];
+    for (var i = 0; i < toks.length; i++) {
+      if (contextTokOk(toks[i]) && toks[i].length >= 5) uni.push(toks[i]);
+      if (i && contextTokOk(toks[i - 1]) && contextTokOk(toks[i])) bi.push(toks[i - 1] + " " + toks[i]);
+    }
+    return { uni: uni, bi: bi };
+  }
+
+  function contextScore(q, blob) {
+    var sig = contextSignals(q);
+    var hay = " " + canon(blob) + " ";
+    var biHits = 0;
+    var uniHits = 0;
+    sig.bi.forEach(function (p) { if (hay.indexOf(" " + p + " ") >= 0) biHits++; });
+    sig.uni.forEach(function (w) { if (hay.indexOf(" " + w + " ") >= 0) uniHits++; });
+    if (biHits < 1 && uniHits < 2) return 0;
+    return biHits * 20 + uniHits * 5;
+  }
+
+  function toolKeysFor(id) {
+    for (var i = 0; i < TOOL_KEYS.length; i++) if (TOOL_KEYS[i][0] === id) return TOOL_KEYS[i][1];
+    return [];
+  }
+
   function context(question) {
     var q = canon(question);
     return Promise.all([loadTools(), loadNq()]).then(function (pair) {
@@ -805,43 +842,30 @@
       var toolHits = [];
       tools.forEach(function (c) {
         var titles = bothTitles(c.id);
-        var blobItem = { t: [c.title, titles[1] || c.title], k: [c.desc].concat(titles) };
-        var score = 0;
-        phrasesOf(blobItem).forEach(function (p) {
-          if (!containsPhrase(q, p)) return;
-          var w = weight(p);
-          if (!w) return;
-          if (toolPhraseGeneric(p)) {
-            var n = p.split(" ").filter(function (x) { return !STOP[x]; }).length;
-            if (n >= 3 && w >= 12) score += Math.min(w, 18);
-            return;
-          }
-          score += w;
-        });
-        if (score >= 12) toolHits.push({ score: score, c: c });
+        var blob = [c.title].concat(titles).concat(toolKeysFor(c.id)).join(" ");
+        var score = contextScore(q, blob);
+        if (score > 0) toolHits.push({ score: score, c: c });
       });
       toolHits.sort(function (a, b) { return b.score - a.score; });
-      toolHits.slice(0, 3).forEach(function (hit) {
+      toolHits.slice(0, 2).forEach(function (hit) {
         var c = hit.c;
-        lines.push("TOOL " + c.id + ": " + (tr("tool." + c.id + ".title") || c.title) + " — " + (tr("tool." + c.id + ".desc") || c.desc) + " | link tool=" + c.id);
+        lines.push("TOOL " + c.id + ": " + (tr("tool." + c.id + ".title") || c.title) + " | link tool=" + c.id);
       });
       if (nq && nq.tree) {
         var hits = [];
         nq.tree.forEach(function (folder, fi) {
           folder.items.forEach(function (item, ii) {
-            var s = scoreItem(q, item, folder);
-            if (s >= 8) hits.push({ s: s, fi: fi, ii: ii, item: item });
+            var blob = [item.t[0], item.t[1], (item.k || []).join(" "), folder.f[0], folder.f[1]].join(" ");
+            var score = contextScore(q, blob);
+            if (score > 0) hits.push({ s: score, fi: fi, ii: ii, item: item });
           });
         });
         hits.sort(function (a, b) { return b.s - a.s; });
-        var en = isEn();
-        hits.slice(0, 4).forEach(function (hit) {
-          var bit = "";
-          if (hit.item.a) bit = plainBit(en ? hit.item.a[1] : hit.item.a[0]);
-          lines.push("NQ205 " + nqLabel(hit.item.t) + (bit ? " — " + bit : "") + " | link tool=khoi-kien-cong-ich f=" + hit.fi + "&i=" + hit.ii);
+        hits.slice(0, 3).forEach(function (hit) {
+          lines.push("NQ205 " + nqLabel(hit.item.t) + " | link tool=khoi-kien-cong-ich f=" + hit.fi + "&i=" + hit.ii);
         });
       }
-      return lines.slice(0, 8).join("\n");
+      return lines.join("\n");
     });
   }
 

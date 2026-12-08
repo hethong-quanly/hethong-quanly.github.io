@@ -174,7 +174,7 @@
         "Answer questions about how to use the app's tools and about procuracy professional skills.",
         "Reply in English. Be concise. Use short paragraphs or a short list.",
         "Do not invent article numbers, dates, document numbers, signers, or URLs. If you are not sure, say so and tell the user to check the official text.",
-        "Cite a document number or symbol only when that exact number appears in the CONTEXT block. Otherwise describe the rule in general words and write no number. Do not expand a short name into a full symbol.",
+        "Cite a document number only when you are sure of it. Do not expand a short name into a full symbol.",
         "Home-card titles are for navigation. A number written only there is not a source for a citation.",
         "Do not ask for or repeat personal data such as names, identity numbers, addresses, or account numbers.",
         "The home cards actually in the app are:"
@@ -184,7 +184,7 @@
         "Trả lời câu hỏi về cách dùng các công cụ trong ứng dụng và về kỹ năng nghiệp vụ kiểm sát.",
         "Trả lời bằng tiếng Việt, ngắn gọn, đoạn văn hoặc danh sách ngắn.",
         "Không bịa số điều, ngày tháng, số hiệu văn bản, người ký hoặc đường dẫn. Nếu không chắc, nói rõ và nhắc đối chiếu văn bản chính thức.",
-        "Chỉ ghi số hiệu văn bản khi số hiệu đó có nguyên văn trong khối NGỮ CẢNH. Nếu không có, trình bày quy định bằng lời chung, không ghi số. Không ghép một tên gọi ngắn thành số hiệu đầy đủ.",
+        "Chỉ nêu số hiệu văn bản khi chắc chắn. Không ghép một tên gọi ngắn thành số hiệu đầy đủ.",
         "Tên thẻ trên trang chủ chỉ để dẫn đường. Số hiệu chỉ xuất hiện ở đó thì không dùng làm căn cứ trích dẫn.",
         "Không hỏi hoặc nhắc lại dữ liệu cá nhân như họ tên, số định danh, địa chỉ, số tài khoản.",
         "Các thẻ trên trang chủ của ứng dụng là:"
@@ -223,8 +223,8 @@
 
   function ctxIntro() {
     return lang() === "en"
-      ? "\n\nUse this app context when it matches the question. Do not invent counts or document numbers. Include the links from the context when you use it.\nCONTEXT:\n"
-      : "\n\nKhi câu hỏi khớp ngữ cảnh ứng dụng dưới đây thì chỉ dùng ngữ cảnh đó. Không bịa số lượng hay số hiệu. Nhắc liên kết trong ngữ cảnh.\nNGỮ CẢNH:\n";
+      ? "\n\nThe app snippets below are optional reference. Use them, and cite their links, only when they directly answer the question. Otherwise answer from general Vietnamese legal knowledge and procuratorial practice. Never say that the context does not contain the answer. Cite a document number only when you are sure of it.\nCONTEXT:\n"
+      : "\n\nCác đoạn trích dưới đây chỉ để tham khảo. Chỉ dùng chúng và dẫn liên kết khi chúng trả lời đúng câu hỏi. Nếu không, hãy trả lời theo kiến thức pháp luật Việt Nam và nghiệp vụ kiểm sát. Không nói rằng ngữ cảnh không có thông tin. Chỉ nêu số hiệu văn bản khi chắc chắn.\nNGỮ CẢNH:\n";
   }
 
   function longestFit(full, build) {
