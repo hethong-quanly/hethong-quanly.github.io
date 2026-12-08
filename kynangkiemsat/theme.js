@@ -81,6 +81,7 @@
   // Theo yêu cầu: không hiện chân trang tác giả ở trang con (chỉ trang chủ index.html có dòng «Thiên Phúc © 2026»).
 
   /* Đơn vị công tác do người dùng chọn (chỉ lưu localStorage "knks-don-vi", không gửi đi đâu).
+     Form «Đăng ký thử nghiệm» trong don-vi.js là luồng riêng, tuỳ chọn, chỉ gửi khi người dùng bấm gửi.
      Mặc định khi chưa chọn: VKSND thành phố Cần Thơ (giữ nguyên cách hiển thị cũ). */
   var DV_KEY = "knks-don-vi";
   var TP6 = { "Hà Nội": 1, "Hải Phòng": 1, "Huế": 1, "Đà Nẵng": 1, "Hồ Chí Minh": 1, "Cần Thơ": 1, "Đồng Nai": 1 };

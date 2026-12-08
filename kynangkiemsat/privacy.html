@@ -39,12 +39,12 @@
     <div class="card">
       <h2 data-i18n="privacy.s1">1. Dữ liệu được lưu trên chính máy của bạn</h2>
       <ul>
-        <li data-i18n-html="privacy.s1a.html">Phần mềm là trang web tĩnh (GitHub Pages), không yêu cầu đăng nhập. <strong>Không có máy chủ riêng thu thập dữ liệu</strong>, trừ nội dung bạn tự đăng ở <a href="#hoi-dap">Phòng hỏi đáp nghiệp vụ</a> (mục 3).</li>
+        <li data-i18n-html="privacy.s1a.html">Phần mềm là trang web tĩnh (GitHub Pages), không yêu cầu đăng nhập. <strong>Không có máy chủ riêng thu thập dữ liệu</strong>, trừ nội dung bạn tự đăng ở <a href="#hoi-dap">Phòng hỏi đáp nghiệp vụ</a> (mục 3) và, nếu bạn tự gửi, form <a href="#thu-nghiem">Đăng ký thử nghiệm</a> (mục 4).</li>
         <li data-i18n-html="privacy.s1b.html">Văn bản bạn dán hoặc tải lên để kiểm sát, trích xuất, soạn quyết định được <strong>xử lý ngay trong trình duyệt</strong> và không gửi đi đâu ở chế độ mặc định (dò từ khoá).</li>
         <li data-i18n-html="privacy.s1c.html">Một số thông tin được lưu trong bộ nhớ trình duyệt (localStorage) để tiện dùng lại: sổ việc, tên Kiểm sát viên/người ký, giao diện sáng/tối, cài đặt AI (nếu bạn tự nhập). Bạn xoá bằng cách xoá dữ liệu trang web trong cài đặt trình duyệt.</li>
-        <li data-i18n-html="privacy.s1d.html"><strong>Đơn vị công tác</strong> (cấp Viện kiểm sát, tỉnh/thành, Viện khu vực) và họ tên, chức danh nếu bạn tự nhập ở màn hình chào: <strong>chỉ lưu trên máy này</strong> (localStorage <code>knks-don-vi</code>) để điền sẵn tên cơ quan trong mẫu văn bản; không gửi đi đâu, không gửi cho AI trừ khi nằm trong văn bản bạn tự gửi. Sửa hoặc xoá bằng nút «Đơn vị công tác» ở trang chủ.</li>
+        <li data-i18n-html="privacy.s1d.html"><strong>Đơn vị công tác</strong> (cấp Viện kiểm sát, tỉnh/thành, Viện khu vực) và họ tên, chức danh nếu bạn tự nhập ở màn hình chào: <strong>chỉ lưu trên máy này</strong> (localStorage <code>knks-don-vi</code>) để điền sẵn tên cơ quan trong mẫu văn bản; không gửi đi đâu, không gửi cho AI trừ khi nằm trong văn bản bạn tự gửi. Sửa hoặc xoá bằng nút «Đơn vị công tác» ở trang chủ. Nếu bạn tự gửi form «Đăng ký thử nghiệm», họ tên và đơn vị trong form đó được gửi như <a href="#thu-nghiem">mục 4</a>.</li>
         <li data-i18n="privacy.s1e">Khi cài thành ứng dụng (PWA), các trang được lưu tạm (cache) trên máy để mở nhanh hơn.</li>
-        <li data-i18n-html="privacy.s1f.html">Ứng dụng Android (tải APK tại trang <a href="cai-dat.html">Cài ứng dụng</a>) chỉ mở trang web này toàn màn hình; không xin quyền danh bạ, vị trí, máy ảnh hay bộ nhớ, không có quảng cáo, không thu thập dữ liệu.</li>
+        <li data-i18n-html="privacy.s1f.html">Ứng dụng Android (tải APK tại trang <a href="cai-dat.html">Cài ứng dụng</a>, hoặc bản thử nghiệm trên Google Play) chỉ mở trang web này toàn màn hình; không xin quyền danh bạ, vị trí, máy ảnh hay bộ nhớ, không có quảng cáo. Gói ứng dụng không tự thu thập dữ liệu. Form đăng ký thử nghiệm trên trang web là tuỳ chọn, xem <a href="#thu-nghiem">mục 4</a>.</li>
         <li data-i18n="privacy.s1g">Các công cụ ẩn danh văn bản, đổi tên file, chuyển Word/PDF/ảnh sang Markdown (kể cả nhận dạng chữ OCR) chạy hoàn toàn trên máy của bạn; tệp không được gửi lên mạng.</li>
         <li data-i18n-html="privacy.s1h.html"><strong>Biên bản cuộc họp</strong>: nhận dạng giọng nói mặc định chạy trên máy. Bản ghi không được tải lên. Lần đầu trình duyệt tải mô hình nhận dạng từ Hugging Face (chỉ tệp mô hình; bản ghi ở lại máy) và giữ lại cho lần sau.</li>
       </ul>
@@ -74,8 +74,16 @@
         <li data-i18n-html="privacy.hd.f.html"><strong>Gỡ bài</strong>: bấm «Báo cáo vi phạm» trên bài, hoặc gọi/nhắn <a href="tel:0939103666">0939103666</a> hoặc gửi thư <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a> kèm tiêu đề bài để được gỡ (kể cả bài do chính bạn đăng). Bạn cũng có thể bấm «Ẩn bài này» để không thấy bài trên máy mình.</li>
       </ul>
     </div>
+    <div class="card" id="thu-nghiem">
+      <h2 data-i18n="privacy.tn">4. Đăng ký thử nghiệm trên Google Play</h2>
+      <ul>
+        <li data-i18n-html="privacy.tn.a.html">Nếu bạn tự gửi form «Đăng ký thử nghiệm» (ở màn hình Đơn vị công tác, nút cùng tên trên trang chủ, hoặc trang Cài ứng dụng), ứng dụng lưu <strong>họ tên, đơn vị và Gmail</strong> trên <strong>Firebase</strong> (Cloud Firestore, dự án kynangkiemsat), kèm thời điểm gửi và ngôn ngữ đang chọn. Dữ liệu <strong>chỉ dùng để thêm bạn vào danh sách thử nghiệm</strong> Kỹ năng Kiểm sát trên Google Play. Form là tuỳ chọn: không gửi thì không có dữ liệu này, và ứng dụng vẫn dùng được.</li>
+        <li data-i18n-html="privacy.tn.b.html">Để yêu cầu xoá bản đăng ký, gọi hoặc nhắn <a href="tel:0939103666">0939103666</a> hoặc gửi thư <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a> và ghi Gmail đã đăng ký.</li>
+        <li data-i18n-html="privacy.tn.c.html">Người khác không đọc được danh sách này trên ứng dụng (không cho phép đọc công khai). Gmail phải là tài khoản Google bạn sẽ đăng nhập trên điện thoại khi tham gia thử nghiệm tại trang play.google.com.</li>
+      </ul>
+    </div>
     <div class="card">
-      <h2 data-i18n="privacy.s3">4. Khuyến nghị bắt buộc trước khi gửi văn bản cho AI hoặc dịch vụ ngoài</h2>
+      <h2 data-i18n="privacy.s3">5. Khuyến nghị bắt buộc trước khi gửi văn bản cho AI hoặc dịch vụ ngoài</h2>
       <ul>
         <li data-i18n-html="privacy.s3a.html"><strong>Ẩn danh</strong> văn bản: che họ tên, ngày sinh, số CCCD/hộ chiếu, địa chỉ, số điện thoại, số tài khoản… (dùng công cụ «Tự động che thông tin», chạy trên máy).</li>
         <li data-i18n-html="privacy.s3b.html"><strong>Không</strong> gửi tài liệu thuộc bí mật nhà nước, tài liệu mật, hồ sơ vụ án chưa công khai.</li>
@@ -83,11 +91,11 @@
       </ul>
     </div>
     <div class="card">
-      <h2 data-i18n="privacy.s4">5. Liên hệ</h2>
+      <h2 data-i18n="privacy.s4">6. Liên hệ</h2>
       <p data-i18n-html="privacy.s4p.html">Thiên Phúc © 2026 · Liên hệ: <a href="tel:0939103666">0939103666</a> · Email: <a href="mailto:mrphuc2009@gmail.com">mrphuc2009@gmail.com</a>.</p>
       <p><a href="./" data-i18n="back.home">← Về trang chính</a></p>
     </div>
-    <p class="foot" data-i18n="privacy.foot">Cập nhật ngày 07/12/2026 (bổ sung biên bản cuộc họp).</p>
+    <p class="foot" data-i18n="privacy.foot">Cập nhật ngày 08/12/2026 (bổ sung đăng ký thử nghiệm Google Play).</p>
   </div>
 </body>
 </html>
