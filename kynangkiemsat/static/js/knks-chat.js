@@ -1,0 +1,346 @@
+/* Shared support chatbot for every page that loads theme.js.
+   Uses the existing Cloudflare AI proxy (and a saved personal key, if any).
+   No new secrets. */
+(function (g) {
+  "use strict";
+  if (g.__KNKS_CHAT) return;
+  g.__KNKS_CHAT = 1;
+
+  var PROXY = "https://morning-night-5d0eknks-ai-proxy.mrphuc2009.workers.dev/api/chat";
+  var AI_LS = "knks.ai.v2";
+  var history = [];
+  var busy = false;
+  var cardsCache = null;
+
+  var COPY = {
+    vi: {
+      title: "Trợ lý hỗ trợ",
+      open: "Mở trợ lý hỗ trợ",
+      close: "Đóng",
+      note: "Câu trả lời của AI có thể sai. Phải đối chiếu với văn bản pháp luật chính thức trước khi dùng.",
+      ph: "Hỏi cách dùng công cụ hoặc kỹ năng kiểm sát…",
+      send: "Gửi",
+      hello: "Xin chào. Mình giúp bạn cách dùng các công cụ trong ứng dụng và giải đáp kỹ năng kiểm sát ở mức tham khảo.",
+      wait: "Đang soạn câu trả lời…",
+      fail: "Không gọi được trợ lý lúc này. Bạn thử lại sau ít phút.",
+      empty: "Bạn nhập một câu hỏi ngắn.",
+      qs: [
+        "Công cụ thời hạn tạm giam nằm ở đâu?",
+        "Ẩn danh văn bản dùng như thế nào?",
+        "Nghị quyết 205 dùng để làm gì trong ứng dụng?",
+        "Kiểm sát thi hành án dân sự bắt đầu từ mục nào?"
+      ]
+    },
+    en: {
+      title: "Support assistant",
+      open: "Open the support assistant",
+      close: "Close",
+      note: "AI answers can be wrong. Check them against the official legal texts before you rely on them.",
+      ph: "Ask how to use a tool, or about procuracy skills…",
+      send: "Send",
+      hello: "Hello. I can explain how to use the tools in this app and answer questions about procuracy skills for reference.",
+      wait: "Drafting a reply…",
+      fail: "The assistant could not be reached just now. Please try again in a few minutes.",
+      empty: "Type a short question.",
+      qs: [
+        "Where is the detention time-limit tool?",
+        "How does document masking work?",
+        "What is Resolution No. 205 used for in this app?",
+        "Which section covers civil judgment enforcement?"
+      ]
+    }
+  };
+
+  function lang() {
+    try {
+      if (g.KNKS_I18N && g.KNKS_I18N.lang) return g.KNKS_I18N.lang() === "en" ? "en" : "vi";
+      var v = localStorage.getItem("knks_lang");
+      return v === "en" ? "en" : "vi";
+    } catch (e) { return "vi"; }
+  }
+  function copy() { return COPY[lang()]; }
+  function t(key) {
+    if (g.KNKS_I18N && g.KNKS_I18N.t) {
+      var v = g.KNKS_I18N.t(key);
+      if (v && v !== key) return v;
+    }
+    return "";
+  }
+
+  function scriptSrc() {
+    var s = document.querySelector('script[src*="knks-chat.js"]');
+    return (s && s.src) || "";
+  }
+  function ensureCss() {
+    if (document.getElementById("knks-chat-css")) return;
+    var href = scriptSrc();
+    if (!href) return;
+    var link = document.createElement("link");
+    link.id = "knks-chat-css";
+    link.rel = "stylesheet";
+    link.href = new URL("../css/knks-chat.css", href).href;
+    document.head.appendChild(link);
+  }
+
+  function shellCovers() {
+    var ws = document.getElementById("os-workspace");
+    return !!(ws && ws.classList.contains("visible"));
+  }
+
+  function setHidden(root, hide) {
+    if (root.hidden !== hide) root.hidden = hide;
+  }
+
+  function place(root) {
+    var lift = 16;
+    var fab = document.querySelector(".fab");
+    if (fab) {
+      var r = fab.getBoundingClientRect();
+      if (r.width > 8 && r.height > 8) lift = Math.max(lift, Math.round(g.innerHeight - r.top) + 12);
+    }
+    var cam = document.querySelector(".cam");
+    if (cam && getComputedStyle(cam).display !== "none" && cam.getBoundingClientRect().height > 80) {
+      setHidden(root, true);
+      return;
+    }
+    var bar = document.querySelector(".os-taskbar.visible");
+    if (bar && !document.getElementById("os-workspace")) {
+      lift = Math.max(lift, Math.round(bar.getBoundingClientRect().height) + 12);
+    }
+    var foot = document.querySelector(".footer, .site-footer");
+    if (foot) {
+      var fr = foot.getBoundingClientRect();
+      if (fr.height > 8 && fr.top < g.innerHeight && fr.bottom > g.innerHeight - 8) {
+        lift = Math.max(lift, Math.round(g.innerHeight - fr.top) + 10);
+      }
+    }
+    setHidden(root, shellCovers());
+    var next = lift + "px";
+    if (root.style.getPropertyValue("--knks-chat-lift") !== next) {
+      root.style.setProperty("--knks-chat-lift", next);
+    }
+  }
+
+  var placeFrame = 0;
+  function schedulePlace(root) {
+    if (placeFrame) return;
+    placeFrame = g.requestAnimationFrame(function () {
+      placeFrame = 0;
+      place(root);
+    });
+  }
+
+  function fromChat(node) {
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    return !!(el && el.closest && el.closest("#knks-chat-root"));
+  }
+
+  function savedKey() {
+    try {
+      var c = JSON.parse(localStorage.getItem(AI_LS) || "{}");
+      if (c && c.key && String(c.key).trim()) return { provider: c.provider || "groq", key: String(c.key).trim(), model: c.model || "" };
+    } catch (e) {}
+    return null;
+  }
+
+  function parseCards(html) {
+    var out = [];
+    var re = /\{[^{}]*\bid:'([^']+)'[^{}]*\}/g;
+    var m;
+    while ((m = re.exec(html))) {
+      var chunk = m[0];
+      if (/hidden\s*:\s*true/.test(chunk)) continue;
+      var id = m[1];
+      var title = (chunk.match(/\btitle:'([^']*)'/) || [])[1] || id;
+      var desc = (chunk.match(/\bdesc:'([^']*)'/) || [])[1] || "";
+      var url = (chunk.match(/\burl:'([^']*)'/) || [])[1] || "";
+      var enTitle = t("tool." + id + ".title") || title;
+      var enDesc = t("tool." + id + ".desc") || desc;
+      out.push({ id: id, title: title, desc: desc, url: url, enTitle: enTitle, enDesc: enDesc });
+    }
+    return out;
+  }
+
+  function loadCards() {
+    if (cardsCache) return Promise.resolve(cardsCache);
+    var href = scriptSrc();
+    var indexUrl = href ? new URL("../../index.html", href).href : "index.html";
+    return fetch(indexUrl).then(function (r) { return r.text(); }).then(function (html) {
+      cardsCache = parseCards(html);
+      return cardsCache;
+    }).catch(function () { cardsCache = []; return cardsCache; });
+  }
+
+  function systemPrompt(cards) {
+    var en = lang() === "en";
+    var lines = (cards || []).map(function (c) {
+      if (en) return "- " + (c.enTitle || c.title) + " — " + (c.enDesc || c.desc) + (c.url ? " (path: " + c.url + ")" : "");
+      return "- " + c.title + " — " + c.desc + (c.url ? " (đường dẫn: " + c.url + ")" : "");
+    });
+    var head = en
+      ? [
+        "You are the support assistant of the web app \"Kỹ năng Kiểm sát\" (procuratorial Skills), a toolkit for staff of the People's Procuracy in Viet Nam.",
+        "Answer questions about how to use the app's tools and about procuracy professional skills.",
+        "Reply in English. Be concise. Use short paragraphs or a short list.",
+        "Do not invent article numbers, dates, document numbers, signers, or URLs. If you are not sure, say so and tell the user to check the official text.",
+        "Do not ask for or repeat personal data such as names, identity numbers, addresses, or account numbers.",
+        "The home cards actually in the app are:"
+      ]
+      : [
+        "Bạn là trợ lý hỗ trợ của ứng dụng web «Kỹ năng Kiểm sát», bộ công cụ cho cán bộ Viện kiểm sát nhân dân.",
+        "Trả lời câu hỏi về cách dùng các công cụ trong ứng dụng và về kỹ năng nghiệp vụ kiểm sát.",
+        "Trả lời bằng tiếng Việt, ngắn gọn, đoạn văn hoặc danh sách ngắn.",
+        "Không bịa số điều, ngày tháng, số hiệu văn bản, người ký hoặc đường dẫn. Nếu không chắc, nói rõ và nhắc đối chiếu văn bản chính thức.",
+        "Không hỏi hoặc nhắc lại dữ liệu cá nhân như họ tên, số định danh, địa chỉ, số tài khoản.",
+        "Các thẻ trên trang chủ của ứng dụng là:"
+      ];
+    return head.concat(lines.length ? lines : [en ? "- (card list unavailable offline)" : "- (chưa tải được danh sách thẻ)"]).join("\n");
+  }
+
+  function clean(s) {
+    return String(s || "")
+      .replace(/<think>[\s\S]*?<\/think>\s*/g, "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/^\s*\*\s+/gm, "• ")
+      .trim();
+  }
+
+  function callProxy(sys, messages) {
+    var key = savedKey();
+    var headers = { "Content-Type": "application/json" };
+    var body = { system: sys, messages: messages, max_tokens: 700, temperature: 0.3 };
+    if (key) {
+      headers["X-User-Provider"] = key.provider || "groq";
+      headers["X-User-Api-Key"] = key.key;
+      if (key.model) body.model = key.model;
+    }
+    return fetch(PROXY, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) {
+      return r.text().then(function (raw) {
+        var d = {};
+        try { d = JSON.parse(raw); } catch (e) {}
+        if (!r.ok) {
+          var err = new Error(d.error || ("HTTP " + r.status));
+          err.code = r.status;
+          throw err;
+        }
+        if (!d.content) throw new Error("empty");
+        return clean(d.content);
+      });
+    });
+  }
+
+  function mount() {
+    if (document.getElementById("knks-chat-root")) return;
+    ensureCss();
+    var c0 = copy();
+    var root = document.createElement("div");
+    root.id = "knks-chat-root";
+    root.setAttribute("data-no-i18n", "1");
+    root.innerHTML =
+      '<button type="button" id="knks-chat-btn" aria-expanded="false" aria-label="' + c0.open + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6A3.5 3.5 0 0 1 15.5 16H12l-4 3.2V16H8.5A3.5 3.5 0 0 1 5 12.5v-6z"/><path d="M8.5 9h7M8.5 12h4" stroke-linecap="round"/></svg>' +
+      "</button>" +
+      '<section id="knks-chat-panel" role="dialog" aria-labelledby="knks-chat-title">' +
+      '<div id="knks-chat-head"><span id="knks-chat-title"></span><button type="button" id="knks-chat-x"></button></div>' +
+      '<div id="knks-chat-log"></div>' +
+      '<p id="knks-chat-note"></p>' +
+      '<div id="knks-chat-suggest"></div>' +
+      '<form id="knks-chat-form"><input id="knks-chat-input" type="text" autocomplete="off"><button type="submit" id="knks-chat-send"></button></form>' +
+      "</section>";
+    document.body.appendChild(root);
+
+    var btn = document.getElementById("knks-chat-btn");
+    var log = document.getElementById("knks-chat-log");
+    var input = document.getElementById("knks-chat-input");
+    var suggest = document.getElementById("knks-chat-suggest");
+
+    function addMsg(role, text) {
+      var d = document.createElement("div");
+      d.className = "knks-chat-msg " + role;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    function paint() {
+      var c = copy();
+      document.getElementById("knks-chat-title").textContent = c.title;
+      btn.setAttribute("aria-label", c.open);
+      var x = document.getElementById("knks-chat-x");
+      x.textContent = "×";
+      x.setAttribute("aria-label", c.close);
+      document.getElementById("knks-chat-note").textContent = c.note;
+      input.setAttribute("placeholder", c.ph);
+      input.setAttribute("aria-label", c.ph);
+      document.getElementById("knks-chat-send").textContent = c.send;
+      suggest.innerHTML = "";
+      c.qs.forEach(function (q) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = q;
+        b.addEventListener("click", function () { ask(q); });
+        suggest.appendChild(b);
+      });
+      if (!log.childNodes.length) addMsg("bot", c.hello);
+    }
+
+    function open(on) {
+      root.classList.toggle("open", on);
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) setTimeout(function () { input.focus(); }, 30);
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q || busy) return;
+      var c = copy();
+      addMsg("me", q);
+      input.value = "";
+      history.push({ role: "user", content: q });
+      if (history.length > 8) history = history.slice(-8);
+      var wait = addMsg("bot", c.wait);
+      busy = true;
+      loadCards().then(function (cards) {
+        return callProxy(systemPrompt(cards), history.slice());
+      }).then(function (answer) {
+        wait.textContent = answer;
+        history.push({ role: "assistant", content: answer });
+      }).catch(function () {
+        wait.textContent = copy().fail;
+        history.pop();
+      }).then(function () { busy = false; });
+    }
+
+    btn.addEventListener("click", function () { open(!root.classList.contains("open")); });
+    document.getElementById("knks-chat-x").addEventListener("click", function () { open(false); });
+    document.getElementById("knks-chat-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!input.value.trim()) { addMsg("bot", copy().empty); return; }
+      ask(input.value);
+    });
+    g.addEventListener("knks-lang", function () {
+      log.innerHTML = "";
+      history = [];
+      paint();
+    });
+    g.addEventListener("resize", function () { schedulePlace(root); });
+    paint();
+    schedulePlace(root);
+    try {
+      new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          if (!fromChat(records[i].target)) { schedulePlace(root); return; }
+        }
+      }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style", "hidden"] });
+    } catch (e) {}
+  }
+
+  function start() {
+    if (!document.body) return;
+    mount();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})(window);

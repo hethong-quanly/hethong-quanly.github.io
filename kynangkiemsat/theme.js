@@ -130,5 +130,16 @@
     (ref && ref.parentNode ? ref.parentNode.insertBefore(el, ref.nextSibling) : document.head.appendChild(el));
   })();
 
+  /* Một script dùng chung: chatbot hỗ trợ trên mọi trang đã nạp theme.js. */
+  (function loadChat() {
+    if (document.querySelector('script[src*="knks-chat.js"]')) return;
+    var ref = document.currentScript || document.querySelector('script[src*="theme.js"]');
+    var base = (ref && ref.src) ? ref.src : (global.location && location.href) || "theme.js";
+    var el = document.createElement("script");
+    el.src = new URL("static/js/knks-chat.js", base).href;
+    el.defer = true;
+    document.head.appendChild(el);
+  })();
+
   global.KNKS_THEME = { BAN_QUYEN: BAN_QUYEN, KEY: KEY, resolve: resolve, apply: apply, set: set };
 })(window);

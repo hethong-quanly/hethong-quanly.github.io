@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phần Mềm Trợ Lý Nghiệp Vụ Kiểm sát - Nghị quyết số 205</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+    <script src="../../theme.js" data-knks-theme></script>
+    <style>
+        :root {
+            --primary-color: #003399;
+            --accent-color: #FFD700;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e4e6eb;
+            --folder-bg: #e9ecf3;
+        }
+        html[data-theme="dark"] {
+            --primary-color: #1a3a78;
+            --accent-color: #f1c40f;
+            --bg-color: #18191a;
+            --card-bg: #242526;
+            --text-color: #e4e6eb;
+            --border-color: #3e4042;
+            --folder-bg: #2a2d33;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header-container {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .logo-box { display: flex; align-items: center; min-width: 0; }
+        .logo-left img {
+            height: 48px;
+            width: 48px;
+            object-fit: contain;
+            margin-right: 12px;
+            border-radius: 50%;
+            background: transparent;
+        }
+        .header-text { display: flex; flex-direction: column; min-width: 0; }
+        .header-title {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 22px;
+            text-transform: uppercase;
+            line-height: 1.25;
+        }
+        .header-sub { font-size: 16px; opacity: 0.9; margin-top: 2px; }
+        .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .toggle-btn {
+            background: none;
+            border: 1px solid white;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+        }
+        .main-layout { flex: 1; display: flex; overflow: hidden; position: relative; min-height: 0; }
+        .sidebar {
+            width: 340px;
+            max-width: 42vw;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .search-box { padding: 12px; border-bottom: 1px solid var(--border-color); }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            outline: none;
+            font-family: inherit;
+        }
+        .menu-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .folder-title {
+            padding: 12px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--folder-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            border-left: 4px solid var(--primary-color);
+        }
+        .folder-title:hover { background-color: var(--border-color); }
+        .folder-title::after { content: '▼'; font-size: 10px; transition: transform 0.2s; flex-shrink: 0; }
+        .folder-title.collapsed::after { transform: rotate(-90deg); }
+        .folder-content { display: flex; flex-direction: column; gap: 4px; padding-left: 15px; margin-top: 4px; margin-bottom: 8px; }
+        .folder-content.collapsed { display: none; }
+        .menu-item {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background-color: transparent;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+        .menu-item::before { content: '📄'; margin-right: 6px; font-size: 12px; }
+        .menu-item:hover { background-color: var(--bg-color); border-color: var(--border-color); }
+        .menu-item.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); font-weight: bold; }
+        .content-reader {
+            flex: 1;
+            min-width: 0;
+            background-color: var(--card-bg);
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .reader-header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .reader-title { color: var(--primary-color); font-size: 20px; font-weight: bold; line-height: 1.4; flex: 1; }
+        html[data-theme="dark"] .reader-title { color: var(--accent-color); }
+        .reader-header-actions { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+        .download-btn, .download-btn-pdf {
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            font-family: inherit;
+        }
+        .download-btn { background-color: #28a745; }
+        .download-btn:hover { background-color: #218838; }
+        .download-btn-pdf { background-color: #dc3545; }
+        .download-btn-pdf:hover { background-color: #c82333; }
+        .reader-body { font-size: 15px; line-height: 1.7; color: var(--text-color); }
+        .reader-body ul, .reader-body ol { margin-left: 22px; margin-top: 8px; margin-bottom: 8px; }
+        .reader-body li { margin-bottom: 8px; text-align: justify; }
+        .word-form {
+            background: #fff;
+            color: #000;
+            padding: 30px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            margin-top: 15px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+        }
+        html[data-theme="dark"] .word-form { background: #e0e0e0; }
+        @media (max-width: 992px) {
+            .sidebar { display: none; }
+            .sidebar.active-mobile {
+                display: flex;
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(320px, 88vw);
+                max-width: none;
+                z-index: 20;
+                box-shadow: 4px 0 16px rgba(0,0,0,0.18);
+            }
+        }
+        @media (max-width: 640px) {
+            .header-container { padding: 10px 12px; flex-wrap: wrap; }
+            .header-title { font-size: 14px; }
+            .header-sub { font-size: 12px; }
+            .logo-left img { height: 40px; width: 40px; margin-right: 8px; }
+            .controls { margin-left: auto; }
+            .content-reader { padding: 14px 12px 18px; }
+            .reader-header { flex-direction: column; }
+            .reader-title { font-size: 17px; }
+            .reader-header-actions { width: 100%; }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #render-body-text, #render-body-text * { visibility: visible; }
+            #render-body-text { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: white; color: black; }
+            .reader-header { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container header">
+        <div class="logo-box">
+            <div class="logo-left">
+                <img src="../../static/logo_moi.png" alt="Logo TPA" data-i18n-alt="nq205.logoAlt">
+            </div>
+            <div class="header-text">
+                <div class="header-title" data-i18n="nq205.title">Hệ Thống Trợ Lý Số về thực hiện Nghị quyết số 205</div>
+                <div class="header-sub" data-i18n="nq205.sub">Viện kiểm sát nhân dân thành phố Cần Thơ</div>
+            </div>
+        </div>
+        <div class="controls">
+            <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+                <button type="button" data-knks-lang="vi" aria-pressed="true" title="Tiếng Việt">VI</button>
+                <span class="lang-sep" aria-hidden="true">|</span>
+                <button type="button" data-knks-lang="en" aria-pressed="false" title="English">EN</button>
+            </div>
+            <button class="toggle-btn" type="button" id="btn-menu" onclick="toggleSidebarMobile()" data-i18n="nq205.menu">☰ Danh Mục</button>
+            <button class="toggle-btn" type="button" id="btn-theme" onclick="nq205ToggleTheme()">🌙 Nền Tối</button>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="sidebar" id="sidebar-panel">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm nhanh tiêu chí, biểu mẫu..." data-i18n-placeholder="nq205.search" oninput="nq205FilterMenu()">
+            </div>
+            <div class="menu-list" id="menu-items-box" data-no-i18n></div>
+        </div>
+        <div class="content-reader">
+            <div class="reader-header">
+                <div class="reader-title" id="render-title-text" data-no-i18n>Vui lòng chọn một mục nghiệp vụ bên trái để xem nội dung văn bản</div>
+                <div class="reader-header-actions">
+                    <button class="download-btn-pdf" id="btn-download-pdf" type="button" onclick="nq205ExportPdf()" data-i18n="nq205.dlPdf">📥 Tải về máy (.pdf)</button>
+                    <button class="download-btn" id="btn-download" type="button" onclick="nq205ExportWord()" data-i18n="nq205.dlWord">📥 Tải file Word</button>
+                </div>
+            </div>
+            <div class="reader-body" id="render-body-text" data-no-i18n>
+                Kính chào Ngài, Ngài hãy nhấn Danh mục để chọn các đề mục. Hệ thống sẽ ngay lập tức mở và hiển thị toàn văn nội dung hướng dẫn nghiệp vụ chi tiết của chương/mục đó tại đây để ngài nghiên cứu, rà soát hồ sơ..
+            </div>
+        </div>
+    </div>
+
+    <script src="nq205-data.js"></script>
+    <script src="nq205-app.js"></script>
+</body>
+</html>
