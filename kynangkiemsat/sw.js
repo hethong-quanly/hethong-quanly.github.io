@@ -1,7 +1,7 @@
 /* Kỹ năng Kiểm sát — service worker.
    Cache HTML tools + static assets so the installed app works offline.
    Skip large Windows zips, Tesseract, video. CDN fonts/css cached at runtime. */
-const CACHE = "knks-v68";
+const CACHE = "knks-v69";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
@@ -29,6 +29,7 @@ const PRECACHE = [
   "./static/js/knks-cam-nang.js",
   "./static/js/tro-ly-ao.js",
   "./static/js/knks-chat.js",
+  "./static/knks-brand.js",
   "./static/css/knks-chat.css",
   "./static/js/soan-qd-phan-cong.js",
   "./apple-touch-icon.png",
