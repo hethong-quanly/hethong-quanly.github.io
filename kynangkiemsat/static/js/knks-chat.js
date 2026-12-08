@@ -159,20 +159,23 @@
     }).catch(function () { cardsCache = []; return cardsCache; });
   }
 
-  function systemPrompt(cards) {
+  function shortTitle(card) {
     var en = lang() === "en";
-    var lines = (cards || []).map(function (c) {
-      if (en) return "- " + (c.enTitle || c.title) + " — " + (c.enDesc || c.desc) + (c.url ? " (path: " + c.url + ")" : "");
-      return "- " + c.title + " — " + c.desc + (c.url ? " (đường dẫn: " + c.url + ")" : "");
-    });
-    var head = en
+    var full = en ? ((card && (card.enTitle || card.title)) || "") : ((card && card.title) || "");
+    var cut = String(full).split("—")[0].split(" - ")[0].trim();
+    return cut || (card && card.id) || "";
+  }
+
+  function systemHead() {
+    var en = lang() === "en";
+    var lines = en
       ? [
         "You are the support assistant of the web app \"Kỹ năng Kiểm sát\" (procuratorial Skills), a toolkit for staff of the People's Procuracy in Viet Nam.",
         "Answer questions about how to use the app's tools and about procuracy professional skills.",
         "Reply in English. Be concise. Use short paragraphs or a short list.",
         "Do not invent article numbers, dates, document numbers, signers, or URLs. If you are not sure, say so and tell the user to check the official text.",
-        "Cite a document number or symbol only when that exact number appears in the CONTEXT block or in the attached legal-database symbol list. Otherwise describe the rule in general words and write no number. Do not expand a short name into a full symbol.",
-        "Home-card blurbs are for navigation. A number written only there is not a source for a citation.",
+        "Cite a document number or symbol only when that exact number appears in the CONTEXT block. Otherwise describe the rule in general words and write no number. Do not expand a short name into a full symbol.",
+        "Home-card titles are for navigation. A number written only there is not a source for a citation.",
         "Do not ask for or repeat personal data such as names, identity numbers, addresses, or account numbers.",
         "The home cards actually in the app are:"
       ]
@@ -181,12 +184,18 @@
         "Trả lời câu hỏi về cách dùng các công cụ trong ứng dụng và về kỹ năng nghiệp vụ kiểm sát.",
         "Trả lời bằng tiếng Việt, ngắn gọn, đoạn văn hoặc danh sách ngắn.",
         "Không bịa số điều, ngày tháng, số hiệu văn bản, người ký hoặc đường dẫn. Nếu không chắc, nói rõ và nhắc đối chiếu văn bản chính thức.",
-        "Chỉ ghi số hiệu văn bản khi số hiệu đó có nguyên văn trong khối NGỮ CẢNH hoặc trong danh sách số hiệu cơ sở dữ liệu kèm theo. Nếu không có, trình bày quy định bằng lời chung, không ghi số. Không ghép một tên gọi ngắn thành số hiệu đầy đủ.",
-        "Dòng mô tả trên thẻ trang chủ chỉ để dẫn đường. Số hiệu chỉ xuất hiện ở đó thì không dùng làm căn cứ trích dẫn.",
+        "Chỉ ghi số hiệu văn bản khi số hiệu đó có nguyên văn trong khối NGỮ CẢNH. Nếu không có, trình bày quy định bằng lời chung, không ghi số. Không ghép một tên gọi ngắn thành số hiệu đầy đủ.",
+        "Tên thẻ trên trang chủ chỉ để dẫn đường. Số hiệu chỉ xuất hiện ở đó thì không dùng làm căn cứ trích dẫn.",
         "Không hỏi hoặc nhắc lại dữ liệu cá nhân như họ tên, số định danh, địa chỉ, số tài khoản.",
         "Các thẻ trên trang chủ của ứng dụng là:"
       ];
-    return head.concat(lines.length ? lines : [en ? "- (card list unavailable offline)" : "- (chưa tải được danh sách thẻ)"]).join("\n");
+    return lines.join("\n");
+  }
+
+  function cardLines(cards) {
+    var lines = (cards || []).map(function (c) { return "- " + shortTitle(c); }).filter(function (s) { return s !== "- "; });
+    if (!lines.length) lines = [lang() === "en" ? "- (card list unavailable offline)" : "- (chưa tải được danh sách thẻ)"];
+    return lines;
   }
 
   function clean(s) {
@@ -198,27 +207,122 @@
       .trim();
   }
 
-  function callProxy(sys, messages) {
+  /* Groq rejects prompts over 7000 tokens. 12 KB is about 3,000 tokens.
+     Never shorten the latest user message. Trim older history, then snippets, then card titles. */
+  var PROMPT_CAP = 12 * 1024;
+
+  function bodyBytes(body) {
+    var json = JSON.stringify(body);
+    if (g.TextEncoder) return new TextEncoder().encode(json).length;
+    return unescape(encodeURIComponent(json)).length;
+  }
+
+  function proxyBody(system, messages) {
+    return { system: system, messages: messages, max_tokens: 700, temperature: 0.3 };
+  }
+
+  function ctxIntro() {
+    return lang() === "en"
+      ? "\n\nUse this app context when it matches the question. Do not invent counts or document numbers. Include the links from the context when you use it.\nCONTEXT:\n"
+      : "\n\nKhi câu hỏi khớp ngữ cảnh ứng dụng dưới đây thì chỉ dùng ngữ cảnh đó. Không bịa số lượng hay số hiệu. Nhắc liên kết trong ngữ cảnh.\nNGỮ CẢNH:\n";
+  }
+
+  function longestFit(full, build) {
+    if (!full) return "";
+    if (bodyBytes(build(full)) <= PROMPT_CAP) return full;
+    var lo = 0;
+    var hi = full.length;
+    var best = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (bodyBytes(build(full.slice(0, mid))) <= PROMPT_CAP) { best = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return full.slice(0, best).replace(/\n[^\n]*$/, "");
+  }
+
+  function fitPrompt(cards, ctx, messages) {
+    var head = systemHead();
+    var intro = ctxIntro();
+    var titles = cardLines(cards);
+    var list = (messages || []).map(function (m) {
+      return { role: m.role, content: String(m.content || "") };
+    });
+    if (!list.length) list = [{ role: "user", content: "" }];
+    var last = list[list.length - 1];
+    var older = list.slice(0, -1);
+    var context = String(ctx || "");
+    function assemble(olderMsgs, contextText, titleLines) {
+      var sys = head;
+      if (titleLines && titleLines.length) sys += "\n" + titleLines.join("\n");
+      if (contextText) sys += intro + contextText;
+      return proxyBody(sys, olderMsgs.concat([last]));
+    }
+    var packed = assemble(older, context, titles);
+    while (older.length && bodyBytes(packed) > PROMPT_CAP) {
+      older = older.slice(1);
+      packed = assemble(older, context, titles);
+    }
+    if (context && bodyBytes(packed) > PROMPT_CAP) {
+      context = longestFit(context, function (cut) { return assemble(older, cut, titles); });
+      packed = assemble(older, context, titles);
+    }
+    while (titles.length && bodyBytes(packed) > PROMPT_CAP) {
+      titles = titles.slice(0, -1);
+      packed = assemble(older, context, titles);
+    }
+    return packed;
+  }
+
+  function isSizeError(err) {
+    var s = String((err && (err.message || err.code)) || "");
+    return /413|too large|request too large|payload too large|limit 7000/i.test(s);
+  }
+
+  function callProxy(body) {
     var key = savedKey();
     var headers = { "Content-Type": "application/json" };
-    var body = { system: sys, messages: messages, max_tokens: 700, temperature: 0.3 };
+    var payload = {
+      system: body.system,
+      messages: body.messages,
+      max_tokens: body.max_tokens,
+      temperature: body.temperature
+    };
     if (key) {
       headers["X-User-Provider"] = key.provider || "groq";
       headers["X-User-Api-Key"] = key.key;
-      if (key.model) body.model = key.model;
+      if (key.model) payload.model = key.model;
     }
-    return fetch(PROXY, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) {
+    return fetch(PROXY, { method: "POST", headers: headers, body: JSON.stringify(payload) }).then(function (r) {
       return r.text().then(function (raw) {
         var d = {};
         try { d = JSON.parse(raw); } catch (e) {}
         if (!r.ok) {
-          var err = new Error(d.error || ("HTTP " + r.status));
+          var err = new Error(d.error || raw || ("HTTP " + r.status));
           err.code = r.status;
           throw err;
         }
         if (!d.content) throw new Error("empty");
         return clean(d.content);
       });
+    });
+  }
+
+  function sendFitted(cards, ctx, messages) {
+    var packed = fitPrompt(cards, ctx, messages);
+    var usedCtx = packed.system.indexOf("\nCONTEXT:\n") >= 0 || packed.system.indexOf("\nNGỮ CẢNH:\n") >= 0;
+    return callProxy(packed).catch(function (err) {
+      if (!usedCtx || !isSizeError(err)) throw err;
+      return callProxy(fitPrompt(cards, "", messages));
+    });
+  }
+
+  function buildBody(question) {
+    var q = String(question || "");
+    var ctxP = (g.KNKS_KNOW && g.KNKS_KNOW.context) ? g.KNKS_KNOW.context(q) : Promise.resolve("");
+    return Promise.all([loadCards(), ctxP]).then(function (pair) {
+      var packed = fitPrompt(pair[0], pair[1] || "", [{ role: "user", content: q }]);
+      return { body: packed, bytes: bodyBytes(packed), cap: PROMPT_CAP };
     });
   }
 
@@ -326,19 +430,9 @@
         var symP = know && know.loadDocSymbols ? know.loadDocSymbols() : Promise.resolve([]);
         return Promise.all([loadCards(), ctxP, symP]).then(function (pair) {
           var cards = pair[0], ctx = pair[1] || "";
-          var symbols = (know && know.docSymbolLine) ? know.docSymbolLine() : "";
-          var en = lang() === "en";
-          var sys = systemPrompt(cards);
-          if (ctx) sys += (en
-            ? "\n\nUse this app context when it matches the question. Do not invent counts or document numbers. Include the links from the context when you use it.\nCONTEXT:\n"
-            : "\n\nKhi câu hỏi khớp ngữ cảnh ứng dụng dưới đây thì chỉ dùng ngữ cảnh đó. Không bịa số lượng hay số hiệu. Nhắc liên kết trong ngữ cảnh.\nNGỮ CẢNH:\n") + ctx;
-          if (symbols) sys += (en
-            ? "\n\nLegal-database symbols in the app (cite a number only if it appears here or in CONTEXT):\n"
-            : "\n\nSố hiệu trong cơ sở dữ liệu của ứng dụng (chỉ ghi số hiệu nếu nó có ở đây hoặc trong NGỮ CẢNH):\n") + symbols;
-          return callProxy(sys, history.slice()).then(function (answer) {
-            var cleaned = clean(answer);
-            if (know && know.annotateCitations) return know.annotateCitations(cleaned, (ctx || "") + "\n" + symbols, lang());
-            return cleaned;
+          return sendFitted(cards, ctx, history.slice()).then(function (answer) {
+            if (know && know.annotateCitations) return know.annotateCitations(answer, ctx, lang());
+            return answer;
           });
         }).then(function (answer) {
           wait.textContent = answer;
@@ -397,4 +491,5 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
+  g.KNKS_CHAT_API = { buildBody: buildBody, CAP: PROMPT_CAP, bodyBytes: bodyBytes };
 })(window);
