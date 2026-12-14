@@ -46,6 +46,7 @@
   };
   var TOOL_GENERIC = {
     "kiem sat": 1, "vien kiem sat": 1, "kiem sat vien": 1, "ky nang": 1,
+    "kiem sat viec": 1, "sat viec": 1,
     "vu an": 1, "dan su": 1, "hinh su": 1, "an dan su": 1, "an hinh su": 1,
     "civil case": 1, "criminal case": 1, "civil cases": 1, "criminal cases": 1
   };
