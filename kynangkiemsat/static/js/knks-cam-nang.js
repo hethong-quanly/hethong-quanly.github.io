@@ -25,6 +25,12 @@
     if (!en() || !window.KNKS_I18N || !KNKS_I18N.translate) return s;
     return KNKS_I18N.translate(s);
   }
+  /* Chỉ dùng bản Anh viết tay. Không dịch từng từ phần còn lại của Cẩm nang. */
+  function trExact(s) {
+    if (!s || !en() || !window.KNKS_I18N || !KNKS_I18N.isPhraseCovered || !KNKS_I18N.isPhraseCovered(s)) return s;
+    return KNKS_I18N.translate(s);
+  }
+  var NQ164_NOTE = "Từ 03/12/2026, Nghị quyết 164/2024/QH15 hết hiệu lực.";
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -161,7 +167,15 @@
       if (it.url && /^https?:\/\//i.test(it.url) && !/vbpl\.vn|vbpl\.moj\.gov\.vn/i.test(it.url)) {
         link = '<p><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(tr("Mở liên kết")) + "</a></p>";
       }
-      return '<article><p class="k" data-no-i18n>' + esc(it.section || "") + '</p><h3 data-no-i18n>' + esc(it.title || "") + '</h3><div class="b" data-no-i18n>' + esc(it.body || "") + '</div><p class="s"><span class="src-l">' + esc(tr("Nguồn")) + '</span><br><span data-no-i18n>' + esc(it.source || "") + "</span></p>" + link + "</article>";
+      var body = it.body || "";
+      var bodyHtml = esc(trExact(body));
+      if (body.indexOf(NQ164_NOTE) === 0) {
+        var nl = body.indexOf("\n");
+        var head = nl < 0 ? body : body.slice(0, nl);
+        var rest = nl < 0 ? "" : body.slice(nl + 1);
+        bodyHtml = esc(trExact(head)) + (rest ? "\n" + esc(trExact(rest)) : "");
+      }
+      return '<article><p class="k" data-no-i18n>' + esc(trExact(it.section || "")) + '</p><h3 data-no-i18n>' + esc(trExact(it.title || "")) + '</h3><div class="b" data-no-i18n>' + bodyHtml + '</div><p class="s"><span class="src-l">' + esc(tr("Nguồn")) + '</span><br><span data-no-i18n>' + esc(trExact(it.source || "")) + "</span></p>" + link + "</article>";
     }).join("");
     if (rows.length > slice.length) {
       html += '<p><button class="btn" type="button" data-cn-more="1">' + esc(tr("Xem thêm")) + "</button></p>";

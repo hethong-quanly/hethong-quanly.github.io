@@ -189,8 +189,8 @@
   var AI_LUAT = {
     chung: {
       canCu: ["Luật Tổ chức VKSND 63/2014/QH13, sửa bởi Luật 82/2025/QH15 (HL 01/7/2025)",
-        "BLTTHS 101/2015/QH13, sửa đến Luật 99/2025/QH15 (HL 01/7/2025) — BLTTHS (sửa đổi) thông qua 21/11/2026, HL 01/3/2027, CHƯA áp dụng",
-        "BLHS 100/2015/QH13 (sửa 2017, 2024, 2025) — BLHS (sửa đổi) thông qua 20/11/2026, HL 01/3/2027, CHƯA áp dụng"],
+        "BLTTHS 101/2015/QH13, sửa bởi Luật 99/2025/QH15 (HL 01/7/2025), đang áp dụng đến 28/02/2027. BLTTHS số 50/2026/QH16 thông qua 21/11/2026, hiệu lực 01/3/2027. Điều 112–117 BLTTHS 2026 đã có hiệu lực 03/12/2026. NQ 164/2024/QH15 hết hiệu lực 03/12/2026. NQ 60/2026/QH16 hiệu lực 03/12/2026",
+        "BLHS 100/2015/QH13, sửa bởi Luật 86/2025/QH15 (HL 01/7/2025), đang áp dụng đến 28/02/2027. BLHS số 36/2026/QH16 thông qua 20/11/2026, hiệu lực 01/3/2027. NQ 54/2026/QH16 hiệu lực 03/12/2026"],
       het: [], moc: [] },
     thahs: {
       canCu: ["Luật Thi hành án hình sự 127/2025/QH15 (ban hành 10/12/2025, HL 01/7/2026)",
@@ -219,7 +219,7 @@
     anhs: {
       canCu: ["TTLT 01/2026/TTLT-VKSNDTC-BCA-BQP (HL 15/3/2026) — phối hợp CQĐT và VKS",
         "TTLT 01/2017/TTLT-BCA-BQP-BTC-BNN&PTNT-VKSNDTC (tiếp nhận, giải quyết nguồn tin về tội phạm; sửa bởi TTLT 01/2021)",
-        "Quy chế 06/QĐ-VKSTC ngày 23/3/2026 (THQCT, kiểm sát khởi tố, điều tra, truy tố; thay QĐ 111/QĐ-VKSTC 2020); Quy chế 09/QĐ-VKSTC ngày 05/5/2026 (THQCT, kiểm sát xét xử vụ án hình sự; thay QĐ 505/QĐ-VKSTC 2017); TT 03/2026/TT-VKSTC ngày 09/02/2026 (biểu mẫu, HL 15/02/2026); TT 02/2025/TT-VKSTC (thẩm quyền của VKS các cấp trong THQCT, kiểm sát vụ việc, vụ án hình sự)",
+        "Quy chế 06/QĐ-VKSTC ngày 23/3/2026 (THQCT, kiểm sát khởi tố, điều tra, truy tố; thay QĐ 111/QĐ-VKSTC 2020); Quy chế 09/QĐ-VKSTC (THQCT, kiểm sát xét xử vụ án hình sự; thay QĐ 505/QĐ-VKSTC); TT 03/2026/TT-VKSTC ngày 09/02/2026 (biểu mẫu, HL 15/02/2026); TT 02/2025/TT-VKSTC (thẩm quyền của VKS các cấp trong THQCT, kiểm sát vụ việc, vụ án hình sự)",
         "Luật Tổ chức cơ quan điều tra hình sự 99/2015/QH13 (luật sửa đổi thông qua 20/11/2026, HL 01/3/2027)"],
       het: ["TTLT 04/2018/TTLT-VKSNDTC-BCA-BQP — hết HL 15/3/2026, thay bằng TTLT 01/2026",
         "QĐ 111/QĐ-VKSTC 2020 — đã thay bằng Quy chế 06/QĐ-VKSTC 2026"],
@@ -228,7 +228,7 @@
     ands: {
       canCu: ["BLTTDS 92/2015/QH13 (sửa bởi Luật 85/2025/QH15 HL 01/7/2025 và Luật Phục hồi, phá sản 142/2025/QH15 HL 01/3/2026); Luật TTHC 93/2015/QH13 (sửa bởi Luật 85/2025/QH15); BLDS 91/2015/QH13",
         "NQ 326/2016/UBTVQH14 (án phí, lệ phí Tòa án); NQ 01/2019/NQ-HĐTP (lãi suất, hợp đồng vay)",
-        "QĐ 195/QĐ-VKSTC ngày 30/6/2026 (biểu mẫu kiểm sát DS, HC, hòa giải, đối thoại tại Tòa án; thay thế QĐ 410/QĐ-VKSTC ngày 25/11/2021; tệp kèm theo có 70 mẫu DS); Quy chế 436/QĐ-VKSTC ngày 28/11/2025 (kiểm sát giải quyết vụ việc dân sự; thay QĐ 364/QĐ-VKSTC 2017)"],
+        "QĐ 195/QĐ-VKSTC ngày 30/6/2026 (biểu mẫu kiểm sát DS, HC, hòa giải, đối thoại tại Tòa án; thay thế QĐ 410/QĐ-VKSTC ngày 25/11/2021; tệp kèm theo có 70 mẫu DS); Quy chế 436/QĐ-VKSTC ngày 28/11/2025 (kiểm sát giải quyết vụ việc dân sự, hôn nhân gia đình, kinh doanh thương mại, lao động; thay QĐ 364/QĐ-VKSTC 2017; chưa có toàn văn); QĐ 11/QĐ-VKSTC ngày 30/6/2026 (quy chế kiểm sát vụ án hành chính; thay QĐ 282/QĐ-VKSTC ngày 01/8/2017; chưa có toàn văn); TTLT 07/2026/TTLT-VKSNDTC-TANDTC và TTLT 08/2026/TTLT-VKSNDTC-TANDTC, cùng HL 01/5/2026"],
       het: ["QĐ 410/QĐ-VKSTC ngày 25/11/2021 (biểu mẫu kiểm sát DS, HC) — đã thay bằng QĐ 195/QĐ-VKSTC ngày 30/6/2026", "QĐ 204/QĐ-VKSTC ngày 01/6/2017 (biểu mẫu tạm thời) — phần dân sự đã thay bằng QĐ 410/QĐ-VKSTC 2021 (nay là QĐ 195/QĐ-VKSTC ngày 30/6/2026)"],
       moc: ["Kháng nghị phúc thẩm bản án sơ thẩm dân sự: VKS cùng cấp 15 ngày, VKS cấp trên trực tiếp 01 tháng kể từ ngày tuyên án (KSV không dự phiên tòa: tính từ ngày VKS cùng cấp nhận bản án); QĐ tạm đình chỉ, đình chỉ giải quyết vụ án: 07 ngày (cùng cấp) / 10 ngày (cấp trên trực tiếp) kể từ ngày VKS cùng cấp nhận QĐ (khoản 1, 2 Điều 280 BLTTDS 2015)",
         "Kháng nghị phúc thẩm bản án sơ thẩm hành chính: VKS cùng cấp 15 ngày, VKS cấp trên trực tiếp 30 ngày kể từ ngày tuyên án; QĐ tạm đình chỉ, đình chỉ: 07 ngày / 10 ngày kể từ ngày VKS cùng cấp nhận QĐ (khoản 1, 2 Điều 213 Luật TTHC 2015)"] },

@@ -78,6 +78,7 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
       <button class="tab on" data-tab="phuongphap" type="button">Phương pháp kiểm sát</button>
       <button class="tab" data-tab="bieu" type="button">Biểu mẫu QĐ 195</button>
       <button class="tab" data-tab="tinh" type="button">Tính hạn</button>
+      <button class="tab" data-tab="hanhc" data-i18n="ks.ands.hanhc" type="button">Tính hạn hành chính</button>
       <button class="tab" data-tab="tra" type="button">Bảng tra cứu</button>
     </div>
     <div id="pane-phuongphap"></div>
@@ -99,6 +100,7 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
         <div class="row" id="bg"></div>
         <div id="bieu-list"></div>
       </details>
+      <div class="card" id="toa-forms" data-no-i18n></div>
     </div>
     <div id="pane-tinh" class="hide">
       <div class="card"><p class="kicker">1. Chọn khâu</p><div class="grid g2" id="tracks"></div></div>
@@ -106,6 +108,7 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
       <div class="card"><p class="kicker">3. Ngày trên hồ sơ</p><label>Mốc</label><input id="moc" type="date" /></div>
       <div id="out"></div>
     </div>
+    <div id="pane-hanhc" class="hide" data-no-i18n></div>
     <div id="pane-tra" class="hide"><div class="card"><p class="kicker">Bảng tra cứu thời hạn tố tụng dân sự</p><input id="mq" placeholder="Lọc: 15 ngày, trả đơn, giám đốc thẩm, Điều 280…" /><div id="matrix" style="margin-top:10px"></div></div></div>
 
     <p class="foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
@@ -832,7 +835,7 @@ var KsDs = (() => {
 
   // src/lib/ks-ds/quyche.ts
   var QD436 = "Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 28/11/2025";
-  var QD436_NOTE = "Theo \u0111\u1EC1 ngh\u1ECB nghi\u1EC7p v\u1EE5, Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 28/11/2025 ban h\xE0nh Quy ch\u1EBF c\xF4ng t\xE1c ki\u1EC3m s\xE1t vi\u1EC7c gi\u1EA3i quy\u1EBFt c\xE1c v\u1EE5 vi\u1EC7c d\xE2n s\u1EF1, c\xF9ng c\xE1c quy ch\u1EBF ki\u1EC3m s\xE1t \xE1n kinh doanh th\u01B0\u01A1ng m\u1EA1i, h\xE0nh ch\xEDnh, lao \u0111\u1ED9ng, c\xE1c vi\u1EC7c kh\xE1c v\xE0 v\u0103n b\u1EA3n h\u01B0\u1EDBng d\u1EABn k\xE8m theo. To\xE0n v\u0103n c\xE1c quy ch\u1EBF n\xE0y kh\xF4ng c\xF3 trong t\u1EC7p \u0111\xE3 giao v\xE0 ch\u01B0a th\u1EA5y b\u1EA3n \u0111\u0103ng c\xF4ng khai \u0111\u1EC3 tr\xEDch \u0111i\u1EC1u kho\u1EA3n \u2014 kh\xF4ng t\xF3m t\u1EAFt \u0111i\u1EC1u c\u1EE7a quy ch\u1EBF. Quy\u1EBFt \u0111\u1ECBnh s\u1ED1 436/Q\u0110-VKSTC ng\xE0y 09/12/2020 l\xE0 quy tr\xECnh ki\u1EC3m s\xE1t gi\u1EA3i quy\u1EBFt ph\xE1 s\u1EA3n, kh\xF4ng ph\u1EA3i quy ch\u1EBF ng\xE0y 28/11/2025.";
+  var QD436_NOTE = "Quyết định số 436/QĐ-VKSTC ngày 28/11/2025 ban hành Quy chế công tác kiểm sát việc giải quyết các vụ việc dân sự, hôn nhân và gia đình, kinh doanh thương mại và lao động, thay Quyết định 364/QĐ-VKSTC ngày 02/10/2017. Không có quy chế kinh doanh thương mại hoặc lao động riêng. Vụ án hành chính dùng Quyết định 11/QĐ-VKSTC ngày 30/6/2026. Toàn văn Quy chế 436 chưa công bố, nên không trích điều. Quyết định số 436/QĐ-VKSTC ngày 09/12/2020 là quy trình kiểm sát giải quyết phá sản, không phải quy chế ngày 28/11/2025.";
   var KHUNG_BLTTDS = [
     {
       title: "Ngu\u1ED3n c\u0103n c\u1EE9 c\u1EE7a khung n\xE0y",
@@ -1008,10 +1011,11 @@ var KsDs = (() => {
   }
   function show(tab) {
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === tab); });
-    ["phuongphap","bieu","tinh","tra"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
-    if (tab === "bieu") renderBieu();
+    ["phuongphap","bieu","tinh","hanhc","tra"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
+    if (tab === "bieu") { renderBieu(); renderCourtForms(); }
     if (tab === "tra") renderMatrix();
     if (tab === "tinh") { renderTracks(); renderOpts(); renderOut(); }
+    if (tab === "hanhc") renderHanHc();
   }
   el("tracks").addEventListener("click", function (e) {
     const b = e.target.closest("[data-id]");
@@ -1049,7 +1053,56 @@ var KsDs = (() => {
     if (!b) return;
     show(b.getAttribute("data-tab"));
   });
+  function ui(vi, en) {
+    return (window.KNKS_I18N && KNKS_I18N.isEn && KNKS_I18N.isEn()) ? en : vi;
+  }
+  function renderHanHc() {
+    var rows = [
+      [ui("Điều 116 Luật TTHC (VBHN 109/VBHN-VPQH)", "Article 116, Administrative Procedure Law (consolidated text 109/VBHN-VPQH)"), ui("Thời hiệu khởi kiện: 01 năm kể từ khi nhận hoặc biết quyết định hành chính, hành vi hành chính, quyết định kỷ luật buộc thôi việc. 30 ngày đối với quyết định giải quyết khiếu nại về xử lý vụ việc cạnh tranh hoặc trong hoạt động kiểm toán nhà nước. 01 năm sau quyết định giải quyết khiếu nại, hoặc sau khi hết hạn giải quyết khiếu nại mà không được trả lời.", "Time limit to sue: 1 year from receipt or knowledge of the administrative decision, administrative act, or dismissal decision. 30 days for a complaint decision on a competition case or a state-audit activity. 1 year after the complaint decision, or after the complaint deadline passes with no reply.")],
+      [ui("Điều 124 Luật TTHC", "Article 124, Administrative Procedure Law"), ui("Viện kiểm sát kiến nghị việc trả lại đơn trong 07 ngày kể từ khi nhận văn bản trả lại đơn. Án dân sự: 10 ngày theo Điều 194 BLTTDS.", "The procuracy recommends against returning a petition within 7 days of receiving the return notice. Civil cases: 10 days under Article 194 of the Civil Procedure Code.")],
+      [ui("Điều 126 Luật TTHC", "Article 126, Administrative Procedure Law"), ui("Tòa án thông báo thụ lý trong 03 ngày làm việc.", "The court notifies acceptance within 3 working days.")],
+      [ui("Điều 130 Luật TTHC", "Article 130, Administrative Procedure Law"), ui("Chuẩn bị xét xử 04 tháng hoặc 02 tháng; gia hạn 02 tháng hoặc 01 tháng.", "Trial preparation: 4 months or 2 months; extension 2 months or 1 month.")],
+      [ui("Điều 147 và Điều 231 Luật TTHC", "Articles 147 and 231, Administrative Procedure Law"), ui("Viện kiểm sát nghiên cứu hồ sơ 15 ngày ở sơ thẩm và phúc thẩm.", "The procuracy studies the file for 15 days at first instance and on appeal.")],
+      [ui("Điều 213 Luật TTHC", "Article 213, Administrative Procedure Law"), ui("Kháng nghị phúc thẩm: Viện kiểm sát cùng cấp 15 ngày, cấp trên trực tiếp 30 ngày kể từ ngày tuyên án. Quyết định tạm đình chỉ, đình chỉ: 07 ngày hoặc 10 ngày. Luật TTHC không tính hạn từ ngày nhận bản án khi Kiểm sát viên không dự phiên tòa.", "Appeal protest: same-level procuracy 15 days, immediate superior 30 days from pronouncement. Stay or termination decision: 7 days or 10 days. The Administrative Procedure Law does not restart the limit from receipt of the judgment when the procurator was absent.")],
+      [ui("Điều 263 Luật TTHC", "Article 263, Administrative Procedure Law"), ui("Kháng nghị giám đốc thẩm trong 03 năm. Luật TTHC không có quy định kéo dài thêm 02 năm như Điều 334 BLTTDS. Phần dân sự trong án hành chính áp dụng tố tụng dân sự.", "Cassation protest within 3 years. The Administrative Procedure Law has no extra 2-year extension like Article 334 of the Civil Procedure Code. The civil part of an administrative case follows civil procedure.")],
+      [ui("Điều 264 khoản 2 Luật TTHC", "Article 264, clause 2, Administrative Procedure Law"), ui("Viện kiểm sát nghiên cứu hồ sơ trong 15 ngày khi Chánh án kháng nghị.", "The procuracy studies the file within 15 days when the chief judge files a protest.")],
+      [ui("Điều 284 Luật TTHC", "Article 284, Administrative Procedure Law"), ui("Kháng nghị tái thẩm trong 01 năm kể từ khi biết căn cứ.", "Reopening protest within 1 year from knowledge of the ground.")],
+      [ui("Điều 25 TTLT 08/2026/TTLT-VKSNDTC-TANDTC", "Article 25, Joint Circular 08/2026/TTLT-VKSNDTC-TANDTC"), ui("Gửi quyết định phân công Kiểm sát viên trong 10 ngày kể từ khi nhận thông báo thụ lý; vụ án danh sách cử tri thì gửi ngay.", "Send the decision assigning a procurator within 10 days of the acceptance notice; for a voter-list case, send it at once.")],
+      [ui("Điều 26 TTLT 08/2026/TTLT-VKSNDTC-TANDTC", "Article 26, Joint Circular 08/2026/TTLT-VKSNDTC-TANDTC"), ui("Thay đổi Kiểm sát viên trong 07 ngày, hoặc chậm nhất 01 ngày trước phiên tòa; sau khi hoãn phiên tòa thì trong 03 ngày làm việc.", "Change the procurator within 7 days, or at the latest 1 day before the hearing; after an adjournment, within 3 working days.")],
+      [ui("Điều 203 điểm b khoản 1 BLTTDS (VBHN 99/VBHN-VPQH)", "Article 203, point b, clause 1, Civil Procedure Code (consolidated text 99/VBHN-VPQH)"), ui("Chuẩn bị xét xử vụ án kinh doanh thương mại và lao động: 02 tháng kể từ thụ lý, gia hạn không quá 01 tháng. Dân sự: 04 tháng, gia hạn 02 tháng.", "Trial preparation for a commercial or labour case: 2 months from acceptance, extension not over 1 month. Civil cases: 4 months, extension 2 months.")],
+      [ui("Điều 319 Luật Thương mại (VBHN 113/VBHN-VPQH)", "Article 319, Commercial Law (consolidated text 113/VBHN-VPQH)"), ui("Thời hiệu khởi kiện tranh chấp thương mại là 02 năm kể từ khi quyền, lợi ích bị xâm phạm, trừ điểm e khoản 1 Điều 237.", "The limitation period for a commercial dispute is 2 years from infringement of the right or interest, except point e, clause 1, Article 237.")],
+      [ui("Điều 190 Bộ luật Lao động (VBHN 125/VBHN-VPQH)", "Article 190, Labour Code (consolidated text 125/VBHN-VPQH)"), ui("Thời hiệu: 06 tháng yêu cầu hòa giải viên; 09 tháng Hội đồng trọng tài; 01 năm Tòa án, kể từ ngày phát hiện hành vi vi phạm. Luật 52/2026/QH16 (hiệu lực 01/3/2027) không sửa Điều 187–190.", "Limitation: 6 months to ask a mediator; 9 months for the arbitration council; 1 year for the court, from discovery of the breach. Law 52/2026/QH16 (in force 01/3/2027) does not amend Articles 187–190.")],
+      [ui("Điều 25 TTLT 07/2026/TTLT-VKSNDTC-TANDTC", "Article 25, Joint Circular 07/2026/TTLT-VKSNDTC-TANDTC"), ui("Gửi quyết định phân công trong 10 ngày. Phiên họp phúc thẩm việc dân sự, hoặc phiên họp về bản án nước ngoài, trọng tài nước ngoài: trong 07 ngày kể từ khi nhận quyết định mở phiên họp.", "Send the assignment decision within 10 days. An appellate meeting on a civil matter, or a meeting on a foreign judgment or foreign award: within 7 days of the decision opening the meeting.")]
+    ];
+    var note = ui(
+      "Quyết định 11/QĐ-VKSTC ngày 30/6/2026 ban hành Quy chế kiểm sát việc giải quyết các vụ án hành chính, thay Quy chế 282/QĐ-VKSTC ngày 01/8/2017. Toàn văn chưa công bố. Bài của VKSND tỉnh Đắk Lắk (cập nhật 14/7/2026) nêu Điều 9, 15, 16, 18 và 22. Không trích điều ngoài các điều đã công bố. TTLT 08/2026/TTLT-VKSNDTC-TANDTC là tố tụng hành chính, khác 08/2026/TTLT-BCA-BQP-TANDTC-VKSNDTC về tha tù trước thời hạn. Hướng dẫn 28/HD-VKSTC ngày 24/10/2025 là hướng dẫn công tác năm 2026; không nhầm với 28/HD-VKSTC năm 2018 và ngày 25/5/2022.",
+      "Decision 11/QD-VKSTC of 30/6/2026 issues the Regulation on supervising administrative cases and replaces Regulation 282/QD-VKSTC of 01/8/2017. The full text is not public. The Dak Lak procuracy article (updated 14/7/2026) states Articles 9, 15, 16, 18 and 22. Do not cite other articles. Joint Circular 08/2026/TTLT-VKSNDTC-TANDTC is administrative procedure, not 08/2026/TTLT-BCA-BQP-TANDTC-VKSNDTC on conditional early release. Guidance 28/HD-VKSTC of 24/10/2025 is the 2026 work guidance; it is not the 2018 text or the text of 25/5/2022."
+    );
+    el("pane-hanhc").innerHTML = '<div class="card"><p class="kicker">' + esc(ui("Tính hạn hành chính, kinh doanh thương mại, lao động", "Deadlines: administrative, commercial and labour cases")) + '</p><p class="muted">' + esc(note) + '</p><table><tbody>' + rows.map(function (r) {
+      return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+  }
+  function renderCourtForms() {
+    var box = el("toa-forms");
+    if (!box) return;
+    box.innerHTML = '<p class="kicker">' + esc(ui("Biểu mẫu của Tòa án để đối chiếu", "Court forms for comparison")) + '</p><p class="muted">' + esc(ui(
+      "Nghị quyết 02/2017/NQ-HĐTP ngày 13/01/2017 (hiệu lực 24/02/2017): 62 biểu mẫu của Tòa án trong tố tụng hành chính. Đã đối chiếu trên thuvienphapluat.vn ngày 08/12/2026; không có địa chỉ tải công khai trong nguồn đã mở. Công văn 235/TANDTC-PC ngày 31/12/2021: 6 mẫu quyết định công nhận hoặc không công nhận hòa giải thành, đối thoại thành (01-QĐHG đến 04-QĐHG; 01-QĐĐT, 02-QĐĐT). Mẫu hành chính theo Quyết định 195 chưa có tệp.",
+      "Resolution 02/2017/NQ-HDTP of 13/01/2017 (in force 24/02/2017): 62 court forms in administrative procedure. Checked on thuvienphapluat.vn on 08/12/2026; the opened source has no public download address. Official letter 235/TANDTC-PC of 31/12/2021: 6 forms on recognition or non-recognition of a successful mediation or dialogue (01-QDHG to 04-QDHG; 01-QDDT, 02-QDDT). Administrative forms under Decision 195 have no file."
+    )) + '</p><p class="muted"><a href="https://luatvietnam.vn/tu-phap/cong-van-235-tandtc-pc-toa-an-nhan-dan-toi-cao-215485-d6.html" target="_blank" rel="noopener">CV 235/TANDTC-PC</a></p>';
+  }
+  function paintBilingual() { renderHanHc(); renderCourtForms(); }
+  function whenI18n(fn) {
+    if (window.KNKS_I18N && KNKS_I18N.isEn) { fn(); return; }
+    var n = 0;
+    var t = setInterval(function () {
+      n += 1;
+      if ((window.KNKS_I18N && KNKS_I18N.isEn) || n > 40) { clearInterval(t); fn(); }
+    }, 50);
+  }
   renderPp(); renderBieu(); renderTracks(); renderOpts(); renderOut(); renderMatrix();
+  whenI18n(paintBilingual);
+  window.addEventListener("knks-lang", paintBilingual);
+  if (window.KNKS_I18N && KNKS_I18N.onChange) KNKS_I18N.onChange(paintBilingual);
 })();
 </script>
 <!-- KNKS: Trợ lý ảo Kiểm sát văn bản tư pháp + Soạn QĐ phân công KSV (module dùng chung, lĩnh vực ands) -->

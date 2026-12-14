@@ -114,7 +114,7 @@ html[data-theme="dark"] .vb-stat b { color:#93c5fd; }
 .vb-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
 .vb-card-t { font-size:13.5px; font-weight:700; color:#1A1F36; }
 .vb-card-m { font-size:11px; color:#8899BB; margin-top:4px; }
-.vb-card-x { font-size:12px; color:#64748b; margin-top:8px; line-height:1.55; }
+.vb-card-x { font-size:12px; color:#64748b; margin-top:8px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .vb-pills { display:flex; flex-wrap:wrap; gap:6px; }
 .vb-card-top .vb-pills { flex-shrink:0; justify-content:flex-end; }
 .vb-pill { font-size:10px; font-weight:800; padding:2px 9px; border-radius:10px; text-transform:uppercase; white-space:nowrap; }
@@ -264,6 +264,7 @@ var VanBanPl = (() => {
     isBookmarked: () => isBookmarked,
     itemColor: () => itemColor,
     itemExcerpt: () => itemExcerpt,
+    itemRaw: () => itemRaw,
     itemHaystack: () => itemHaystack,
     itemMeta: () => itemMeta,
     itemTitle: () => itemTitle,
@@ -290,7 +291,7 @@ var VanBanPl = (() => {
       hieu: "C\xF2n hi\u1EC7u l\u1EF1c",
       loai: "B\u1ED9 lu\u1EADt",
       linhVuc: [1],
-      tomTat: "Quy \u0111\u1ECBnh t\u1ED9i ph\u1EA1m v\xE0 h\xECnh ph\u1EA1t. \u0110\xE3 \u0111\u01B0\u1EE3c s\u1EEDa \u0111\u1ED5i, b\u1ED5 sung b\u1EDFi Lu\u1EADt 12/2017/QH14, Lu\u1EADt 59/2024/QH15 v\xE0 Lu\u1EADt 86/2025/QH15 (b\u1ECF t\u1EED h\xECnh v\u1EDBi 08 t\u1ED9i danh, hi\u1EC7u l\u1EF1c 01/7/2025).",
+      tomTat: "Quy \u0111\u1ECBnh t\u1ED9i ph\u1EA1m v\xE0 h\xECnh ph\u1EA1t. \u0110\xE3 \u0111\u01B0\u1EE3c s\u1EEDa \u0111\u1ED5i, b\u1ED5 sung b\u1EDFi Lu\u1EADt 12/2017/QH14, Lu\u1EADt 59/2024/QH15 v\xE0 Lu\u1EADt 86/2025/QH15 (b\u1ECF t\u1EED h\xECnh v\u1EDBi 08 t\u1ED9i danh, hi\u1EC7u l\u1EF1c 01/7/2025). \u0110ang \xE1p d\u1EE5ng \u0111\u1EBFn h\u1EBFt 28/02/2027. H\u1EBFt hi\u1EC7u l\u1EF1c t\u1EEB 01/3/2027, thay b\u1EB1ng B\u1ED9 lu\u1EADt H\xECnh s\u1EF1 s\u1ED1 36/2026/QH16.",
       link: "https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Bo-luat-hinh-su-2015-296661.aspx",
       tags: ["h\xECnh s\u1EF1", "t\u1ED9i ph\u1EA1m", "h\xECnh ph\u1EA1t", "BLHS"]
     },
@@ -318,7 +319,7 @@ var VanBanPl = (() => {
       hieu: "C\xF2n hi\u1EC7u l\u1EF1c",
       loai: "B\u1ED9 lu\u1EADt",
       linhVuc: [16, 1],
-      tomTat: "Tr\xECnh t\u1EF1, th\u1EE7 t\u1EE5c ti\u1EBFp nh\u1EADn ngu\u1ED3n tin v\u1EC1 t\u1ED9i ph\u1EA1m, kh\u1EDFi t\u1ED1, \u0111i\u1EC1u tra, truy t\u1ED1, x\xE9t x\u1EED v\xE0 thi h\xE0nh \xE1n h\xECnh s\u1EF1. S\u1EEDa \u0111\u1ED5i b\u1EDFi Lu\u1EADt 02/2021/QH15, Lu\u1EADt 34/2024/QH15, Lu\u1EADt 59/2024/QH15, Lu\u1EADt 99/2025/QH15. S\u1ED1 hi\u1EC7u \u0111\xFAng l\xE0 101/2015/QH13 (kh\xF4ng ph\u1EA3i 92/2015).",
+      tomTat: "Tr\xECnh t\u1EF1, th\u1EE7 t\u1EE5c ti\u1EBFp nh\u1EADn ngu\u1ED3n tin v\u1EC1 t\u1ED9i ph\u1EA1m, kh\u1EDFi t\u1ED1, \u0111i\u1EC1u tra, truy t\u1ED1, x\xE9t x\u1EED v\xE0 thi h\xE0nh \xE1n h\xECnh s\u1EF1. S\u1EEDa \u0111\u1ED5i b\u1EDFi Lu\u1EADt 02/2021/QH15, Lu\u1EADt 34/2024/QH15, Lu\u1EADt 59/2024/QH15, Lu\u1EADt 99/2025/QH15. S\u1ED1 hi\u1EC7u \u0111\xFAng l\xE0 101/2015/QH13 (kh\xF4ng ph\u1EA3i 92/2015). \u0110ang \xE1p d\u1EE5ng \u0111\u1EBFn h\u1EBFt 28/02/2027. H\u1EBFt hi\u1EC7u l\u1EF1c t\u1EEB 01/3/2027, thay b\u1EB1ng B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng h\xECnh s\u1EF1 s\u1ED1 50/2026/QH16. \u0110i\u1EC1u 112\u2013117 c\u1EE7a b\u1ED9 lu\u1EADt 2026 c\xF3 hi\u1EC7u l\u1EF1c t\u1EEB 03/12/2026. Ngh\u1ECB quy\u1EBFt 164/2024/QH15 h\u1EBFt hi\u1EC7u l\u1EF1c t\u1EEB 03/12/2026.",
       link: "https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Bo-luat-to-tung-hinh-su-2015-296884.aspx",
       tags: ["t\u1ED1 t\u1EE5ng h\xECnh s\u1EF1", "\u0111i\u1EC1u tra", "truy t\u1ED1", "x\xE9t x\u1EED", "BLTTHS"]
     },
@@ -1588,20 +1589,7 @@ var VanBanPl = (() => {
       link: "https://vbpl.moj.gov.vn/van-ban/chi-tiet/166581",
       tags: ["lu\u1EADt", "c\u1ED5ng vbpl"]
     },
-    {
-      id: "vbpl-101-2015-QH13",
-      soHieu: "101/2015/QH13",
-      tenVanBan: "B\u1ED9 lu\u1EADt T\u1ED1 t\u1EE5ng h\xECnh s\u1EF1 s\u1ED1 101/2015/QH13",
-      coQuan: "Qu\u1ED1c h\u1ED9i",
-      ngayBanHanh: "27/11/2015",
-      ngayHieuLuc: "01/01/2018",
-      hieu: "C\xF2n hi\u1EC7u l\u1EF1c",
-      loai: "B\u1ED9 lu\u1EADt",
-      tomTat: "C\u1ED5ng vbpl (ch\u1EC9 m\u1EE5c 14/4/2026) ghi h\u1EBFt hi\u1EC7u l\u1EF1c m\u1ED9t ph\u1EA7n \u2014 v\u0103n b\u1EA3n g\u1ED1c c\xF2n d\xF9ng, \u0111\xE3 \u0111\u01B0\u1EE3c s\u1EEDa \u0111\u1ED5i, b\u1ED5 sung. Ng\xE0y hi\u1EC7u l\u1EF1c g\u1ED1c 01/01/2018. \u0110\u1ED1i chi\u1EBFu v\u0103n b\u1EA3n s\u1EEDa \u0111\u1ED5i v\xE0 v\u0103n b\u1EA3n g\u1ED1c.",
-      link: "https://vbpl.moj.gov.vn/van-ban/chi-tiet/96172",
-      tags: ["lu\u1EADt", "c\u1ED5ng vbpl"]
-    },
-    {
+        {
       id: "vbpl-62-2020-QH14",
       soHieu: "62/2020/QH14",
       tenVanBan: "Lu\u1EADt s\u1EEDa \u0111\u1ED5i, b\u1ED5 sung m\u1ED9t s\u1ED1 \u0111i\u1EC1u c\u1EE7a Lu\u1EADt X\xE2y d\u1EF1ng s\u1ED1 62/2020/QH14",
@@ -5241,6 +5229,139 @@ var VanBanPl = (() => {
 
   // src/lib/van-ban-pl/vb-bo-sung.ts
   var VB_BO_SUNG = [
+    {
+      id: "vb-blhs-2026",
+      soHieu: "36/2026/QH16",
+      tenVanBan: "Bộ luật Hình sự số 36/2026/QH16",
+      coQuan: "Quốc hội",
+      mang: "Hình sự",
+      ngayBanHanh: "20/11/2026",
+      ngayHieuLuc: "01/03/2027",
+      hieu: "Đã thông qua, chưa có hiệu lực",
+      loai: "Bộ luật",
+      tomTat: "Bộ luật mới, không phải luật sửa đổi. Thông qua 20/11/2026. Hiệu lực 01/3/2027. Thay Bộ luật Hình sự 100/2015/QH13. Nghị quyết 54/2026/QH16 (người ký Trần Thanh Mẫn) có hiệu lực 03/12/2026. Chưa có toàn văn trên Công báo.",
+      link: "https://vanban.chinhphu.vn/?docid=220518&pageid=27160",
+      tags: ["hình sự", "BLHS 2026"]
+    },
+    {
+      id: "vb-bltths-2026",
+      soHieu: "50/2026/QH16",
+      tenVanBan: "Bộ luật Tố tụng hình sự số 50/2026/QH16",
+      coQuan: "Quốc hội",
+      mang: "Hình sự",
+      ngayBanHanh: "21/11/2026",
+      ngayHieuLuc: "01/03/2027",
+      hieu: "Đã thông qua, chưa có hiệu lực",
+      loai: "Bộ luật",
+      tomTat: "Bộ luật mới, không phải luật sửa đổi. Thông qua 21/11/2026. Hiệu lực 01/3/2027 theo Điều 526, trừ Điều 134 (01/01/2028) và điểm đ khoản 3 Điều 111 cùng các điều 112–117 (03/12/2026). Nghị quyết 164/2024/QH15 hết hiệu lực 03/12/2026. Chưa có toàn văn trên Công báo.",
+      link: "https://xaydungchinhsach.chinhphu.vn/quoc-hoi-quyet-nghi-hieu-luc-thi-hanh-cua-bo-luat-to-tung-hinh-su-so-50-2026-qh16-11926120311135614.htm",
+      tags: ["hình sự", "BLTTHS 2026"]
+    },
+    {
+      id: "vb-nq-54-2026",
+      soHieu: "54/2026/QH16",
+      tenVanBan: "Nghị quyết 54/2026/QH16 về việc thi hành Bộ luật Hình sự số 36/2026/QH16",
+      coQuan: "Quốc hội",
+      mang: "Hình sự",
+      ngayBanHanh: "20/11/2026",
+      ngayHieuLuc: "03/12/2026",
+      hieu: "Còn hiệu lực",
+      loai: "Nghị quyết",
+      tomTat: "Người ký Trần Thanh Mẫn. Nghị quyết thi hành Bộ luật Hình sự số 36/2026/QH16.",
+      link: "https://vanban.chinhphu.vn/?docid=220518&pageid=27160",
+      tags: ["hình sự", "nghị quyết"]
+    },
+    {
+      id: "vb-nq-60-2026",
+      soHieu: "60/2026/QH16",
+      tenVanBan: "Nghị quyết 60/2026/QH16 về việc thi hành Bộ luật Tố tụng hình sự số 50/2026/QH16",
+      coQuan: "Quốc hội",
+      mang: "Hình sự",
+      hieu: "Còn hiệu lực",
+      loai: "Nghị quyết",
+      tomTat: "Hiệu lực 03/12/2026. Không ghi ngày ban hành vì trang thuộc tính chính thức chưa thấy ngày.",
+      link: "https://xaydungchinhsach.chinhphu.vn/quoc-hoi-quyet-nghi-hieu-luc-thi-hanh-cua-bo-luat-to-tung-hinh-su-so-50-2026-qh16-11926120311135614.htm",
+      tags: ["hình sự", "nghị quyết"]
+    },
+    {
+      id: "vb-nq-61-2026",
+      soHieu: "61/2026/QH16",
+      tenVanBan: "Nghị quyết 61/2026/QH16 thí điểm thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội",
+      coQuan: "Quốc hội",
+      mang: "Hình sự",
+      ngayBanHanh: "21/11/2026",
+      ngayHieuLuc: "01/03/2027",
+      hieu: "Đã thông qua, chưa có hiệu lực",
+      loai: "Nghị quyết",
+      tomTat: "Chỉ ghi tên, ngày và hiệu lực. Chưa đối chiếu toàn văn nên không ghi phạm vi tội danh hay thời hạn thí điểm.",
+      link: "https://vanban.chinhphu.vn/?docid=220460&pageid=27160",
+      tags: ["hình sự", "nghị quyết"]
+    },
+    {
+      id: "vb-ttlt-13-2026",
+      soHieu: "13/2026/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP",
+      tenVanBan: "Thông tư liên tịch 13/2026 phối hợp thống kê giám định tư pháp trong tố tụng hình sự",
+      coQuan: "VKSNDTC – TANDTC – BCA – BQP – BTP",
+      mang: "Hình sự",
+      ngayBanHanh: "26/08/2026",
+      hieu: "Đã ban hành",
+      loai: "Thông tư liên tịch",
+      tomTat: "Phối hợp thực hiện thống kê giám định tư pháp trong tố tụng hình sự. Không ghi ngày hiệu lực vì trang vanban.chinhphu.vn không ghi.",
+      link: "https://vanban.chinhphu.vn/?docid=219287&pageid=27160",
+      tags: ["hình sự", "thống kê"]
+    },
+    {
+      id: "vb-ttlt-11-2025",
+      soHieu: "11/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP-BTC-BCT-BXD-BNN&MT-KTNN-TTCP",
+      tenVanBan: "Thông tư liên tịch 11/2025 hướng dẫn xác định lãng phí trong khởi tố, điều tra, truy tố, xét xử",
+      coQuan: "11 cơ quan",
+      mang: "Hình sự",
+      ngayBanHanh: "10/12/2025",
+      hieu: "Đã ban hành",
+      loai: "Thông tư liên tịch",
+      tomTat: "Hướng dẫn xác định lãng phí để áp dụng trong khởi tố, điều tra, truy tố, xét xử các tội phạm liên quan đến lãng phí. Không ghi ngày hiệu lực vì trang đã mở không hiển thị.",
+      link: "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-11-2025-ttlt-vksndtc-tandtc-bca-bqp-btp-btc-bct-bxd-bnnmt-ktnn-ttcp-467721.htm",
+      tags: ["hình sự", "lãng phí"]
+    },
+    {
+      id: "vb-ttlt-01-2026-bca",
+      soHieu: "01/2026/TTLT-BCA-VKSNDTC-TANDTC",
+      tenVanBan: "Thông tư liên tịch 01/2026/TTLT-BCA-VKSNDTC-TANDTC",
+      coQuan: "BCA – VKSNDTC – TANDTC",
+      mang: "Hình sự",
+      ngayBanHanh: "09/03/2026",
+      ngayHieuLuc: "23/04/2026",
+      hieu: "Còn hiệu lực",
+      loai: "Thông tư liên tịch",
+      tomTat: "Quy định chi tiết Điều 114 Luật Tư pháp người chưa thành niên (khiếu nại, tố cáo trong thi hành biện pháp giáo dục tại trường giáo dưỡng). Khác 01/2026/TTLT-VKSNDTC-BCA-BQP.",
+      link: "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/bo-cong-an-c26/trang-8.htm",
+      tags: ["người chưa thành niên"]
+    },
+    {
+      id: "vb-qd-09-2026",
+      soHieu: "09/QĐ-VKSTC",
+      tenVanBan: "Quy chế thực hành quyền công tố, kiểm sát xét xử vụ án hình sự",
+      coQuan: "VKSNDTC",
+      mang: "Hình sự",
+      hieu: "Đã ban hành",
+      loai: "Quyết định",
+      tomTat: "Thay Quyết định 505/QĐ-VKSTC. Không ghi ngày ký và ngày hiệu lực vì chưa xác minh trên nguồn chính thức.",
+      tags: ["hình sự", "quy chế"]
+    },
+    {
+      id: "vb-qd-11-2026",
+      soHieu: "11/QĐ-VKSTC",
+      tenVanBan: "Quy chế kiểm sát việc giải quyết các vụ án hành chính",
+      coQuan: "VKSNDTC",
+      mang: "Tố tụng hành chính",
+      ngayBanHanh: "30/06/2026",
+      hieu: "Còn hiệu lực",
+      loai: "Quyết định",
+      tomTat: "Ban hành 30/6/2026, hiệu lực từ ngày ký. Thay Quy chế 282/QĐ-VKSTC ngày 01/8/2017. Toàn văn chưa công bố. Bài VKSND tỉnh Đắk Lắk nêu Điều 9, 15, 16, 18 và 22.",
+      link: "https://vksdaklak.gov.vn/mot-so-diem-moi-cua-quy-che-kiem-sat-viec-giai-quyet-cac-vu-an-hanh-chinh-4574.html",
+      tags: ["hành chính", "quy chế"]
+    },
+        
     {
       id: "vb-luat-105",
       soHieu: "105/2025/QH15",
@@ -9661,10 +9782,10 @@ var VanBanPl = (() => {
       "coQuan": "Qu\u1ed1c h\u1ed9i",
       "ngayBanHanh": "28/11/2024",
       "ngayHieuLuc": "01/01/2025",
-      "hieu": "C\u00f2n hi\u1ec7u l\u1ef1c",
+      "hieu": "H\u1ebft hi\u1ec7u l\u1ef1c",
       "loai": "Ngh\u1ecb quy\u1ebft",
       "mang": "H\u00ecnh s\u1ef1",
-      "tomTat": "Th\u00ed \u0111i\u1ec3m 03 n\u0103m t\u1eeb 01/01/2025, ch\u1ec9 \u00e1p d\u1ee5ng cho v\u1ee5 vi\u1ec7c, v\u1ee5 \u00e1n thu\u1ed9c di\u1ec7n Ban Ch\u1ec9 \u0111\u1ea1o Trung \u01b0\u01a1ng v\u1ec1 ph\u00f2ng, ch\u1ed1ng tham nh\u0169ng, l\u00e3ng ph\u00ed, ti\u00eau c\u1ef1c theo d\u00f5i, ch\u1ec9 \u0111\u1ea1o.",
+      "tomTat": "H\u1ebft hi\u1ec7u l\u1ef1c t\u1eeb 03/12/2026 theo \u0110i\u1ec1u 526 B\u1ed9 lu\u1eadt T\u1ed1 t\u1ee5ng h\u00ecnh s\u1ef1 s\u1ed1 50/2026/QH16 v\u00e0 Ngh\u1ecb quy\u1ebft 60/2026/QH16. C\u0103n c\u1ee9 hi\u1ec7n h\u00e0nh l\u00e0 \u0111i\u1ec3m \u0111 kho\u1ea3n 3 \u0110i\u1ec1u 111 v\u00e0 c\u00e1c \u0111i\u1ec1u 112\u2013117 B\u1ed9 lu\u1eadt T\u1ed1 t\u1ee5ng h\u00ecnh s\u1ef1 2026. Ch\u01b0a c\u00f3 to\u00e0n v\u0103n c\u00e1c \u0111i\u1ec1u n\u00e0y. N\u1ed9i dung c\u0169: th\u00ed \u0111i\u1ec3m 03 n\u0103m t\u1eeb 01/01/2025, ch\u1ec9 \u00e1p d\u1ee5ng cho v\u1ee5 vi\u1ec7c, v\u1ee5 \u00e1n thu\u1ed9c di\u1ec7n Ban Ch\u1ec9 \u0111\u1ea1o Trung \u01b0\u01a1ng v\u1ec1 ph\u00f2ng, ch\u1ed1ng tham nh\u0169ng, l\u00e3ng ph\u00ed, ti\u00eau c\u1ef1c theo d\u00f5i, ch\u1ec9 \u0111\u1ea1o.",
       "link": "https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-164-2024-qh15-43361.htm",
       "tags": [
         "H\u00ecnh s\u1ef1",
@@ -9930,7 +10051,7 @@ var VanBanPl = (() => {
       "hieu": "C\u00f2n hi\u1ec7u l\u1ef1c",
       "loai": "Th\u00f4ng t\u01b0",
       "mang": "D\u00e2n s\u1ef1",
-      "tomTat": "Chuy\u1ec3n h\u1ed3 s\u01a1 \u0111\u1ec3 Vi\u1ec7n ki\u1ec3m s\u00e1t tham gia phi\u00ean t\u00f2a, phi\u00ean h\u1ecdp; g\u1eedi, nh\u1eadn t\u00e0i li\u1ec7u, v\u0103n b\u1ea3n t\u1ed1 t\u1ee5ng; th\u1ef1c hi\u1ec7n quy\u1ec1n ki\u1ebfn ngh\u1ecb, kh\u00e1ng ngh\u1ecb.",
+      "tomTat": "Chuyển hồ sơ để Viện kiểm sát tham gia phiên tòa, phiên họp; gửi, nhận tài liệu, văn bản tố tụng; thực hiện quyền kiến nghị, kháng nghị. Thay TTLT 02/2016. Điều 38 ghi hiệu lực 01/5/2026 (trang viện ghi 10/03/2026; toàn văn Điều 38 ghi 01/5/2026). Người ký Nguyễn Văn Tiến, Nguyễn Đức Thái.",
       "link": "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-07-2026-ttlt-vksndtc-tandtc-469106.htm",
       "tags": [
         "D\u00e2n s\u1ef1",
@@ -9948,7 +10069,7 @@ var VanBanPl = (() => {
       "hieu": "C\u00f2n hi\u1ec7u l\u1ef1c",
       "loai": "Th\u00f4ng t\u01b0",
       "mang": "T\u1ed1 t\u1ee5ng h\u00e0nh ch\u00ednh",
-      "tomTat": "Ph\u1ed1i h\u1ee3p chuy\u1ec3n h\u1ed3 s\u01a1, t\u00e0i li\u1ec7u, v\u0103n b\u1ea3n t\u1ed1 t\u1ee5ng v\u00e0 vi\u1ec7c Vi\u1ec7n ki\u1ec3m s\u00e1t tham gia phi\u00ean t\u00f2a, phi\u00ean h\u1ecdp, kh\u00e1ng ngh\u1ecb trong v\u1ee5 \u00e1n h\u00e0nh ch\u00ednh.",
+      "tomTat": "Phối hợp chuyển hồ sơ, tài liệu, văn bản tố tụng và việc Viện kiểm sát tham gia phiên tòa, phiên họp, kháng nghị trong vụ án hành chính. Thay TTLT 03/2016. Điều 34 ghi hiệu lực 01/5/2026. Khác 08/2026/TTLT-BCA-BQP-TANDTC-VKSNDTC về tha tù trước thời hạn.",
       "link": "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-08-2026-ttlt-vksndtc-tandtc-469107.htm",
       "tags": [
         "T\u1ed1 t\u1ee5ng h\u00e0nh ch\u00ednh",
@@ -10979,10 +11100,15 @@ var VanBanPl = (() => {
     };
     return hits.map((item, i) => ({ item, i, r: rank(item) })).sort((a, b) => b.r - a.r || a.i - b.i).map((x) => x.item);
   }
+  function itemRaw(item) {
+    return item.tomTat || item.moTa || item.tomTatVuViec || item.noiDungViPham || item.nguyenTacApDung || item.noiDung || "";
+  }
   function itemExcerpt(item, max = 140) {
-    const raw = item.tomTat || item.moTa || item.tomTatVuViec || item.noiDungViPham || item.nguyenTacApDung || item.noiDung || "";
-    if (raw.length <= max) return raw;
-    return raw.slice(0, max).trimEnd() + "\u2026";
+    let text = itemRaw(item);
+    const i18n = window.KNKS_I18N;
+    if (i18n && i18n.isEn && i18n.isEn() && i18n.translate) text = i18n.translate(text);
+    if (text.length <= max) return text;
+    return text.slice(0, max).trimEnd() + "\u2026";
   }
   function itemMeta(item) {
     return [
@@ -11336,7 +11462,7 @@ var VanBanPl = (() => {
       .map(function (item, idx) {
         var c = V.itemColor(item, itemType(item));
         var title = V.itemTitle(item);
-        var excerpt = V.itemExcerpt(item, 115);
+        var excerpt = V.itemRaw(item);
         var metas = V.itemMeta(item);
         return (
           '<button type="button" class="vb-card" data-idx="' +
@@ -11798,7 +11924,7 @@ var VanBanPl = (() => {
             body += '<div style="margin-top:8px"><b>' + esc(V.itemTitle(item)) + "</b>";
             if (so) body += "<div>" + esc(so) + "</div>";
             var ex = V.itemExcerpt(item, 220);
-            if (ex) body += "<div>" + esc(ex) + "</div>";
+            if (ex) body += '<div data-no-i18n="1">' + esc(ex) + "</div>";
             body += '<button type="button" class="vb-open" data-open-key="' + esc(V.getItemKey(item, h.type)) + '">' + esc("Mở bản ghi") + "</button></div>";
           });
           body += '<div style="margin-top:8px">' + esc("Công cụ hỗ trợ — đối chiếu văn bản gốc trước khi kiến nghị, kháng nghị.") + "</div>";

@@ -2,7 +2,7 @@
   "meta": {
     "tenDanhMuc": "Danh mục văn bản căn cứ của phần mềm Kỹ năng Kiểm sát",
     "repo": "hethong-quanly/kynangkiemsat",
-    "ngayDoiChieu": "2026-11-23",
+    "ngayDoiChieu": "2026-12-09",
     "muiGio": "Asia/Saigon (UTC+7)",
     "phamVi": "Văn bản được trích dẫn/căn cứ trong công cụ kỹ năng, trang chủ, TASK.md và kho Tool/CoSoVanBanPhapLuat (không liệt kê hết ~385 luật chỉ mục cổng vbpl).",
     "csdlNoiBo": {
@@ -28,31 +28,32 @@
     "xacMinh2026-11-23": "Đối chiếu từng mục với vanban.chinhphu.vn, congbao.chinhphu.vn, thuvienphapluat.vn. Trường xacMinh.ketQua: dung | sua | nguon_nganh (chỉ có nguồn báo/tạp chí ngành KSND) | nguon_phu (chỉ nguồn phụ) | chua_xac_minh | chua_co_so_hieu."
   },
   "thongKe": {
-    "tongSoMuc": 72,
+    "tongSoMuc": 90,
     "theoMucDo": {
-      "ke_hoach_2027": 9,
-      "theo_doi": 42,
+      "ke_hoach_2027": 12,
+      "theo_doi": 44,
       "sua_ngay": 3,
-      "da_cap_nhat": 15,
+      "da_cap_nhat": 28,
       "cap_nhat_csdl": 2,
       "dac_ta_loi_thoi": 1
     },
     "theoHieuLuc": {
       "con_hieu_luc_nhung_sap_thay_the": 3,
-      "con_hieu_luc": 44,
+      "con_hieu_luc": 58,
       "da_sua_doi": 10,
-      "het_hieu_luc": 8,
+      "het_hieu_luc": 9,
       "con_hieu_luc_nhung_sap_sua": 1,
       "con_hieu_luc_nhung_sap_ra_soat": 1,
-      "da_thong_qua_chua_co_so_hieu": 5
+      "da_thong_qua_chua_hieu_luc": 5,
+      "da_thong_qua_chua_co_so_hieu": 3
     },
     "theoXacMinh": {
-      "dung": 44,
-      "sua": 19,
-      "nguon_phu": 2,
-      "nguon_nganh": 1,
+      "dung": 57,
+      "sua": 21,
+      "nguon_phu": 5,
+      "nguon_nganh": 3,
       "chua_xac_minh": 1,
-      "chua_co_so_hieu": 5
+      "chua_co_so_hieu": 3
     }
   },
   "vanBan": [
@@ -72,7 +73,7 @@
         "99/2025/QH15",
         "11/2026/QH16 (một số điều, HL 01/3/2027)"
       ],
-      "thayTheBoi": "Bộ luật Tố tụng hình sự (sửa đổi) thông qua 21/11/2026, hiệu lực 01/3/2027 (số hiệu chính thức chưa thấy trên Công báo tại thời điểm rà)",
+      "thayTheBoi": "50/2026/QH16",
       "files": [
         "Data/TinhTuoiThoiHan.html",
         "Tool/KiemSatAnHs/index.html",
@@ -82,7 +83,7 @@
         "STRUCTURE.md"
       ],
       "mucDo": "ke_hoach_2027",
-      "ghiChu": "Tool tính hạn đang căn Điều 135, 117 BLTTHS 2015. Từ 01/3/2027 phải map lại số điều theo bộ luật mới (527 điều). CSDL nội bộ chưa ghi luật mới khóa XVI.",
+      "ghiChu": "Tool tính hạn đang căn Điều 135, 117 BLTTHS 2015. Từ 01/3/2027 phải map lại số điều theo bộ luật mới (527 điều). CSDL nội bộ chưa ghi luật mới khóa XVI. Đang áp dụng đến hết 28/02/2027. Hết hiệu lực từ 01/3/2027, thay bằng Bộ luật Tố tụng hình sự số 50/2026/QH16. Đối chiếu 09/12/2026.",
       "nguon": [
         "https://vanban.chinhphu.vn/?docid=214557&pageid=27160 (Luật 99/2025, HL 01/7/2025)",
         "https://baochinhphu.vn/bo-luat-to-tung-hinh-su-sua-doi-dot-pha-voi-to-tung-dien-tu-truc-tuyen-102261121130340761.htm (thông qua 21/11/2026, HL 01/3/2027)",
@@ -90,9 +91,10 @@
       ],
       "xacMinh": {
         "ketQua": "dung",
-        "ngay": "2026-11-23",
-        "ghiChu": "Đã xác minh ở đợt trước (nguồn trong mục nguon)."
-      }
+        "ngay": "2026-12-09",
+        "ghiChu": "Số hiệu bộ luật thay thế lấy từ Nghị quyết thi hành trên xaydungchinhsach.chinhphu.vn. Chưa có toàn văn bộ luật mới trên Công báo."
+      },
+      "hetHieuLuc": "2027-03-01"
     },
     {
       "id": "blhs-2015",
@@ -108,7 +110,7 @@
         "59/2024/QH15",
         "86/2025/QH15"
       ],
-      "thayTheBoi": "Bộ luật Hình sự (sửa đổi) thông qua 20/11/2026, hiệu lực 01/3/2027 (số hiệu chưa công bố trên Công báo lúc rà)",
+      "thayTheBoi": "36/2026/QH16",
       "files": [
         "Tool/KiemSatAnHs/index.html",
         "Tool/KiemSatThahs/index.html",
@@ -122,9 +124,10 @@
       ],
       "xacMinh": {
         "ketQua": "dung",
-        "ngay": "2026-11-23",
-        "ghiChu": "Đã xác minh ở đợt trước (nguồn trong mục nguon)."
-      }
+        "ngay": "2026-12-09",
+        "ghiChu": "Đang áp dụng đến hết 28/02/2027. Hết hiệu lực từ 01/3/2027, thay bằng Bộ luật Hình sự số 36/2026/QH16. Số hiệu lấy từ trích yếu NQ 54/2026/QH16 trên vanban.chinhphu.vn. Chưa có toàn văn bộ luật mới trên Công báo."
+      },
+      "hetHieuLuc": "2027-03-01"
     },
     {
       "id": "blds-2015",
@@ -1520,46 +1523,46 @@
     },
     {
       "id": "bltths-2026-moi",
-      "soHieu": "CHUA_CO_SO_HIEU",
-      "ten": "Bộ luật Tố tụng hình sự (sửa đổi) — thông qua 21/11/2026 (9 phần, 37 chương, 527 điều)",
+      "soHieu": "50/2026/QH16",
+      "ten": "Bộ luật Tố tụng hình sự số 50/2026/QH16 (bộ luật mới, không phải luật sửa đổi)",
       "loai": "Bộ luật",
       "coQuan": "Quốc hội khóa XVI",
       "ngayBanHanh": "2026-11-21",
       "ngayHieuLuc": "2027-03-01",
-      "hieuLuc": "da_thong_qua_chua_co_so_hieu",
+      "hieuLuc": "da_thong_qua_chua_hieu_luc",
       "thayTheCho": "101/2015/QH13",
       "files": [],
       "mucDo": "ke_hoach_2027",
-      "ghiChu": "Cùng ngày Quốc hội thông qua Nghị quyết thi hành BLTTHS (HL 03/12/2026) và Nghị quyết thí điểm thu hồi tài sản liên quan tội phạm không qua kết tội (HL 01/3/2027). Ảnh hưởnghầu hết mọi kỹ năng hình sự, tool tính hạn, mẫu TT 03/2026, trợ lý ảo.",
+      "ghiChu": "Thông qua 21/11/2026. Hiệu lực 01/3/2027 (Điều 526), trừ: Điều 134 có hiệu lực 01/01/2028; điểm đ khoản 3 Điều 111 và các điều 112–117 có hiệu lực 03/12/2026. NQ 164/2024/QH15 hết hiệu lực 03/12/2026. Chưa có toàn văn trên Công báo — không ánh xạ điều và không sửa máy tính thời hạn.",
       "nguon": [
-        "https://baochinhphu.vn/bo-luat-to-tung-hinh-su-sua-doi-dot-pha-voi-to-tung-dien-tu-truc-tuyen-102261121130340761.htm"
+        "https://xaydungchinhsach.chinhphu.vn/quoc-hoi-quyet-nghi-hieu-luc-thi-hanh-cua-bo-luat-to-tung-hinh-su-so-50-2026-qh16-11926120311135614.htm"
       ],
       "xacMinh": {
-        "ketQua": "chua_co_so_hieu",
-        "ngay": "2026-11-23",
-        "ghiChu": "Đã thông qua, chưa công bố số hiệu trên chinhphu.vn/TVPL tại ngày đối chiếu; chưa áp dụng."
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Số hiệu và hiệu lực theo trang Chính phủ đã mở. Ngày ban hành 21/11/2026 theo thuvienphapluat.vn; trang thuộc tính NQ 60 chưa ghi ngày ban hành nghị quyết thi hành."
       }
     },
     {
       "id": "blhs-2026-moi",
-      "soHieu": "CHUA_CO_SO_HIEU",
-      "ten": "Bộ luật Hình sự (sửa đổi) — thông qua 20/11/2026",
+      "soHieu": "36/2026/QH16",
+      "ten": "Bộ luật Hình sự số 36/2026/QH16 (bộ luật mới, không phải luật sửa đổi)",
       "loai": "Bộ luật",
       "coQuan": "Quốc hội khóa XVI",
       "ngayBanHanh": "2026-11-20",
       "ngayHieuLuc": "2027-03-01",
-      "hieuLuc": "da_thong_qua_chua_co_so_hieu",
+      "hieuLuc": "da_thong_qua_chua_hieu_luc",
       "thayTheCho": "100/2015/QH13",
       "files": [],
       "mucDo": "ke_hoach_2027",
-      "ghiChu": "Cần bổ sung vào CSDL ngay khi có số hiệu; lập bảng đối chiếu điều/tội danh trước 01/3/2027.",
+      "ghiChu": "Thông qua 20/11/2026. Hiệu lực 01/3/2027. NQ 54/2026/QH16 (người ký Trần Thanh Mẫn) có hiệu lực 03/12/2026. Chưa có toàn văn trên Công báo — không ánh xạ điều.",
       "nguon": [
-        "https://mps.gov.vn/chinh-sach-phap-luat/bai-viet/quoc-hoi-thong-qua-bo-luat-hinh-su-sua-doi-co-hieu-luc-thi-hanh-tu-ngay-01-3-2027-1795189759"
+        "https://vanban.chinhphu.vn/?docid=220518&pageid=27160"
       ],
       "xacMinh": {
-        "ketQua": "chua_co_so_hieu",
-        "ngay": "2026-11-23",
-        "ghiChu": "Đã thông qua, chưa công bố số hiệu trên chinhphu.vn/TVPL tại ngày đối chiếu; chưa áp dụng."
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Số hiệu lấy từ trích yếu NQ 54/2026/QH16 trên vanban.chinhphu.vn."
       }
     },
     {
@@ -1574,14 +1577,14 @@
       "thayTheCho": "99/2015/QH13",
       "files": [],
       "mucDo": "ke_hoach_2027",
-      "ghiChu": "Ảnh hưởng mô tả thẩm quyền CQĐT, quan hệ với VKS. Tin chính thức: từ 01/3/2027 không tổ chức CQĐT của VKSNDTC.",
+      "ghiChu": "Số hiệu chưa xác minh. Từ 01/3/2027 hệ thống Cơ quan điều tra chỉ còn Công an nhân dân và Quân đội nhân dân; không còn Cơ quan điều tra VKSNDTC; thẩm quyền chuyển sang Cơ quan An ninh điều tra Bộ Công an (mps.gov.vn).",
       "nguon": [
-        "https://baochinhphu.vn/quoc-hoi-thong-qua-2-luat-trong-linh-vuc-hinh-su-102261120175834233.htm"
+        "https://mps.gov.vn/chinh-sach-phap-luat/bai-viet/quoc-hoi-thong-qua-luat-to-chuc-co-quan-dieu-tra-hinh-su-sua-doi-1795192293"
       ],
       "xacMinh": {
         "ketQua": "chua_co_so_hieu",
-        "ngay": "2026-11-23",
-        "ghiChu": "Đã thông qua, chưa công bố số hiệu trên chinhphu.vn/TVPL tại ngày đối chiếu; chưa áp dụng."
+        "ngay": "2026-12-09",
+        "ghiChu": "Giữ CHUA_CO_SO_HIEU. Không còn CQĐT VKSNDTC từ 01/3/2027 theo mps.gov.vn."
       }
     },
     {
@@ -1765,6 +1768,396 @@
       "xacMinh": {
         "ketQua": "dung",
         "ngay": "2026-11-23"
+      }
+    },
+    {
+      "id": "qd-11-2026-hc",
+      "soHieu": "11/QĐ-VKSTC",
+      "ten": "Quy chế kiểm sát việc giải quyết các vụ án hành chính",
+      "loai": "Quyết định/Quy chế ngành",
+      "coQuan": "VKSNDTC",
+      "ngayBanHanh": "2026-06-30",
+      "hieuLuc": "con_hieu_luc",
+      "thayTheCho": "282/QĐ-VKSTC",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Hiệu lực từ ngày ký. Toàn văn chưa công bố. Bài VKSND tỉnh Đắk Lắk (cập nhật 14/7/2026) nêu Điều 9 (kiểm sát đối thoại), Điều 15 và 16 (thu thập chứng cứ, dẫn Điều 23 TTLT 08/2026/TTLT-VKSNDTC-TANDTC), Điều 18 (kiểm sát quyết định công nhận đối thoại thành), Điều 22 (nghiên cứu hồ sơ). Không trích điều khác.",
+      "nguon": [
+        "https://vksdaklak.gov.vn/mot-so-diem-moi-cua-quy-che-kiem-sat-viec-giai-quyet-cac-vu-an-hanh-chinh-4574.html"
+      ],
+      "xacMinh": {
+        "ketQua": "nguon_nganh",
+        "ngay": "2026-12-09",
+        "ghiChu": "Chưa có trên vksndtc.gov.vn, Công báo. Chỉ có bài của VKSND tỉnh Đắk Lắk."
+      }
+    },
+    {
+      "id": "qd-282-2017",
+      "soHieu": "282/QĐ-VKSTC",
+      "ten": "Quy chế kiểm sát vụ án hành chính (cũ)",
+      "loai": "Quyết định/Quy chế ngành",
+      "coQuan": "VKSNDTC",
+      "ngayBanHanh": "2017-08-01",
+      "hieuLuc": "het_hieu_luc",
+      "thayTheBoi": "11/QĐ-VKSTC",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Người ký Lê Minh Trí. Đã thay bằng QĐ 11/QĐ-VKSTC ngày 30/6/2026 theo bài VKSND tỉnh Đắk Lắk.",
+      "nguon": [
+        "https://vksdaklak.gov.vn/mot-so-diem-moi-cua-quy-che-kiem-sat-viec-giai-quyet-cac-vu-an-hanh-chinh-4574.html"
+      ],
+      "xacMinh": {
+        "ketQua": "nguon_nganh",
+        "ngay": "2026-12-09",
+        "ghiChu": "Trạng thái đã thay lấy từ bài VKSND tỉnh Đắk Lắk. Không mở được trang TVPL (curl 403)."
+      }
+    },
+    {
+      "id": "ttlt-07-2026-ds",
+      "soHieu": "07/2026/TTLT-VKSNDTC-TANDTC",
+      "ten": "Thông tư liên tịch phối hợp thi hành một số quy định của BLTTDS",
+      "loai": "Thông tư liên tịch",
+      "coQuan": "VKSNDTC – TANDTC",
+      "ngayBanHanh": "2026-03-10",
+      "ngayHieuLuc": "2026-05-01",
+      "hieuLuc": "con_hieu_luc",
+      "thayTheCho": "02/2016/TTLT-VKSNDTC-TANDTC",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Điều 38: hiệu lực 01/5/2026. Người ký Nguyễn Văn Tiến, Nguyễn Đức Thái. Áp dụng cho dân sự, kinh doanh thương mại, lao động. Trang vksndtc.gov.vn ghi ngày hiệu lực 10/03/2026; toàn văn Điều 38 ghi 01/5/2026.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-07-2026-ttlt-vksndtc-tandtc-469106.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo."
+      }
+    },
+    {
+      "id": "ttlt-08-2026-tthc",
+      "soHieu": "08/2026/TTLT-VKSNDTC-TANDTC",
+      "ten": "Thông tư liên tịch phối hợp thi hành một số quy định của Luật Tố tụng hành chính",
+      "loai": "Thông tư liên tịch",
+      "coQuan": "VKSNDTC – TANDTC",
+      "ngayBanHanh": "2026-03-10",
+      "ngayHieuLuc": "2026-05-01",
+      "hieuLuc": "con_hieu_luc",
+      "thayTheCho": "03/2016/TTLT-VKSNDTC-TANDTC",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Điều 34: hiệu lực 01/5/2026. Khác văn bản 08/2026/TTLT-BCA-BQP-TANDTC-VKSNDTC ngày 22/6/2026 về tha tù trước thời hạn.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-08-2026-ttlt-vksndtc-tandtc-469107.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo. Dùng đủ ký hiệu để khỏi nhầm TTLT tha tù."
+      }
+    },
+    {
+      "id": "nq-01-2026-hdtp",
+      "soHieu": "01/2026/NQ-HĐTP",
+      "ten": "Nghị quyết về thủ tục tố tụng, thủ tục hành chính tư pháp trên môi trường số",
+      "loai": "Nghị quyết",
+      "coQuan": "Hội đồng Thẩm phán TANDTC",
+      "ngayBanHanh": "2026-01-15",
+      "ngayHieuLuc": "2026-03-01",
+      "hieuLuc": "con_hieu_luc",
+      "thayTheCho": "04/2016/NQ-HĐTP",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Điều 32: hiệu lực 01/3/2026.",
+      "nguon": [
+        "https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2026/2/Ngh%E1%BB%8B-quy%E1%BA%BFt-01-2026-NQ-H%C4%90TP.pdf"
+      ],
+      "xacMinh": {
+        "ketQua": "nguon_phu",
+        "ngay": "2026-12-09",
+        "ghiChu": "PDF đã mở trên cdn.thuvienphapluat.vn. Chưa thấy trang Công báo trong báo cáo."
+      }
+    },
+    {
+      "id": "nq-02-2026-hdtp",
+      "soHieu": "02/2026/NQ-HĐTP",
+      "ten": "Nghị quyết hướng dẫn áp dụng một số quy định của Luật Phục hồi, phá sản",
+      "loai": "Nghị quyết",
+      "coQuan": "Hội đồng Thẩm phán TANDTC",
+      "ngayBanHanh": "2026-04-17",
+      "ngayHieuLuc": "2026-06-01",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Người ký Nguyễn Văn Quảng.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-02-2026-nq-hdtp-469676.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo."
+      }
+    },
+    {
+      "id": "vbhn-99-blttds",
+      "soHieu": "99/VBHN-VPQH",
+      "ten": "Văn bản hợp nhất Bộ luật Tố tụng dân sự",
+      "loai": "Văn bản hợp nhất",
+      "coQuan": "Văn phòng Quốc hội",
+      "ngayBanHanh": "2025-08-26",
+      "hieuLuc": "con_hieu_luc",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Hợp nhất BLTTDS đến Luật 85/2025. Chưa gồm Luật 142/2025. Điều 203 điểm b khoản 1: chuẩn bị xét xử vụ án kinh doanh thương mại, lao động là 02 tháng, gia hạn không quá 01 tháng.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-99-vbhn-vpqh-46013.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo. Trang quá thời gian chờ khi kiểm tra lại ngày 09/12; đã mở và tải PDF ngày 08/12."
+      }
+    },
+    {
+      "id": "vbhn-109-tthc",
+      "soHieu": "109/VBHN-VPQH",
+      "ten": "Văn bản hợp nhất Luật Tố tụng hành chính",
+      "loai": "Văn bản hợp nhất",
+      "coQuan": "Văn phòng Quốc hội",
+      "ngayBanHanh": "2025-08-27",
+      "hieuLuc": "con_hieu_luc",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Hợp nhất các sửa đổi bởi Luật 55/2019, Luật 34/2024 và Luật 85/2025. Luật gốc 93/2015/QH13.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-109-vbhn-vpqh-46039.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo."
+      }
+    },
+    {
+      "id": "vbhn-113-tm",
+      "soHieu": "113/VBHN-VPQH",
+      "ten": "Văn bản hợp nhất Luật Thương mại",
+      "loai": "Văn bản hợp nhất",
+      "coQuan": "Văn phòng Quốc hội",
+      "ngayBanHanh": "2025-09-11",
+      "hieuLuc": "con_hieu_luc",
+      "files": [
+        "Tool/KiemSatAnDs/index.html"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Công báo số 1293+1294 ngày 11/9/2025. Hợp nhất Luật Thương mại 36/2005/QH11 đến Luật 05/2017, Luật 44/2019, Luật 75/2025. Điều 319: thời hiệu khởi kiện tranh chấp thương mại 02 năm, trừ điểm e khoản 1 Điều 237.",
+      "nguon": [
+        "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46050/58677-1-20251293-1294113-vbhn-vpqh.pdf"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "PDF Công báo."
+      }
+    },
+    {
+      "id": "vbhn-125-blld",
+      "soHieu": "125/VBHN-VPQH",
+      "ten": "Văn bản hợp nhất Bộ luật Lao động",
+      "loai": "Văn bản hợp nhất",
+      "coQuan": "Văn phòng Quốc hội",
+      "ngayBanHanh": "2025-09-11",
+      "hieuLuc": "con_hieu_luc",
+      "files": [
+        "Data/cam-nang/ds-lao-dong.json"
+      ],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Công báo số 1309+1310 ngày 11/9/2025. BLLĐ 45/2019/QH14. VBHN chỉ ghi sửa đổi bởi Luật 71/2025. Điều 187 thẩm quyền; Điều 188 hòa giải bắt buộc trừ các trường hợp tại điều này; Điều 190 thời hiệu 06 tháng, 09 tháng, 01 năm.",
+      "nguon": [
+        "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "PDF Công báo. Không ghi điều Luật 113/2025 và 124/2025 sửa vì chưa mở được văn bản."
+      }
+    },
+    {
+      "id": "luat-27-2026",
+      "soHieu": "27/2026/QH16",
+      "ten": "Luật sửa đổi Luật Thương mại, Luật Cạnh tranh, Luật Quản lý ngoại thương và Luật Bảo vệ quyền lợi người tiêu dùng",
+      "loai": "Luật",
+      "coQuan": "Quốc hội",
+      "ngayBanHanh": "2026-11-13",
+      "ngayHieuLuc": "2027-07-01",
+      "hieuLuc": "da_thong_qua_chua_hieu_luc",
+      "files": [],
+      "mucDo": "ke_hoach_2027",
+      "ghiChu": "Đã thông qua, chưa có hiệu lực. Hiệu lực 01/7/2027, trừ nội dung có thời điểm riêng. Chưa có bản Công báo. Không ghi chi tiết bỏ trần phạt vì nguồn phụ chưa đối chiếu Công báo.",
+      "nguon": [
+        "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-sua-doi-luat-thuong-mai-luat-canh-tranh-luat-quan-ly-ngoai-thuong-va-luat-bao-ve-quyen-loi-nguoi-tieu-dung-186-116474-article.html"
+      ],
+      "xacMinh": {
+        "ketQua": "nguon_phu",
+        "ngay": "2026-12-09",
+        "ghiChu": "Nguồn phụ luatvietnam.vn. Chưa có Công báo."
+      }
+    },
+    {
+      "id": "luat-52-2026",
+      "soHieu": "52/2026/QH16",
+      "ten": "Luật sửa đổi Bộ luật Lao động và một số luật khác",
+      "loai": "Luật",
+      "coQuan": "Quốc hội",
+      "ngayBanHanh": "2026-11-21",
+      "ngayHieuLuc": "2027-03-01",
+      "hieuLuc": "da_thong_qua_chua_hieu_luc",
+      "files": [
+        "Data/cam-nang/ds-lao-dong.json"
+      ],
+      "mucDo": "ke_hoach_2027",
+      "ghiChu": "Đã thông qua, chưa có hiệu lực. Hiệu lực 01/3/2027. Không sửa Điều 187–190 BLLĐ. Chưa có bản Công báo.",
+      "nguon": [
+        "https://luatvietnam.vn/lao-dong/luat-so-52-2026-qh16-sua-doi-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-chu-thap-do-luat-viec-lam-459088-d1.html"
+      ],
+      "xacMinh": {
+        "ketQua": "nguon_phu",
+        "ngay": "2026-12-09",
+        "ghiChu": "Nguồn phụ luatvietnam.vn. Chưa có Công báo."
+      }
+    },
+    {
+      "id": "nq-54-2026",
+      "soHieu": "54/2026/QH16",
+      "ten": "Nghị quyết về việc thi hành Bộ luật Hình sự số 36/2026/QH16",
+      "loai": "Nghị quyết",
+      "coQuan": "Quốc hội",
+      "ngayBanHanh": "2026-11-20",
+      "ngayHieuLuc": "2026-12-03",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Người ký Trần Thanh Mẫn.",
+      "nguon": [
+        "https://vanban.chinhphu.vn/?docid=220518&pageid=27160"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "vanban.chinhphu.vn."
+      }
+    },
+    {
+      "id": "nq-60-2026",
+      "soHieu": "60/2026/QH16",
+      "ten": "Nghị quyết về việc thi hành Bộ luật Tố tụng hình sự số 50/2026/QH16",
+      "loai": "Nghị quyết",
+      "coQuan": "Quốc hội",
+      "ngayHieuLuc": "2026-12-03",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Không ghi ngày ban hành: trang thuộc tính chính thức chưa thấy ngày. Hiệu lực 03/12/2026 theo xaydungchinhsach.chinhphu.vn.",
+      "nguon": [
+        "https://xaydungchinhsach.chinhphu.vn/quoc-hoi-quyet-nghi-hieu-luc-thi-hanh-cua-bo-luat-to-tung-hinh-su-so-50-2026-qh16-11926120311135614.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Thiếu ngày ban hành trên trang thuộc tính. Không điền 21/11/2026."
+      }
+    },
+    {
+      "id": "nq-61-2026",
+      "soHieu": "61/2026/QH16",
+      "ten": "Nghị quyết thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội",
+      "loai": "Nghị quyết",
+      "coQuan": "Quốc hội",
+      "ngayBanHanh": "2026-11-21",
+      "ngayHieuLuc": "2027-03-01",
+      "hieuLuc": "da_thong_qua_chua_hieu_luc",
+      "files": [],
+      "mucDo": "ke_hoach_2027",
+      "ghiChu": "Chỉ ghi tên và hiệu lực. Không chép phạm vi tội danh hay thời hạn thí điểm vì chưa đối chiếu toàn văn.",
+      "nguon": [
+        "https://vanban.chinhphu.vn/?docid=220460&pageid=27160"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "vanban.chinhphu.vn cho số hiệu, ngày, hiệu lực. Nội dung chi tiết chưa đối chiếu toàn văn."
+      }
+    },
+    {
+      "id": "ttlt-13-2026",
+      "soHieu": "13/2026/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP",
+      "ten": "Thông tư liên tịch phối hợp thực hiện thống kê giám định tư pháp trong tố tụng hình sự",
+      "loai": "Thông tư liên tịch",
+      "coQuan": "VKSNDTC – TANDTC – BCA – BQP – BTP",
+      "ngayBanHanh": "2026-08-26",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "theo_doi",
+      "ghiChu": "Không ghi ngày hiệu lực: trang vanban.chinhphu.vn không ghi, và 15/10/2026 chỉ là tóm tắt tìm kiếm.",
+      "nguon": [
+        "https://vanban.chinhphu.vn/?docid=219287&pageid=27160"
+      ],
+      "xacMinh": {
+        "ketQua": "sua",
+        "ngay": "2026-12-09",
+        "ghiChu": "Đã mở trang thuộc tính. Thiếu hiệu lực."
+      }
+    },
+    {
+      "id": "ttlt-11-2025",
+      "soHieu": "11/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP-BTC-BCT-BXD-BNN&MT-KTNN-TTCP",
+      "ten": "Thông tư liên tịch hướng dẫn xác định lãng phí để áp dụng trong khởi tố, điều tra, truy tố, xét xử các tội phạm liên quan đến lãng phí",
+      "loai": "Thông tư liên tịch",
+      "coQuan": "11 cơ quan",
+      "ngayBanHanh": "2025-12-10",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "theo_doi",
+      "ghiChu": "Không ghi ngày hiệu lực vì trang đã mở không hiển thị.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban/thong-tu-lien-tich-so-11-2025-ttlt-vksndtc-tandtc-bca-bqp-btp-btc-bct-bxd-bnnmt-ktnn-ttcp-467721.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "sua",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo. Thiếu hiệu lực."
+      }
+    },
+    {
+      "id": "ttlt-01-2026-bca",
+      "soHieu": "01/2026/TTLT-BCA-VKSNDTC-TANDTC",
+      "ten": "Thông tư liên tịch quy định chi tiết Điều 114 Luật Tư pháp người chưa thành niên",
+      "loai": "Thông tư liên tịch",
+      "coQuan": "BCA – VKSNDTC – TANDTC",
+      "ngayBanHanh": "2026-03-09",
+      "ngayHieuLuc": "2026-04-23",
+      "hieuLuc": "con_hieu_luc",
+      "files": [],
+      "mucDo": "da_cap_nhat",
+      "ghiChu": "Khiếu nại, tố cáo trong thi hành biện pháp giáo dục tại trường giáo dưỡng. Khác 01/2026/TTLT-VKSNDTC-BCA-BQP.",
+      "nguon": [
+        "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/bo-cong-an-c26/trang-8.htm"
+      ],
+      "xacMinh": {
+        "ketQua": "dung",
+        "ngay": "2026-12-09",
+        "ghiChu": "Công báo và trang Bộ Công an, theo báo cáo. Dùng đủ ký hiệu."
       }
     }
   ]

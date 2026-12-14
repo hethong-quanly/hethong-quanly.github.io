@@ -523,6 +523,7 @@
 
   add("ks.anhs.h1.html", "Kỹ năng kiểm sát <span>án hình sự</span>", "Skills for supervising <span>criminal cases</span>");
   add("ks.ands.h1.html", "Kỹ năng kiểm sát <span>án dân sự</span>", "Skills for supervising <span>civil cases</span>");
+  add("ks.ands.hanhc", "Tính hạn hành chính", "Administrative deadlines");
   add("ks.thads.h1.html", "Kỹ năng kiểm sát <span>thi hành án dân sự</span>", "Supervision of <span>civil judgment enforcement</span>");
   add("ks.thahs.h1.html", "Kỹ năng kiểm sát <span>thi hành án hình sự</span>", "Supervision of <span>criminal judgment execution</span>");
   add("ks.kntc.h1.html", "Kỹ năng giải quyết <span>khiếu nại — tố cáo</span>", "Skills for settling <span>complaints & denunciations</span>");
@@ -966,9 +967,9 @@
 
   function packsForPath(path) {
     var list = ["i18n/pack-core.js"];
-    if (/CoSoVanBanPhapLuat/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js");
+    if (/CoSoVanBanPhapLuat/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-2026-12.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
-    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js");
+    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js");
     else if (/\/Tool\/|\/Data\/|\/AnDanh\//.test(path) || /TinhTuoiThoiHan|HuongDan|Slide|SoanQd|TroLyAo|App_DS|App_tinh|FileRenamer|DocxToMd|PdfToMd|AnDanh/.test(path)) {
       list.push("i18n/pack-tools.js");
     }
