@@ -464,39 +464,49 @@
     symbolRecords.push(rec);
   }
 
+  function harvestDocSymbols(html, symbols, seen) {
+    var re = /["']?(soHieu|soAnLe|soThongBao|maQuyTrinh|tenVanBan|tenBieuMau)["']?\s*:\s*"((?:\\.|[^"\\])*)"/g;
+    var m;
+    while ((m = re.exec(html))) {
+      var field = m[1];
+      var val = decodeJs(m[2]).trim();
+      if (!val) continue;
+      if (/^(?:soHieu|soAnLe|soThongBao|maQuyTrinh)$/.test(field) && !seen[val]) {
+        seen[val] = 1;
+        symbols.push(val);
+        var rest = html.slice(m.index + m[0].length, m.index + m[0].length + 1200);
+        var cut = rest.search(/["']?(?:soHieu|soAnLe|soThongBao|maQuyTrinh)["']?\s*:/);
+        if (cut >= 0) rest = rest.slice(0, cut);
+        var issued = (rest.match(/["']?ngayBanHanh["']?\s*:\s*"((?:\\.|[^"\\])*)"/) || [])[1] || "";
+        addSymbolRecord(val, issued ? decodeJs(issued) : "");
+      }
+    }
+    var keyRe = /"(\d{1,4})\/(\d{4})"/g;
+    var km;
+    while ((km = keyRe.exec(html))) {
+      symbolRecords.push({
+        num: parseInt(km[1], 10),
+        year: km[2],
+        issuer: "al",
+        type: "al",
+        dates: [],
+        dateKey: ""
+      });
+    }
+  }
+
   function loadDocSymbols() {
     if (symbolWait) return symbolWait;
-    symbolWait = fetch(rootUrl() + "Tool/CoSoVanBanPhapLuat/index.html").then(function (r) { return r.text(); }).then(function (html) {
+    function textOf(url) {
+      return fetch(url).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
+    }
+    symbolWait = Promise.all([
+      textOf(rootUrl() + "Tool/CoSoVanBanPhapLuat/index.html"),
+      textOf(rootUrl() + "Tool/CoSoVanBanPhapLuat/vb-2026-bo-sung.js")
+    ]).then(function (parts) {
       var symbols = [];
       var seen = {};
-      var re = /["']?(soHieu|soAnLe|soThongBao|maQuyTrinh|tenVanBan|tenBieuMau)["']?\s*:\s*"((?:\\.|[^"\\])*)"/g;
-      var m;
-      while ((m = re.exec(html))) {
-        var field = m[1];
-        var val = decodeJs(m[2]).trim();
-        if (!val) continue;
-        if (/^(?:soHieu|soAnLe|soThongBao|maQuyTrinh)$/.test(field) && !seen[val]) {
-          seen[val] = 1;
-          symbols.push(val);
-          var rest = html.slice(m.index + m[0].length, m.index + m[0].length + 1200);
-          var cut = rest.search(/["']?(?:soHieu|soAnLe|soThongBao|maQuyTrinh)["']?\s*:/);
-          if (cut >= 0) rest = rest.slice(0, cut);
-          var issued = (rest.match(/["']?ngayBanHanh["']?\s*:\s*"((?:\\.|[^"\\])*)"/) || [])[1] || "";
-          addSymbolRecord(val, issued ? decodeJs(issued) : "");
-        }
-      }
-      var keyRe = /"(\d{1,4})\/(\d{4})"/g;
-      var km;
-      while ((km = keyRe.exec(html))) {
-        symbolRecords.push({
-          num: parseInt(km[1], 10),
-          year: km[2],
-          issuer: "al",
-          type: "al",
-          dates: [],
-          dateKey: ""
-        });
-      }
+      parts.forEach(function (html) { if (html) harvestDocSymbols(html, symbols, seen); });
       symbolLine = symbols.join(", ");
       return symbols;
     }).catch(function () {
