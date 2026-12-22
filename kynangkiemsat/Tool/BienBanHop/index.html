@@ -32,6 +32,8 @@
     html[data-theme="dark"] .warnbox { background: #3a2a0a; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .actions .btn { flex: 1 1 140px; }
+    #fmtPick .choice { flex: 1 1 140px; align-items: center; cursor: pointer; }
+    #fmtPick .choice input { margin-top: 0; }
   </style>
 </head>
 <body>
@@ -64,7 +66,13 @@
       <p class="muted" id="wakeLine" data-no-i18n></p>
       <p class="muted" id="fileInfo" data-no-i18n></p>
       <div class="actions">
+        <button class="btn btn-primary" type="button" id="btnShareRaw" hidden data-i18n="stt.shareSave">Chia sẻ / Lưu</button>
         <button class="btn btn-ghost" type="button" id="btnRaw" hidden data-i18n="stt.raw">Tải bản ghi gốc</button>
+      </div>
+      <p class="note" id="saveHint" hidden data-no-i18n role="status"></p>
+      <div id="savedBox" hidden>
+        <p class="kicker" data-i18n="stt.savedList">Bản ghi đã lưu</p>
+        <div id="savedList" data-no-i18n></div>
       </div>
       <p class="note" data-i18n="stt.leave">Nếu đang ghi mà rời trang, bản ghi đang dở có thể mất. Hãy bấm Dừng ghi trước.</p>
     </div>
@@ -185,16 +193,22 @@
       </div>
       <p class="muted" id="sumStatus" data-no-i18n role="status"></p>
       <label class="chk"><input type="checkbox" id="optGroup" checked /> <span data-i18n="stt.group">Trong biên bản, gộp các đoạn liền nhau của cùng một người</span></label>
+      <div class="actions" role="radiogroup" id="fmtPick" data-i18n-aria="stt.fmtLabel" aria-label="Định dạng tệp">
+        <label class="choice"><input type="radio" name="outfmt" value="docx" checked /> <span data-i18n="stt.fmtWord">Word (.docx)</span></label>
+        <label class="choice"><input type="radio" name="outfmt" value="pdf" /> <span data-i18n="stt.fmtPdf">PDF</span></label>
+      </div>
       <div class="actions">
-        <button class="btn btn-ok" type="button" id="btnMinutes" data-i18n="stt.dlMinutes">Tải biên bản Word</button>
-        <button class="btn btn-ghost" type="button" id="btnPlain" data-i18n="stt.dlPlain">Tải lời thoại Word</button>
-        <button class="btn btn-ghost" type="button" id="btnTxt" data-i18n="stt.dlTxt">Tải .txt</button>
-        <button class="btn btn-primary" type="button" id="btnShare" data-i18n="stt.share">Chia sẻ tệp</button>
+        <button class="btn btn-ok" type="button" id="btnMinutes" disabled data-i18n="stt.dlMinutes">Tải biên bản</button>
+        <button class="btn btn-ghost" type="button" id="btnPlain" disabled data-i18n="stt.dlPlain">Tải lời thoại</button>
+        <button class="btn btn-ghost" type="button" id="btnTxt" disabled data-i18n="stt.dlTxt">Tải .txt</button>
+        <button class="btn btn-primary" type="button" id="btnShare" disabled data-i18n="stt.shareSave">Chia sẻ / Lưu</button>
       </div>
       <p class="muted" id="outStatus" data-no-i18n role="status"></p>
     </div>
     <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
   </div>
+  <script src="../../static/vendor/pdf-lib.min.js"></script>
+  <script src="../../static/vendor/fontkit.umd.min.js"></script>
   <script src="../../static/js/cong-cu.js"></script>
   <script type="module" src="bien-ban.js"></script>
 </body>

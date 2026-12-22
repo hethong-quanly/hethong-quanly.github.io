@@ -48,8 +48,14 @@ function fmtWhen(value) {
   return m ? m[3] + "/" + m[2] + "/" + m[1] + " " + m[4] + ":" + m[5] : "";
 }
 function safeName(raw) {
-  const s = String(raw || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").slice(0, 80);
-  return s || "bien-ban";
+  return String(raw || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").slice(0, 80);
+}
+function exportBase() {
+  const typed = safeName(field("fMeet"));
+  if (typed) return typed;
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return "Bien ban " + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + "-" + p(d.getMinutes());
 }
 function toCode(lang) {
   const s = String(lang || "").toLowerCase().trim();
@@ -76,6 +82,8 @@ let speakers = [{ id: "s1", name: "" }];
 let segments = [];
 let rawBlob = null;
 let rawName = "";
+let rawSaved = true;
+let pendingSave = false;
 let audioSeconds = 0;
 let recording = false;
 let paused = false;
@@ -133,6 +141,7 @@ function renderSegments() {
       '</span><select class="seg-spk" aria-label="' + esc(tr("stt.spkAria")) + '">' + opts + "</select></div>" +
       '<textarea>' + esc(seg.text) + "</textarea></article>";
   }).join("");
+  syncExportButtons();
 }
 function renderModelHint() {
   const key = $("model").value;
@@ -172,10 +181,146 @@ function releaseWake() {
   if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
   if (!recording) $("wakeLine").textContent = "";
 }
+function hasUnsaved() {
+  return recording || pendingSave || (!!rawBlob && !rawSaved);
+}
 function onLeave(e) {
-  if (!recording) return;
+  if (!hasUnsaved()) return;
   e.preventDefault();
   e.returnValue = "";
+}
+function stampName(ext) {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return "Ghi am " + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + "-" + p(d.getMinutes()) + "-" + p(d.getSeconds()) + "." + ext;
+}
+function extFromMime(type) {
+  const t = String(type || "").toLowerCase();
+  if (/mp4|m4a|aac/.test(t)) return "m4a";
+  if (/ogg/.test(t)) return "ogg";
+  if (/wav/.test(t)) return "wav";
+  if (/mpeg|mp3/.test(t)) return "mp3";
+  if (/webm/.test(t)) return "webm";
+  return "webm";
+}
+function whereHint() {
+  const ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) return tr("stt.whereAndroid");
+  if (/iphone|ipad|ipod/i.test(ua)) return tr("stt.whereIos");
+  return tr("stt.whereDesk");
+}
+function showWhere(key) {
+  const el = $("saveHint");
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = (key ? tr(key) + " " : "") + whereHint();
+}
+function recDb() {
+  return new Promise((ok, fail) => {
+    const req = indexedDB.open("knks-bien-ban", 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains("recs")) req.result.createObjectStore("recs", { keyPath: "id" });
+    };
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => fail(req.error);
+  });
+}
+async function listRecordings() {
+  const db = await recDb();
+  const rows = await new Promise((ok) => {
+    const tx = db.transaction("recs", "readonly");
+    const req = tx.objectStore("recs").getAll();
+    req.onsuccess = () => ok(req.result || []);
+    req.onerror = () => ok([]);
+  });
+  db.close();
+  rows.sort((a, b) => (b.at || 0) - (a.at || 0));
+  return rows;
+}
+async function putRecording(blob, name) {
+  const db = await recDb();
+  const row = { id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6), name: name, type: blob.type || "", blob: blob, at: Date.now() };
+  await new Promise((ok, fail) => {
+    const tx = db.transaction("recs", "readwrite");
+    tx.objectStore("recs").put(row);
+    tx.oncomplete = () => ok();
+    tx.onerror = () => fail(tx.error);
+  });
+  db.close();
+  return row;
+}
+async function deleteRecording(id) {
+  const db = await recDb();
+  await new Promise((ok) => {
+    const tx = db.transaction("recs", "readwrite");
+    tx.objectStore("recs").delete(id);
+    tx.oncomplete = () => ok();
+    tx.onerror = () => ok();
+  });
+  db.close();
+}
+async function renderSaved() {
+  const box = $("savedBox");
+  const list = $("savedList");
+  if (!box || !list) return;
+  let rows = [];
+  try { rows = await listRecordings(); } catch (e) { rows = []; }
+  box.hidden = !rows.length;
+  list.innerHTML = rows.map((row) => (
+    '<div class="row" data-rec="' + esc(row.id) + '" style="justify-content:space-between;align-items:center">' +
+    '<span>' + esc(row.name) + "</span>" +
+    '<span class="actions"><button class="btn btn-ghost" type="button" data-dl="' + esc(row.id) + '">' + esc(tr("stt.redown")) + "</button>" +
+    '<button class="btn btn-ghost" type="button" data-del="' + esc(row.id) + '">' + esc(tr("stt.delRec")) + "</button></span></div>"
+  )).join("");
+  list.querySelectorAll("[data-dl]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hit = rows.find((r) => r.id === btn.getAttribute("data-dl"));
+      if (hit) downloadBlob(hit.blob, hit.name);
+    });
+  });
+  list.querySelectorAll("[data-del]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await deleteRecording(btn.getAttribute("data-del"));
+      renderSaved();
+    });
+  });
+}
+function syncExportButtons() {
+  const has = transcriptPlain().replace(/\s/g, "").length > 0;
+  ["btnMinutes", "btnPlain", "btnTxt", "btnShare"].forEach((id) => { if ($(id)) $(id).disabled = !has; });
+}
+const FMT_KEY = "knks-stt-outfmt";
+function outFmt() {
+  const el = document.querySelector('input[name="outfmt"]:checked');
+  return el && el.value === "pdf" ? "pdf" : "docx";
+}
+function restoreFmt() {
+  let saved = "docx";
+  try { saved = localStorage.getItem(FMT_KEY) || "docx"; } catch (e) {}
+  const el = document.querySelector('input[name="outfmt"][value="' + (saved === "pdf" ? "pdf" : "docx") + '"]');
+  if (el) el.checked = true;
+}
+function rememberFmt() {
+  try { localStorage.setItem(FMT_KEY, outFmt()); } catch (e) {}
+}
+async function shareRaw() {
+  if (!rawBlob) return;
+  const file = new File([rawBlob], rawName || "ghi-am", { type: rawBlob.type || "application/octet-stream" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: rawName });
+      rawSaved = true;
+      pendingSave = false;
+      showWhere("stt.shared");
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  downloadBlob(rawBlob, rawName);
+  rawSaved = true;
+  pendingSave = false;
+  showWhere("stt.downloaded");
 }
 
 function pickMime() {
@@ -198,6 +343,7 @@ function showRaw(blob, name) {
   rawBlob = blob;
   rawName = name;
   $("btnRaw").hidden = !blob;
+  if ($("btnShareRaw")) $("btnShareRaw").hidden = !blob;
   $("fileInfo").textContent = blob ? tr("stt.fileReady", { name: name, size: bytes(blob.size), dur: clock(audioSeconds) }) : "";
 }
 async function pcmOf(blob) {
@@ -290,14 +436,35 @@ async function startRec() {
   recorder.onstop = async () => {
     const type = recorder.mimeType || mime || "audio/webm";
     const blob = new Blob(parts, { type: type });
-    const name = "ban-ghi" + extOf(type, "");
+    const name = stampName(extFromMime(type));
     audioSeconds = 0;
+    rawSaved = false;
     showRaw(blob, name);
+    let downloaded = false;
+    try {
+      downloadBlob(blob, name);
+      downloaded = true;
+    } catch (e) { downloaded = false; }
+    try {
+      await putRecording(blob, name);
+      rawSaved = true;
+      showWhere("stt.recSaved");
+    } catch (e) {
+      if (downloaded) {
+        rawSaved = true;
+        showWhere("stt.recFileOnly");
+      } else {
+        rawSaved = false;
+        showWhere("stt.recSaveFail");
+      }
+    }
+    pendingSave = false;
     try {
       const audio = await pcmOf(blob);
       audioSeconds = audio.length / SR;
-    } catch (e) { setStatus("stt.decodeFail"); }
+    } catch (e2) { setStatus("stt.decodeFail"); }
     showRaw(blob, name);
+    renderSaved();
   };
   rec.start(200);
   recording = true;
@@ -311,6 +478,7 @@ async function startRec() {
   $("btnPause").hidden = !canPause;
   $("btnPause").textContent = tr("stt.pause");
   window.addEventListener("beforeunload", onLeave);
+  rawSaved = false;
   loopClock();
   loopMeter();
   requestWake();
@@ -343,6 +511,7 @@ function stopRec() {
   $("btnStop").hidden = true;
   $("btnPause").hidden = true;
   resetRecBar();
+  pendingSave = !!(rec && rec.state !== "inactive");
   if (rec && rec.state !== "inactive") rec.stop();
   if (recStream) recStream.getTracks().forEach((t) => t.stop());
   if (recCtx) recCtx.close().catch(() => {});
@@ -713,6 +882,130 @@ async function buildDocx(kind) {
   return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
 }
 
+let pdfFontBytes = null;
+async function fontBytes() {
+  if (pdfFontBytes) return pdfFontBytes;
+  const res = await fetch(new URL("../../static/vendor/fonts/NotoSans-Regular.ttf", import.meta.url));
+  if (!res.ok) throw new Error("font");
+  pdfFontBytes = await res.arrayBuffer();
+  return pdfFontBytes;
+}
+function todayStamp() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear();
+}
+function wrapLines(font, text, size, maxW) {
+  const lines = [];
+  String(text == null ? "" : text).split("\n").forEach((para) => {
+    if (!para) { lines.push(""); return; }
+    const parts = para.split(/(\s+)/);
+    let cur = "";
+    parts.forEach((part) => {
+      if (!part) return;
+      if (font.widthOfTextAtSize(cur + part, size) <= maxW) { cur += part; return; }
+      if (cur.trim()) lines.push(cur.replace(/\s+$/, ""));
+      const word = part.trim();
+      if (!word) { cur = ""; return; }
+      if (font.widthOfTextAtSize(word, size) <= maxW) { cur = word; return; }
+      let chunk = "";
+      Array.from(word).forEach((ch) => {
+        if (font.widthOfTextAtSize(chunk + ch, size) > maxW && chunk) {
+          lines.push(chunk);
+          chunk = ch;
+        } else chunk += ch;
+      });
+      cur = chunk;
+    });
+    if (cur.trim()) lines.push(cur.replace(/\s+$/, ""));
+  });
+  return lines;
+}
+async function buildPdf(kind) {
+  const PDFDocument = window.PDFLib && window.PDFLib.PDFDocument;
+  const rgb = window.PDFLib && window.PDFLib.rgb;
+  if (!PDFDocument || !rgb || !window.fontkit) throw new Error("pdf");
+  const raw = await fontBytes();
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(window.fontkit);
+  const font = await doc.embedFont(raw, { subset: true, features: { ccmp: false } });
+  const pageW = 595.28;
+  const pageH = 841.89;
+  const ml = 71;
+  const mr = 57;
+  const mt = 57;
+  const mb = 57;
+  const maxW = pageW - ml - mr;
+  let page = doc.addPage([pageW, pageH]);
+  let y = pageH - mt;
+  const ink = rgb(0, 0, 0);
+  function draw(text, size, opts) {
+    opts = opts || {};
+    text = String(text == null ? "" : text).normalize("NFC");
+    const gap = size * 1.45;
+    wrapLines(font, text, size, maxW).forEach((line) => {
+      if (y - gap < mb) {
+        page = doc.addPage([pageW, pageH]);
+        y = pageH - mt;
+      }
+      let x = ml;
+      if (opts.align === "center" && line) {
+        x = ml + Math.max(0, (maxW - font.widthOfTextAtSize(line, size)) / 2);
+      }
+      if (line) page.drawText(line, { x: x, y: y - size, size: size, font: font, color: ink });
+      y -= gap;
+    });
+    if (opts.after) y -= opts.after;
+  }
+  const title = field("fMeet");
+  const when = fmtWhen($("fStart").value) || todayStamp();
+  const blocks = groupedBlocks();
+  if (kind === "minutes") {
+    const org = field("fOrg");
+    if (org) {
+      draw(org.toUpperCase(), 11, { align: "center" });
+      draw("————", 11, { align: "center", after: 4 });
+    }
+    draw(tr("stt.doc.nation"), 11, { align: "center" });
+    draw(tr("stt.doc.motto"), 11, { align: "center", after: 8 });
+    draw(tr("stt.doc.title"), 16, { align: "center" });
+    if (title) draw(title, 13, { align: "center" });
+    draw(when, 11, { align: "center", after: 10 });
+    [
+      [tr("stt.f.meet"), blankOr(title)],
+      [tr("stt.f.start"), blankOr(fmtWhen($("fStart").value))],
+      [tr("stt.f.end"), blankOr(fmtWhen($("fEnd").value))],
+      [tr("stt.f.place"), blankOr(field("fPlace"))],
+      [tr("stt.f.chair"), blankOr(field("fChair"))],
+      [tr("stt.f.clerk"), blankOr(field("fClerk"))]
+    ].forEach((row) => draw(row[0] + ": " + row[1], 12, { after: 1 }));
+    const attend = linesOf($("fAttend").value);
+    draw(tr("stt.f.attend") + ":", 12, { after: 1 });
+    draw(attend.length ? attend.map((line) => "– " + line).join("\n") : "…………………………", 12, { after: 8 });
+    draw(tr("stt.doc.content"), 13, { after: 2 });
+    draw(tr("stt.doc.noDiar"), 10, { after: 6 });
+  } else {
+    draw(tr("stt.doc.plainTitle"), 16, { align: "center" });
+    if (title) draw(title, 13, { align: "center" });
+    draw(when, 11, { align: "center", after: 10 });
+  }
+  if (!blocks.length) draw("…………………………", 12, { after: 6 });
+  blocks.forEach((block) => {
+    draw(blockLine(block), 11, { after: 1 });
+    draw(block.lines.join("\n"), 12, { after: 6 });
+  });
+  if (kind === "minutes") {
+    draw(tr("stt.doc.conclusion"), 13, { after: 2 });
+    draw($("fSum").value.trim() || "…………………………", 12, { after: 12 });
+    draw(tr("stt.doc.clerk") + "          " + tr("stt.doc.chair"), 12, { align: "center", after: 2 });
+    draw(tr("stt.doc.sign"), 10, { align: "center", after: 16 });
+    const names = [field("fClerk"), field("fChair")].filter(Boolean).join("          ");
+    if (names) draw(names, 12, { align: "center" });
+  }
+  const saved = await doc.save();
+  return new Blob([saved], { type: "application/pdf" });
+}
+
 function downloadBlob(blob, name) {
   if (window.CongCu && CongCu.download) CongCu.download(blob, name);
   else {
@@ -724,41 +1017,58 @@ function downloadBlob(blob, name) {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 }
-async function exportFile(kind) {
+function hasTranscript() {
+  return transcriptPlain().replace(/\s/g, "").length > 0;
+}
+async function makeOutput(kind) {
   readEditor();
-  const base = safeName(field("fMeet"));
+  const base = exportBase();
+  if (kind === "txt") {
+    return { blob: new Blob([transcriptPlain()], { type: "text/plain;charset=utf-8" }), name: base + ".txt", mime: "text/plain" };
+  }
+  const suffix = kind === "minutes" ? "-bien-ban" : "-loi-thoai";
+  if (outFmt() === "pdf") {
+    return { blob: await buildPdf(kind), name: base + suffix + ".pdf", mime: "application/pdf" };
+  }
+  return {
+    blob: await buildDocx(kind),
+    name: base + suffix + ".docx",
+    mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  };
+}
+async function exportFile(kind) {
+  if (!hasTranscript()) return;
   try {
-    let blob, name, mime;
-    if (kind === "txt") {
-      blob = new Blob([transcriptPlain()], { type: "text/plain;charset=utf-8" });
-      name = base + ".txt";
-      mime = "text/plain";
-    } else {
-      blob = await buildDocx(kind);
-      name = base + (kind === "minutes" ? "-bien-ban.docx" : "-loi-thoai.docx");
-      mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-    }
-    lastFile = { blob: blob, name: name, mime: mime };
-    downloadBlob(blob, name);
-    $("outStatus").textContent = tr("stt.saved", { name: name });
+    const file = await makeOutput(kind);
+    lastFile = file;
+    downloadBlob(file.blob, file.name);
+    $("outStatus").textContent = tr("stt.saved", { name: file.name }) + " " + whereHint();
   } catch (e) {
     $("outStatus").textContent = tr("stt.exportFail");
   }
 }
 async function shareLast() {
-  if (!lastFile) await exportFile("minutes");
-  if (!lastFile) return;
-  const file = new File([lastFile.blob], lastFile.name, { type: lastFile.mime });
+  if (!hasTranscript()) return;
+  let file;
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: lastFile.name });
+    file = await makeOutput("minutes");
+    lastFile = file;
+  } catch (e) {
+    $("outStatus").textContent = tr("stt.exportFail");
+    return;
+  }
+  const shared = new File([file.blob], file.name, { type: file.mime });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [shared] })) {
+      await navigator.share({ files: [shared], title: file.name });
       $("outStatus").textContent = tr("stt.shared");
       return;
     }
   } catch (e) {
     if (e && e.name === "AbortError") return;
   }
-  $("outStatus").textContent = tr("stt.shareFail");
+  downloadBlob(file.blob, file.name);
+  $("outStatus").textContent = tr("stt.saved", { name: file.name }) + " " + whereHint();
 }
 
 async function draftConclusion() {
@@ -814,7 +1124,8 @@ function wire() {
   $("btnRec").addEventListener("click", startRec);
   $("btnPause").addEventListener("click", pauseRec);
   $("btnStop").addEventListener("click", stopRec);
-  $("btnRaw").addEventListener("click", () => { if (rawBlob) downloadBlob(rawBlob, rawName); });
+  $("btnRaw").addEventListener("click", () => { if (rawBlob) { downloadBlob(rawBlob, rawName); rawSaved = true; showWhere("stt.downloaded"); } });
+  $("btnShareRaw").addEventListener("click", shareRaw);
   $("model").addEventListener("change", renderModelHint);
   $("optOnline").addEventListener("change", () => {
     if ($("optOnline").checked && !window.confirm(tr("stt.onlineConfirm"))) $("optOnline").checked = false;
@@ -844,7 +1155,30 @@ function wire() {
   $("btnPlain").addEventListener("click", () => exportFile("plain"));
   $("btnTxt").addEventListener("click", () => exportFile("txt"));
   $("btnShare").addEventListener("click", shareLast);
+  restoreFmt();
+  document.querySelectorAll('input[name="outfmt"]').forEach((el) => {
+    el.addEventListener("change", rememberFmt);
+  });
+  window.KNKS_STT = {
+    seed: function (rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      segments = list.map((row, i) => ({
+        id: uid(),
+        start: row && row.start != null ? Number(row.start) : i * 4,
+        end: row && row.end != null ? Number(row.end) : i * 4 + 3,
+        text: row && row.text != null ? String(row.text) : String(row || ""),
+        lang: row && row.lang ? row.lang : "vi",
+        speakerId: speakers[0].id
+      })).filter((seg) => seg.text);
+      renderSpeakers();
+      renderSegments();
+    }
+  };
   prefillOrg();
+  syncExportButtons();
+  renderSaved();
+  window.KNKS_HAS_UNSAVED = hasUnsaved;
+  window.addEventListener("beforeunload", onLeave);
   bindWake();
   syncOnline();
   const paint = () => { renderModelHint(); renderSpeakers(); renderSegments(); };

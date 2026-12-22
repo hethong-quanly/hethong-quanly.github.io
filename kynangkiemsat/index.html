@@ -882,7 +882,7 @@
             setTimeout(function(){ landing.style.display='none'; dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; },500);
         }
         function fadeToLanding(){
-            if(isInToolView) closeToolInternal();
+            if(isInToolView && closeToolInternal()===false) return;
             document.body.classList.add('landing-locked');
             dashboard.style.opacity='0';
             setTimeout(function(){ dashboard.style.display='none'; dashboard.classList.remove('visible-layout'); landing.style.display='flex'; setTimeout(function(){ landing.style.opacity='1'; },50); isDashboardVisible=false; },500);
@@ -941,10 +941,19 @@
             setTimeout(function(){ osLoading.classList.remove('visible'); osWorkspace.classList.add('visible'); },10000);
             isDashboardVisible=false;
         }
-        function closeTool(){ closeToolInternal(); dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; }
+        function toolHasUnsaved(){
+            try {
+                var w=toolIframe.contentWindow;
+                if(w && typeof w.KNKS_HAS_UNSAVED==='function') return !!w.KNKS_HAS_UNSAVED();
+            } catch(e) {}
+            return false;
+        }
+        function closeTool(){ if(closeToolInternal()===false) return; dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; }
         function closeToolInternal(){
+            if(isInToolView && toolHasUnsaved() && !window.confirm(tr('tool.unsaved'))) return false;
             isInToolView=false; currentToolId=null; osWorkspace.classList.remove('visible'); osWorkspace.style.display='none';
             toolIframe.src=''; toolIframe.onload=null; osTaskbar.classList.remove('visible'); osLoading.classList.remove('visible'); updateBreadcrumb();
+            return true;
         }
 
         function updateBreadcrumb(){
@@ -961,6 +970,9 @@
         window.addEventListener('message',function(e){});
         setInterval(function(){ if(!isInToolView) return; try{ var d=toolIframe.contentDocument||toolIframe.contentWindow.document; if(d&&d.body){} }catch(e){} },2000);
         document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isInToolView) closeTool(); });
+        window.addEventListener('beforeunload',function(e){
+            if(isInToolView && toolHasUnsaved()){ e.preventDefault(); e.returnValue=''; }
+        });
 
         init();
     </script>

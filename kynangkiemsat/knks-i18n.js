@@ -71,6 +71,7 @@
   add("pwa.sheet4.html", "Mở icon <strong>KN Kiểm sát</strong> trên màn hình.", "Open the <strong>procuratorial Skills</strong> app icon on your Home Screen.");
   add("pwa.gotIt", "Đã hiểu", "Got it");
   add("toast.needNet", "Mục này cần kết nối mạng.", "This item requires a network connection.");
+  add("tool.unsaved", "Công cụ này còn dữ liệu chưa lưu (trang scan chưa xuất, hoặc bản ghi chưa lưu). Đóng sẽ bỏ phần chưa lưu. Vẫn đóng?", "This tool still has unsaved data (scan pages not exported, or a recording not saved). Closing drops what is not saved. Close anyway?");
   add("confirm.ext", "Lưu ý: «{name}» là dịch vụ bên ngoài. Mọi nội dung bạn nhập sẽ được gửi lên máy chủ của bên thứ ba (có thể ở nước ngoài).\n\nChỉ nhập văn bản đã ẩn danh (che họ tên, CCCD, địa chỉ…), không nhập tài liệu mật. Kết quả chỉ để tham khảo.\n\nXem Chính sách dữ liệu: privacy.html\n\nTiếp tục mở?", "Note: “{name}” is an external service. Anything you enter will be sent to a third-party server (possibly abroad).\n\nOnly enter anonymized text (names, ID numbers, addresses masked). Do not enter classified documents. Results are for reference only.\n\nSee the Privacy policy: privacy.html\n\nContinue?");
   add("badge.skill", "KỸ NĂNG", "SKILL");
   add("badge.method", "CÔNG CỤ", "TOOL");
@@ -421,6 +422,7 @@
   add("scan.needPage", "Hãy thêm ít nhất một trang.", "Add at least one page.");
   add("scan.exportFail", "Không xuất được tệp. Hãy thử lại.", "The file could not be exported. Please try again.");
   add("scan.shareFail", "Máy không nhận tệp để chia sẻ. Hãy tải xuống, rồi đính kèm trong Zalo, Email hoặc ứng dụng khác.", "This device cannot share the file from the browser. Download it, then attach it in Zalo, Email or another app.");
+  add("scan.shareDown", "Đã tải tệp xuống máy.", "The file was downloaded.");
   add("scan.shareOk", "Đã mở bảng chia sẻ.", "The share sheet is open.");
   add("scan.sharedIn", "Đã nhận {n} tệp từ bảng chia sẻ.", "Received {n} files from the share sheet.");
   add("scan.ocrEmpty", "Chưa nhận ra chữ. Hãy giữ ảnh, hoặc chụp rõ hơn rồi thử lại.", "No text was recognized. Keep the image, or capture a clearer page and try again.");
@@ -971,7 +973,7 @@
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
     else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js");
     else if (/\/Tool\/|\/Data\/|\/AnDanh\//.test(path) || /TinhTuoiThoiHan|HuongDan|Slide|SoanQd|TroLyAo|App_DS|App_tinh|FileRenamer|DocxToMd|PdfToMd|AnDanh/.test(path)) {
-      list.push("i18n/pack-tools.js");
+      list.push("i18n/pack-tools.js", "i18n/pack-2026-12.js");
     }
     list.push("i18n/pack-abbr.js", "i18n/pack-qd195.js");
     return list;
@@ -1726,10 +1728,24 @@
   add("stt.sumDone", "Đã điền gợi ý vào ô Kết luận. Hãy đọc và sửa.", "A draft is in the Conclusions box. Read it and edit it.");
   add("stt.sumFail", "Không nhận được gợi ý. Bạn vẫn viết kết luận bằng tay.", "No draft came back. You can still write the conclusions yourself.");
   add("stt.group", "Trong biên bản, gộp các đoạn liền nhau của cùng một người", "In the minutes, join consecutive segments from the same speaker");
-  add("stt.dlMinutes", "Tải biên bản Word", "Download minutes (Word)");
-  add("stt.dlPlain", "Tải lời thoại Word", "Download transcript (Word)");
+  add("stt.dlMinutes", "Tải biên bản", "Download minutes");
+  add("stt.dlPlain", "Tải lời thoại", "Download transcript");
   add("stt.dlTxt", "Tải .txt", "Download .txt");
+  add("stt.fmtLabel", "Định dạng tệp", "File format");
+  add("stt.fmtWord", "Word (.docx)", "Word (.docx)");
+  add("stt.fmtPdf", "PDF", "PDF");
   add("stt.share", "Chia sẻ tệp", "Share file");
+  add("stt.shareSave", "Chia sẻ / Lưu", "Share / Save");
+  add("stt.savedList", "Bản ghi đã lưu", "Saved recordings");
+  add("stt.redown", "Tải lại", "Download again");
+  add("stt.delRec", "Xóa", "Delete");
+  add("stt.recSaved", "Đã lưu bản ghi.", "The recording was saved.");
+  add("stt.recSaveFail", "Chưa lưu được bản ghi vào máy.", "The recording could not be stored on this device.");
+  add("stt.recFileOnly", "Đã tải tệp xuống, nhưng chưa giữ được bản sao trong ứng dụng.", "The file was downloaded, but a copy could not be kept in the app.");
+  add("stt.downloaded", "Đã tải xuống.", "Downloaded.");
+  add("stt.whereAndroid", "Tệp nằm trong ứng dụng Files hoặc thư mục Tải xuống (Download).", "The file is in the Files app or the Download folder.");
+  add("stt.whereIos", "Tệp nằm trong ứng dụng Tệp (Files) › Tải về.", "The file is in the Files app › Downloads.");
+  add("stt.whereDesk", "Tệp nằm trong thư mục Downloads. Trên máy tính bấm Ctrl+J để xem các tệp vừa tải.", "The file is in the Downloads folder. On a computer press Ctrl+J to see recent downloads.");
   add("stt.saved", "Đã tạo {name}", "Saved {name}");
   add("stt.exportFail", "Không tạo được tệp.", "Could not build the file.");
   add("stt.shared", "Đã mở bảng chia sẻ.", "The share sheet is open.");

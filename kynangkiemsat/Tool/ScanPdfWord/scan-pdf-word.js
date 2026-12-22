@@ -8,6 +8,7 @@
   var MAX = 30;
   var EDGE = 1700;
   var pages = [];
+  var exported = false;
   var cur = 0;
   var seq = 0;
   var cornerMode = false;
@@ -481,11 +482,13 @@
     if (pages.length >= MAX) { notifyLimit(); return false; }
     pages.push(makePage(canvas, extra));
     cur = pages.length - 1;
+    exported = false;
     return true;
   }
   function replaceCurrent(canvas) {
     var old = pages[cur];
     var p = makePage(canvas);
+    exported = false;
     if (old) { p.filter = old.filter; p.brightness = old.brightness; p.contrast = old.contrast; }
     pages[cur] = p;
   }
@@ -598,6 +601,7 @@
   function deleteAt(i) {
     if (i < 0 || i >= pages.length) return;
     pages.splice(i, 1);
+    exported = false;
     if (cur >= pages.length) cur = Math.max(0, pages.length - 1);
     if (!pages.length) { cornerMode = false; showPanel("start"); }
     renderAll();
@@ -767,6 +771,7 @@
   function closeCamera() {
     stopStream();
     $("cam").hidden = true;
+    renderAll();
   }
   function grabFrame() {
     var v = $("camVideo");
@@ -1080,6 +1085,8 @@
     $("textPreview").textContent = preview || "";
     fillShareLinks();
     showPanel("done");
+    if (window.CongCu && CongCu.download) CongCu.download(blob, name);
+    exported = true;
   }
   function toPlain(md) {
     return md.replace(/<!-- (.*?) -->/g, function (_, inner) { return "--- " + inner + " ---"; }).replace(/^#+ /gm, "");
@@ -1186,13 +1193,16 @@
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: lastName, text: tr("scan.shareText") });
+        exported = true;
         setKeyed($("doneMsg"), "scan.shareOk");
         return;
       }
     } catch (e) {
       if (e && e.name === "AbortError") return;
     }
-    setKeyed($("doneMsg"), "scan.shareFail");
+    if (window.CongCu && CongCu.download) CongCu.download(lastBlob, lastName);
+    exported = true;
+    setKeyed($("doneMsg"), "scan.shareDown");
   }
   function shareDb() {
     return new Promise(function (ok, fail) {
@@ -1334,6 +1344,10 @@
     $("btnAgain").addEventListener("click", function () { showPanel("out"); });
     $("btnMore").addEventListener("click", function () { openCamera("batch"); });
     window.addEventListener("knks-lang", function () { refreshKeyed(); fillShareLinks(); renderAll(); });
+    window.addEventListener("beforeunload", function (e) {
+      if (pages.length && !exported) { e.preventDefault(); e.returnValue = ""; }
+    });
+    window.KNKS_HAS_UNSAVED = function () { return pages.length > 0 && !exported; };
     window.addEventListener("pagehide", stopStream);
     showPanel("start");
     refreshDoc();
