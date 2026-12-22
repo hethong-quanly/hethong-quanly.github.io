@@ -387,8 +387,10 @@
     renderLoai();
   };
 
-  /* ---------------- gắn 2 tab vào trang kỹ năng ---------------- */
-  // opts: { linhVuc, tabs:"#tabs", troLy:true, soanQd:true }
+  /* ---------------- gắn tab vào trang kỹ năng ---------------- */
+  // opts: { linhVuc, tabs:"#tabs", troLy:true, soanQd:false }
+  // Tab nhúng «Soạn QĐ phân công KSV» đang ẩn. Bật lại: đặt KNKS.SHOW_SOAN_QD_TAB = true
+  // trước KNKS.attach, hoặc truyền soanQd: true. Module soan-qd-phan-cong.js vẫn được nạp.
   K.attach = function (opts) {
     opts = opts || {};
     var tabs = document.querySelector(opts.tabs || "#tabs");
@@ -397,7 +399,8 @@
     var anchor = panes.length ? panes[panes.length - 1] : tabs;
     var defs = [];
     if (opts.troLy !== false) defs.push({ tab: "troly", label: "Trợ lý ảo kiểm sát VB", mount: K.mountTroLy });
-    if (opts.soanQd !== false && K.mountSoanQd) defs.push({ tab: "soanqd", label: "Soạn QĐ phân công KSV", mount: K.mountSoanQd });
+    var showSoanQdTab = opts.soanQd === true || (opts.soanQd !== false && K.SHOW_SOAN_QD_TAB === true);
+    if (showSoanQdTab && K.mountSoanQd) defs.push({ tab: "soanqd", label: "Soạn QĐ phân công KSV", mount: K.mountSoanQd });
     defs.forEach(function (d) {
       var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.setAttribute("data-tab", d.tab); b.textContent = d.label;
       tabs.appendChild(b);

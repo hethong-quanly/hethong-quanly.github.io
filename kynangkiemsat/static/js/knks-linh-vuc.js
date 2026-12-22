@@ -159,7 +159,7 @@
     [/hành chính/, "Kiểm sát bản án hành chính: đối tượng khởi kiện, thời hiệu, thẩm quyền, đánh giá tính hợp pháp QĐHC/HVHC, án phí, hạn kháng cáo."],
     [/bản án hình sự|ba hs|cáo trạng|kết luận điều tra/, "Kiểm sát bản án/cáo trạng hình sự: tội danh — điều luật, tình tiết, hình phạt, vật chứng, trách nhiệm dân sự, án phí, quyền kháng cáo. Phát hiện mâu thuẫn nhận định/tuyên, sai tên người, sai số liệu."],
     [/bản án dân sự|ba ds/, "Kiểm sát bản án dân sự: thẩm quyền, tư cách đương sự, giải quyết hết yêu cầu, nghĩa vụ thi hành, án phí, hạn kháng cáo."],
-    [/phân công|quyết định phân công/, "Mở tab «Soạn QĐ phân công KSV»: dán Thông báo thụ lý / QĐ THA → Trích xuất → nhập KSV, người ký → Tải .docx và chép dòng sổ."]
+    [/phân công|quyết định phân công/, "Quyết định phân công Kiểm sát viên do lãnh đạo Viện ban hành theo từng khâu công tác. Đối chiếu họ tên, vụ việc, căn cứ và thẩm quyền trước khi trình ký."]
   ];
 
   /* ---------- 5. LĨNH VỰC = gói (văn bản + khâu + mẫu) cho từng trang kỹ năng ---------- */
