@@ -90,13 +90,13 @@
   add("tool.soan-qd-phan-cong.desc", "Tự động đọc và trích xuất thông tin từ Thông báo thụ lý, QĐ thi hành án hình sự/ dân sự và soạn thảo QĐ phân công KSV, trích thông tin để nhập sổ quản lý của khâu công tác.", "Automatically read and extract information from a Notice of acceptance or a decision on the execution of a criminal judgment / enforcement of a civil judgment, draft the Decision assigning a procurator, and pull fields for the section register.");
   add("tool.giai-quyet-kn-tc.title", "Kiểm sát việc giải quyết - giải quyết khiếu nại, tố cáo", "Supervision of settling complaints and denunciations");
   add("tool.giai-quyet-kn-tc.desc", "Tự động tính thời hạn thụ lý, xác minh, giải quyết đơn khiếu nại, tố cáo; kiểm sát hạn CQĐT/Tòa án; bảng tra cứu và quy trình kỹ năng theo BLTTHS, Luật Khiếu nại, Luật Tố cáo và QĐ 50/QĐ-VKSTC 2026. Có thêm Trợ lý ảo kiểm sát văn bản.", "Automatically calculate time limits for accepting, verifying and settling complaints and denunciations; supervise Investigating Agency/Court deadlines; lookup tables and procedural steps under the Criminal Procedure Code, the Law on Complaints, the Law on Denunciations and Decision 50/QD-VKSTC 2026. Also includes the Document Supervision Virtual Assistant.");
-  add("tool.kiem-sat-thads.title", "Kiểm sát thi hành án dân sự", "Supervision of civil judgment enforcement");
+  add("tool.kiem-sat-thads.title", "Kiểm sát thi hành án dân sự, hành chính", "Supervision of civil and administrative judgment enforcement");
   add("tool.kiem-sat-thads.desc", "Tính hạn ra QĐ THA, xác minh, thẩm định giá, bán đấu giá, thu chi tiền; tính phí THA theo Thông tư 72/2026/TT-BTC; tính % hạ giá sau đấu giá không thành; phương pháp kiểm sát kê biên, giao tài sản theo Luật 106/2025, NĐ 151–152/2026. Có thêm Trợ lý ảo kiểm sát văn bản.", "Calculate deadlines for enforcement decisions, verification, valuation, auction and receipts/disbursements; enforcement fees under Circular 72/2026/TT-BTC; price-reduction percentages after a failed auction; methods for supervising attachment and delivery of assets under Law 106/2025 and Decrees 151–152/2026. Also includes the Document Supervision Virtual Assistant.");
   add("tool.kiem-sat-thahs.title", "Kiểm sát thi hành án hình sự", "Supervision of criminal judgment execution");
   add("tool.kiem-sat-thahs.desc", "Hồ sơ tạm giữ, tạm giam, phạm nhân; chế độ ăn, mặc, lễ Tết, căn tin, bếp ăn, lưu ký tiền; tính hạn QĐ THA, giảm án, tha tù theo Luật 127/2025, Luật 128/2025, NĐ 170–213/2026. Biểu mẫu nghiệp vụ theo Quyết định số 259/QĐ-VKSTC ngày 20/7/2023. Có thêm Trợ lý ảo kiểm sát văn bản.", "Records on custody, temporary detention and prisoners; food, clothing, Tet/holiday regimes, canteen, kitchen and cash deposits; deadlines for execution decisions, sentence reduction and early release under Laws 127/2025 and 128/2025 and Decrees 170–213/2026. Professional forms under Decision No. 259/QD-VKSTC of 20/7/2023. Also includes the Document Supervision Virtual Assistant.");
   add("tool.kiem-sat-an-hs.title", "Kiểm sát án hình sự", "Supervision of criminal cases");
   add("tool.kiem-sat-an-hs.desc", "Toàn bộ quá trình THQCT, kiểm sát nguồn tin, phê chuẩn lệnh/QĐ CQĐT, điều tra, truy tố, xét xử theo Quy chế 06, Quy chế 09, BLTTHS, Luật Tổ chức VKSND và quy trình duyệt báo cáo đề xuất của VKSND hai cấp TP Cần Thơ. Biểu mẫu tố tụng theo Thông tư số 03/2026/TT-VKSTC ngày 09/02/2026. Có thêm Trợ lý ảo kiểm sát văn bản.", "The full exercise of the right to prosecute: supervising the handling of sources of crime reports, approving Investigating Agency warrants/decisions, investigation, prosecution and trial under Regulations 06 and 09, the Criminal Procedure Code, the Law on Organization of People's Procuracies, and the two-level approval process of the People's Procuracy of Can Tho City. Procedural forms under Circular No. 03/2026/TT-VKSTC of 09/02/2026. Also includes the Document Supervision Virtual Assistant.");
-  add("tool.kiem-sat-an-ds.title", "Kiểm sát án dân sự", "Supervision of civil cases");
+  add("tool.kiem-sat-an-ds.title", "Kỹ năng kiểm sát án dân sự, án KDTM, Hành chính, Lao động và các việc khác", "Skills for supervising civil, commercial, administrative and labour cases and other matters");
   add("tool.kiem-sat-an-ds.desc", "Phương pháp kiểm sát, tính hạn tố tụng dân sự và bảng tra cứu theo Bộ luật Tố tụng dân sự (sửa bởi Luật 85/2025). Biểu mẫu theo Quyết định số 195/QĐ-VKSTC ngày 30/6/2026 (thay thế Quyết định số 410/QĐ-VKSTC ngày 25/11/2021): tải được 70 mẫu dân sự 01/DS–70/DS; mẫu hành chính, hòa giải, đối thoại chưa có tệp. Quy chế Quyết định 436 ngày 28/11/2025 chưa có toàn văn. Có thêm Trợ lý ảo kiểm sát văn bản.", "Supervision methods, civil-procedure time limits and lookup tables under the Civil Procedure Code (as amended by Law 85/2025). Forms under Decision No. 195/QD-VKSTC of 30/6/2026 (replacing Decision No. 410/QD-VKSTC of 25/11/2021): the 70 civil forms 01/DS–70/DS can be downloaded; administrative, mediation and dialogue forms have no files yet. The full text of Regulation Decision 436 of 28/11/2025 is not yet available. Also includes the Document Supervision Virtual Assistant.");
   add("tool.nghiep-vu-van-phong.title", "Nghiệp vụ văn phòng", "Office work");
   add("tool.nghiep-vu-van-phong.desc", "Văn thư, lưu trữ, tài sản công, lịch trực bảo vệ, thống kê (156 chỉ tiêu, biểu mẫu HS/DS), CNTT, tham mưu báo cáo, thi đua khen thưởng, xây dựng cơ bản. Mục chỉ tiêu gồm điểm KPI theo Quyết định 287/QĐ-VKSTC năm 2026 (Bảng danh mục nhiệm vụ KPI dùng chung) (bản nâng cấp đánh giá nhiệm vụ) và biểu mẫu thống kê theo Quyết định số 358/QĐ-VKSTC ngày 23/9/2025. Tính hạn theo NĐ 30/2020, Luật Lưu trữ 2024, QĐ 358/QĐ-VKSTC ngày 23/9/2025, QĐ 274/2025, TT 05/2026.", "Records management, archives, public assets, security duty roster, statistics (156 indicators, criminal/civil forms), IT, advisory reporting, emulation and rewards, and capital construction. The indicators tab includes KPI scores under Decision 287/QD-VKSTC 2026 (common KPI task catalogue) and statistical forms under Decision No. 358/QD-VKSTC of 23/9/2025. Time limits follow Decree 30/2020, the 2024 Archives Law, Decision 358/QD-VKSTC of 23/9/2025, Decision 274/2025 and Circular 05/2026.");
@@ -524,9 +524,9 @@
 
 
   add("ks.anhs.h1.html", "Kỹ năng kiểm sát <span>án hình sự</span>", "Skills for supervising <span>criminal cases</span>");
-  add("ks.ands.h1.html", "Kỹ năng kiểm sát <span>án dân sự</span>", "Skills for supervising <span>civil cases</span>");
+  add("ks.ands.h1.html", "Kỹ năng kiểm sát <span>án dân sự, án KDTM, Hành chính, Lao động và các việc khác</span>", "Skills for supervising <span>civil, commercial, administrative and labour cases and other matters</span>");
   add("ks.ands.hanhc", "Tính hạn hành chính", "Administrative deadlines");
-  add("ks.thads.h1.html", "Kỹ năng kiểm sát <span>thi hành án dân sự</span>", "Supervision of <span>civil judgment enforcement</span>");
+  add("ks.thads.h1.html", "Kiểm sát <span>thi hành án dân sự, hành chính</span>", "Supervision of <span>civil and administrative judgment enforcement</span>");
   add("ks.thahs.h1.html", "Kỹ năng kiểm sát <span>thi hành án hình sự</span>", "Supervision of <span>criminal judgment execution</span>");
   add("ks.kntc.h1.html", "Kỹ năng giải quyết <span>khiếu nại — tố cáo</span>", "Skills for settling <span>complaints & denunciations</span>");
   add("ks.vbpl.h1.html", "Cơ sở dữ liệu <span>văn bản pháp luật</span>", "Legal <span>Database</span>");
@@ -693,7 +693,9 @@
     "Chỉ tiêu · KPI": "Indicators · KPI",
     "Kỹ năng kiểm sát án hình sự": "Skills for supervising criminal cases",
     "Kỹ năng kiểm sát án dân sự": "Skills for supervising civil cases",
+    "Kỹ năng kiểm sát án dân sự, án KDTM, Hành chính, Lao động và các việc khác": "Skills for supervising civil, commercial, administrative and labour cases and other matters",
     "Kỹ năng kiểm sát thi hành án dân sự": "Supervision of civil judgment enforcement",
+    "Kiểm sát thi hành án dân sự, hành chính": "Supervision of civil and administrative judgment enforcement",
     "Kỹ năng kiểm sát thi hành án hình sự": "Supervision of criminal judgment execution",
     "Kỹ năng giải quyết khiếu nại — tố cáo": "Skills for settling complaints and denunciations",
     "Kỹ năng giải quyết khiếu nại, tố cáo": "Skills for settling complaints and denunciations",
@@ -971,7 +973,7 @@
     var list = ["i18n/pack-core.js"];
     if (/CoSoVanBanPhapLuat/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
-    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js");
+    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
     else if (/\/Tool\/|\/Data\/|\/AnDanh\//.test(path) || /TinhTuoiThoiHan|HuongDan|Slide|SoanQd|TroLyAo|App_DS|App_tinh|FileRenamer|DocxToMd|PdfToMd|AnDanh/.test(path)) {
       list.push("i18n/pack-tools.js", "i18n/pack-2026-12.js");
     }
@@ -1518,8 +1520,8 @@
     "Tool/NghiepVuVanPhong/index.html": "ks.vp.title"
   };
   add("ks.anhs.title", "Kỹ năng kiểm sát án hình sự — Kỹ năng Kiểm sát", "Supervision of criminal cases — Prosecutorial Skills");
-  add("ks.ands.title", "Kỹ năng kiểm sát án dân sự — Kỹ năng Kiểm sát", "Supervision of civil cases — Prosecutorial Skills");
-  add("ks.thads.title", "Kỹ năng kiểm sát thi hành án dân sự — Kỹ năng Kiểm sát", "Supervision of civil judgment enforcement — Prosecutorial Skills");
+  add("ks.ands.title", "Kỹ năng kiểm sát án dân sự, án KDTM, Hành chính, Lao động và các việc khác — Kỹ năng Kiểm sát", "Skills for supervising civil, commercial, administrative and labour cases and other matters — Prosecutorial Skills");
+  add("ks.thads.title", "Kiểm sát thi hành án dân sự, hành chính — Kỹ năng Kiểm sát", "Supervision of civil and administrative judgment enforcement — Prosecutorial Skills");
   add("ks.thahs.title", "Kỹ năng kiểm sát thi hành án hình sự — Kỹ năng Kiểm sát", "Supervision of criminal judgment execution — Prosecutorial Skills");
   add("ks.kntc.title", "Kỹ năng giải quyết khiếu nại, tố cáo — Kỹ năng Kiểm sát", "Settlement of complaints & denunciations — Prosecutorial Skills");
   add("ks.vbpl.title", "Cơ sở dữ liệu văn bản pháp luật — Kỹ năng Kiểm sát", "Legal Database — procuratorial Skills");

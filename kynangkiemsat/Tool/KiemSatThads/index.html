@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kỹ năng kiểm sát thi hành án dân sự — Kỹ năng Kiểm sát</title>
+  <title>Kiểm sát thi hành án dân sự, hành chính — Kỹ năng Kiểm sát</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../theme-tool.css" />
@@ -35,6 +35,8 @@ input, textarea { width:100%; min-height:42px; border:1px solid var(--line); bor
 .chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 .tab { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:800; }
 .tab.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.sec { min-height:44px; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; font-weight:800; text-align:left; }
+.sec.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-weight:700; font-size:13px; }
 .hero { border:1px solid #e2e8f0; border-radius:14px; padding:14px; background:var(--paper); }
 .hero b { display:block; font-family:ui-monospace,Menlo,monospace; font-size:18px; color:var(--navy); margin:6px 0; }
@@ -64,10 +66,15 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
   <header class="hdr">
     <div class="hdr-icon">DS</div>
     <div>
-      <h1 data-i18n-html="ks.thads.h1.html">Kỹ năng kiểm sát <span>thi hành án dân sự</span></h1>
+      <h1 data-i18n-html="ks.thads.h1.html">Kiểm sát <span>thi hành án dân sự, hành chính</span></h1>
     </div>
   </header>
   <div class="wrap">
+    <div class="row no-print" id="secs">
+      <button class="sec on" data-sec="ds" type="button">Kiểm sát thi hành án dân sự</button>
+      <button class="sec" data-sec="hc" type="button">Kiểm sát thi hành án hành chính</button>
+    </div>
+    <div id="sec-ds">
     <p class="muted">Tính hạn ra QĐ THA, xác minh, thẩm định giá, bán đấu giá, thu chi tiền; tính phí THA theo Thông tư 72/2026/TT-BTC; tính % hạ giá sau đấu giá không thành; phương pháp kiểm sát kê biên, giao tài sản theo Luật 106/2025, NĐ 151–152/2026. Đối chiếu văn bản gốc trước khi kiến nghị, kháng nghị.</p>
     
     <div class="row no-print" id="tabs">
@@ -131,6 +138,8 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
     </div>
     <div id="pane-tra" class="hide"><div class="card"><p class="kicker">Bảng tra cứu thời hạn THADS</p><input id="mq" placeholder="Lọc: 05 ngày làm việc, phí THA, hạ giá, kê biên, Điều 5…" /><div class="grid g2" id="matrix" style="margin-top:10px"></div></div></div>
     <div id="pane-so" class="hide"><div class="card"><p class="kicker">Sổ việc trên máy này</p><div id="soList"></div></div></div>
+    </div>
+    <div id="sec-hc" class="hide"><div id="pane-thahc"></div></div>
 
     <p class="foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
   </div>
@@ -1995,6 +2004,80 @@ var Thads = (() => {
     if (tab === "phi") { renderPhiChips(); renderPhi(); }
   });
   renderPp(); renderTracks(); renderOpts(); renderOut(); renderMatrix(); renderHa(); renderPhiChips(); renderPhi();
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById("pane-thahc");
+  var secs = document.getElementById("secs");
+  function esc(s) {
+    return String(s).replace(/&/g, "&" + "amp;").replace(/</g, "&" + "lt;").replace(/>/g, "&" + "gt;");
+  }
+  var INTRO = "Phương pháp kiểm sát thi hành án hành chính theo Luật Tố tụng hành chính số 93/2015/QH13 (văn bản hợp nhất 109/VBHN-VPQH ngày 27/8/2025, đã gồm Luật 85/2025/QH15), Nghị định 71/2016/NĐ-CP ngày 01/7/2016, Luật Tổ chức Viện kiểm sát nhân dân (văn bản hợp nhất 14/VBHN-VPQH ngày 06/02/2026), Thông tư liên tịch 08/2026/TTLT-VKSNDTC-TANDTC và Thông tư 05/2026/TT-BTP. Quy chế 810/QĐ-VKSTC ngày 20/12/2016 và Quyết định 94/QĐ-VKSTC ngày 22/3/2021 áp dụng cho kiểm sát thi hành án dân sự và thi hành án hành chính; toàn văn chưa có trong ứng dụng nên không trích điều. Đối chiếu văn bản gốc trước khi kiến nghị, kháng nghị.";
+  var METHODS = [
+    { title: "Kiểm sát văn bản", body: "Đối chiếu bản án, quyết định được thi hành theo Điều 309 Luật Tố tụng hành chính. Phần tài sản thi hành theo pháp luật thi hành án dân sự (điểm h khoản 1 Điều 311), không đưa vào mục này. Khi Tòa án ra quyết định buộc thi hành án, Tòa án đã xét xử sơ thẩm gửi quyết định cho Viện kiểm sát cùng cấp ngay sau khi ra quyết định (Điều 19 Thông tư liên tịch 08/2026/TTLT-VKSNDTC-TANDTC; khoản 2 Điều 312)." },
+    { title: "Theo dõi thời hạn", body: "Người phải thi hành án thi hành ngay bản án, quyết định về danh sách cử tri và biện pháp khẩn cấp tạm thời. Các trường hợp còn lại tại điểm a, b, c, d và đ khoản 1 Điều 311: 30 ngày kể từ ngày nhận bản án, quyết định. Quá hạn thì người được thi hành án có quyền đề nghị Tòa án đã xét xử sơ thẩm ra quyết định buộc thi hành án." },
+    { title: "Yêu cầu và kiến nghị", body: "Viện kiểm sát kiểm sát việc tuân theo pháp luật của đương sự, cơ quan, tổ chức, cá nhân liên quan để việc thi hành kịp thời, đầy đủ, đúng pháp luật. Viện kiểm sát kiến nghị cơ quan, tổ chức, cá nhân có nghĩa vụ thi hành và cơ quan, tổ chức cấp trên trực tiếp tổ chức thi hành nghiêm (Điều 315). Khi kiểm sát thi hành án dân sự, thi hành án hành chính, Viện kiểm sát có các nhiệm vụ, quyền hạn tại Điều 28 Luật Tổ chức Viện kiểm sát nhân dân, gồm yêu cầu ra quyết định, thi hành, tự kiểm tra và cung cấp hồ sơ." },
+    { title: "Trực tiếp kiểm sát", body: "Điều 28 Luật Tổ chức Viện kiểm sát nhân dân quy định trực tiếp kiểm sát việc thi hành án của cơ quan thi hành án dân sự, Chấp hành viên và cơ quan, tổ chức, cá nhân có liên quan, và kiểm sát hồ sơ thi hành án. Quyết định 94/QĐ-VKSTC ngày 22/3/2021 ban hành quy trình, kỹ năng trực tiếp kiểm sát tại cơ quan thi hành án dân sự và kiểm sát giải quyết khiếu nại, tố cáo về thi hành án dân sự, thi hành án hành chính. Chưa đưa các bước chi tiết của Quyết định 94 vào trang này vì chưa có toàn văn trong kho." },
+    { title: "Kiến nghị — kháng nghị", body: "Chậm thi hành, không chấp hành, chấp hành không đúng hoặc không đầy đủ thì kiến nghị khắc phục và xử lý trách nhiệm. Nghị định 71/2016/NĐ-CP quy định xử lý kỷ luật, xử phạt vi phạm hành chính và truy cứu trách nhiệm hình sự. Phát hiện dấu hiệu tội phạm thì chuyển thông tin cho cơ quan có thẩm quyền. Hướng dẫn 29/HD-VKSTC ngày 24/10/2025 yêu cầu rà soát, phúc tra kiến nghị về thi hành án hành chính đã ban hành từ 01/10/2022 đến 30/9/2025, và tập trung bản án, quyết định hành chính liên quan đến đất đai chưa được thi hành." }
+  ];
+  var STEPS = [
+    { n: "01", title: "Xác định bản án, quyết định được thi hành", body: "Điều 309: bản án, quyết định sơ thẩm không bị kháng cáo, kháng nghị đã có hiệu lực; bản án, quyết định phúc thẩm; quyết định giám đốc thẩm, tái thẩm; quyết định theo thủ tục đặc biệt của Hội đồng Thẩm phán Tòa án nhân dân tối cao; quyết định áp dụng biện pháp khẩn cấp tạm thời dù có khiếu nại, kiến nghị. Điều 310: người được thi hành án, người phải thi hành án, người có quyền lợi, nghĩa vụ liên quan và cơ quan thi hành án dân sự được yêu cầu giải thích; Tòa án có văn bản giải thích trong 15 ngày kể từ ngày nhận yêu cầu." },
+    { n: "02", title: "Kiểm sát thời hạn tự nguyện", body: "Khoản 2 Điều 311: thi hành ngay đối với điểm e và điểm g khoản 1; 30 ngày đối với điểm a, b, c, d và đ. Cơ quan phải thi hành thông báo kết quả bằng văn bản cho Tòa án đã xét xử sơ thẩm và cơ quan thi hành án dân sự có thẩm quyền. Nghị định 71 Điều 10: trong 03 ngày làm việc kể từ ngày hết thời hạn tự nguyện, cơ quan phải thi hành thông báo tình hình, kết quả cho Tòa án đã xét xử sơ thẩm, Viện kiểm sát và cơ quan thi hành án dân sự, đồng thời báo cáo cơ quan cấp trên trực tiếp. Nghị định còn ghi cơ quan thi hành án dân sự cùng cấp với Tòa án đã xét xử sơ thẩm; Luật 85/2025/QH15 đã đổi cụm từ trên Luật thành cơ quan thi hành án dân sự có thẩm quyền. Đối chiếu cả hai văn bản." },
+    { n: "03", title: "Quyết định buộc thi hành án", body: "Khoản 1 Điều 312: trong 01 năm kể từ ngày hết thời hạn tại điểm b khoản 2 Điều 311 mà người phải thi hành án không tự nguyện thi hành, người được thi hành án có quyền đề nghị Tòa án đã xét xử sơ thẩm ra quyết định buộc thi hành. Thời gian trở ngại khách quan hoặc sự kiện bất khả kháng không tính vào thời hạn này. Khoản 2 Điều 312: trong 05 ngày làm việc kể từ ngày nhận đơn, Tòa án ra quyết định buộc thi hành án hành chính và gửi người phải thi hành, người được thi hành, thủ trưởng cơ quan cấp trên trực tiếp và Viện kiểm sát cùng cấp; đồng thời gửi cơ quan thi hành án dân sự nơi Tòa án đã xét xử sơ thẩm để theo dõi." },
+    { n: "04", title: "Theo dõi của cơ quan thi hành án dân sự", body: "Nghị định 71 Điều 14: cơ quan thi hành án dân sự tiếp nhận bản án, quyết định, phân công Chấp hành viên theo dõi. Trong 05 ngày làm việc kể từ ngày nhận bản án, quyết định, ra thông báo tự nguyện thi hành án; với điểm e và điểm g khoản 1 Điều 311 thì ra thông báo ngay. Trong 03 ngày làm việc kể từ ngày nhận quyết định buộc thi hành, Chấp hành viên làm việc với người phải thi hành án và lập biên bản. Chấp hành viên lập hồ sơ theo dõi. Nghị định 71 Điều 3 khoản 1: thi hành án hành chính là việc thi hành bản án, quyết định về vụ án hành chính được thi hành theo Điều 309, trừ quyết định về phần tài sản." },
+    { n: "05", title: "Chỉ đạo của cấp trên và thông báo kết quả", body: "Nghị định 71 Điều 12: khi nhận quyết định buộc thi hành, người phải thi hành án thi hành ngay; trong 05 ngày làm việc kể từ ngày thi hành xong, thông báo kết quả cho Tòa án đã xét xử sơ thẩm, Viện kiểm sát và cơ quan thi hành án dân sự. Điều 13: trong 03 ngày làm việc kể từ ngày nhận quyết định buộc thi hành, người đứng đầu cơ quan cấp trên trực tiếp ban hành văn bản chỉ đạo; văn bản chỉ đạo gửi Tòa án, Viện kiểm sát và cơ quan thi hành án dân sự. Điều 7 và Điều 8: xem xét xử lý trách nhiệm theo kiến nghị và thông báo kết quả trong 05 ngày làm việc." },
+    { n: "06", title: "Xử lý trách nhiệm và công khai", body: "Điều 314 Luật Tố tụng hành chính: cố ý không chấp hành bản án, quyết định của Tòa án hoặc quyết định buộc thi hành án thì tùy trường hợp bị xử lý kỷ luật, xử phạt vi phạm hành chính hoặc truy cứu trách nhiệm hình sự. Nghị định 71 Điều 30: trong 05 ngày làm việc kể từ ngày nhận quyết định buộc thi hành, tổ chức công khai quyết định theo điều này; trong 02 ngày làm việc kể từ ngày nhận thông báo thi hành xong thì chấm dứt công khai. Điều 31: không xét thi đua, khen thưởng và không đánh giá, phân loại ở mức hoàn thành tốt hoặc hoàn thành xuất sắc đối với cán bộ, công chức, viên chức vi phạm pháp luật về thi hành án hành chính. Công văn 85/TTg-V.I ngày 23/01/2026 yêu cầu Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân cấp tỉnh chỉ đạo thi hành dứt điểm bản án, quyết định hành chính mà mình là bên phải thi hành, và phối hợp với Viện kiểm sát, cơ quan thi hành án dân sự." }
+  ];
+  var LOOKUP = [
+    ["Ngày nhận bản án, quyết định — danh sách cử tri hoặc biện pháp khẩn cấp tạm thời", "Thi hành ngay", "Điểm e, điểm g khoản 1 và điểm a khoản 2 Điều 311 Luật Tố tụng hành chính"],
+    ["Ngày nhận bản án, quyết định — các trường hợp điểm a, b, c, d, đ khoản 1 Điều 311", "30 ngày tự nguyện", "Điểm b khoản 2 Điều 311"],
+    ["Ngày hết thời hạn tự nguyện", "03 ngày làm việc thông báo kết quả cho Tòa án, Viện kiểm sát, cơ quan thi hành án dân sự", "Điều 10 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày cơ quan thi hành án dân sự nhận bản án, quyết định", "05 ngày làm việc ra thông báo tự nguyện; điểm e và điểm g thì ra ngay", "Khoản 2 Điều 14 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày hết thời hạn 30 ngày mà chưa thi hành", "01 năm để đề nghị quyết định buộc thi hành án", "Khoản 1 Điều 312"],
+    ["Ngày Tòa án nhận đơn yêu cầu buộc thi hành", "05 ngày làm việc ra quyết định buộc thi hành án hành chính", "Khoản 2 Điều 312"],
+    ["Ngày Tòa án ra quyết định buộc thi hành", "Gửi Viện kiểm sát cùng cấp ngay sau khi ra quyết định", "Điều 19 Thông tư liên tịch 08/2026/TTLT-VKSNDTC-TANDTC"],
+    ["Ngày nhận quyết định buộc thi hành", "03 ngày làm việc để cấp trên trực tiếp ban hành văn bản chỉ đạo", "Khoản 1 Điều 13 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày nhận quyết định buộc thi hành", "03 ngày làm việc để Chấp hành viên làm việc với người phải thi hành án", "Khoản 3 Điều 14 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày thi hành xong sau quyết định buộc thi hành", "05 ngày làm việc thông báo kết quả", "Khoản 3 Điều 12 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày nhận yêu cầu giải thích bản án, quyết định", "15 ngày để Tòa án có văn bản giải thích", "Khoản 4 Điều 310"],
+    ["Ngày nhận kiến nghị xử lý trách nhiệm", "05 ngày làm việc thông báo kết quả", "Khoản 3 Điều 7 và khoản 3 Điều 8 Nghị định 71/2016/NĐ-CP"],
+    ["Ngày nhận quyết định buộc thi hành án", "05 ngày làm việc để công khai; 02 ngày làm việc để chấm dứt công khai sau khi thi hành xong", "Điều 30 Nghị định 71/2016/NĐ-CP"]
+  ];
+  var NOTES = [
+    "Thông tư 05/2026/TT-BTP ngày 15/5/2026, hiệu lực 01/7/2026, quy định thống kê thi hành án dân sự và theo dõi thi hành án hành chính. Thông tư căn cứ Nghị định 71/2016/NĐ-CP. Không chép biểu mẫu thống kê vì phụ lục chưa được đối chiếu từng biểu.",
+    "Công báo ghi Nghị định 71/2016/NĐ-CP chưa có văn bản sửa đổi, bổ sung. Nghị định 71 Điều 35 vẫn ghi Cục Thi hành án dân sự cấp tỉnh và Chi cục Thi hành án dân sự cấp huyện. Đối chiếu tổ chức cơ quan thi hành án dân sự đang áp dụng trước khi kiến nghị.",
+    "Hướng dẫn 29/HD-VKSTC ngày 24/10/2025 là hướng dẫn công tác kiểm sát thi hành án dân sự, hành chính năm 2026. Toàn văn hướng dẫn chưa có trong ứng dụng; nội dung trên lấy từ bài của Tạp chí Kiểm sát ngày 30/10/2025.",
+    "Quy chế 810/QĐ-VKSTC ngày 20/12/2016 đang được VKSND tối cao nêu là cần tổng kết để sửa đổi. Chưa thấy quyết định thay thế trên nguồn đã mở. Không trích điều của quy chế."
+  ];
+  function render() {
+    if (!box) return;
+    var methods = METHODS.map(function (m) {
+      return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(m.title) + '</p><p class="muted">' + esc(m.body) + "</p></div>";
+    }).join("");
+    var steps = STEPS.map(function (s) {
+      return '<div class="step"><div class="num">' + esc(s.n) + "</div><div><b>" + esc(s.title) + '</b><div class="muted">' + esc(s.body) + "</div></div></div>";
+    }).join("");
+    var rows = LOOKUP.map(function (r) {
+      return "<tr><td><b>" + esc(r[0]) + "</b><div class='muted' style='font-size:10px'>" + esc(r[2]) + "</div></td><td>" + esc(r[1]) + "</td></tr>";
+    }).join("");
+    var notes = NOTES.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+    box.innerHTML = '<p class="muted">' + esc(INTRO) + '</p><div class="grid g2">' + methods + '</div><div class="card"><p class="kicker">Trình tự kiểm sát thi hành án hành chính</p>' + steps + '</div><div class="card"><p class="kicker">Bảng tra cứu thời hạn thi hành án hành chính</p><div style="overflow:auto"><table><thead><tr><th>Mốc</th><th>Thời hạn</th></tr></thead><tbody>' + rows + "</tbody></table></div></div><div class='card'><p class='kicker'>Lưu ý khi áp dụng</p><ul>" + notes + "</ul></div>";
+  }
+  function show(id) {
+    document.querySelectorAll("[data-sec]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-sec") === id); });
+    document.getElementById("sec-ds").classList.toggle("hide", id !== "ds");
+    document.getElementById("sec-hc").classList.toggle("hide", id !== "hc");
+    if (id === "hc") render();
+  }
+  if (secs) secs.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sec]");
+    if (b) show(b.getAttribute("data-sec"));
+  });
+  render();
+  window.addEventListener("knks-lang", function () {
+    if (!document.getElementById("sec-hc").classList.contains("hide")) render();
+  });
 })();
 </script>
 <!-- KNKS: Trợ lý ảo Kiểm sát văn bản tư pháp + Soạn QĐ phân công KSV (module dùng chung, lĩnh vực thads) -->

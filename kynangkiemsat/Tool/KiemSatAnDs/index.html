@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kỹ năng kiểm sát án dân sự — Kỹ năng Kiểm sát</title>
+  <title>Kỹ năng kiểm sát án dân sự, án KDTM, Hành chính, Lao động và các việc khác — Kỹ năng Kiểm sát</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../theme-tool.css" />
@@ -35,6 +35,8 @@ input, textarea { width:100%; min-height:42px; border:1px solid var(--line); bor
 .chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 .tab { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:800; }
 .tab.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.sec { min-height:44px; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; font-weight:800; text-align:left; }
+.sec.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-weight:700; font-size:13px; }
 .hero { border:1px solid #e2e8f0; border-radius:14px; padding:14px; background:var(--paper); }
 .hero b { display:block; font-family:ui-monospace,Menlo,monospace; font-size:18px; color:var(--navy); margin:6px 0; }
@@ -68,17 +70,21 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
   <header class="hdr">
     <div class="hdr-icon">AD</div>
     <div>
-      <h1 data-i18n-html="ks.ands.h1.html">Kỹ năng kiểm sát <span>án dân sự</span></h1>
+      <h1 data-i18n-html="ks.ands.h1.html">Kỹ năng kiểm sát <span>án dân sự, án KDTM, Hành chính, Lao động và các việc khác</span></h1>
     </div>
   </header>
   <div class="wrap">
+    <div class="row no-print" id="secs">
+      <button class="sec on" data-sec="ds" type="button">Kỹ năng kiểm sát án dân sự</button>
+      <button class="sec" data-sec="khac" type="button">Kỹ năng kiểm sát án KDTM, Hành chính, Lao động và các việc khác theo quy định pháp luật</button>
+    </div>
+    <div id="sec-ds">
     <p class="muted">Phương pháp kiểm sát, tính hạn và bảng tra cứu theo Bộ luật Tố tụng dân sự năm 2015, sửa bởi Luật 85/2025/QH15. Biểu mẫu theo Quyết định số 195/QĐ-VKSTC ngày 30/6/2026 (thay thế Quyết định số 410/QĐ-VKSTC ngày 25/11/2021): tải được 70 mẫu dân sự 01/DS–70/DS; mẫu hành chính, hòa giải, đối thoại chưa có tệp theo Quyết định 195. Quy chế Quyết định 436/QĐ-VKSTC ngày 28/11/2025 chưa có toàn văn nên không trích điều của quy chế. Đối chiếu văn bản gốc trước khi phân công, kiến nghị, kháng nghị.</p>
     
     <div class="row no-print" id="tabs">
       <button class="tab on" data-tab="phuongphap" type="button">Phương pháp kiểm sát</button>
       <button class="tab" data-tab="bieu" type="button">Biểu mẫu QĐ 195</button>
       <button class="tab" data-tab="tinh" type="button">Tính hạn</button>
-      <button class="tab" data-tab="hanhc" data-i18n="ks.ands.hanhc" type="button">Tính hạn hành chính</button>
       <button class="tab" data-tab="tra" type="button">Bảng tra cứu</button>
     </div>
     <div id="pane-phuongphap"></div>
@@ -108,8 +114,16 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
       <div class="card"><p class="kicker">3. Ngày trên hồ sơ</p><label>Mốc</label><input id="moc" type="date" /></div>
       <div id="out"></div>
     </div>
-    <div id="pane-hanhc" class="hide" data-no-i18n></div>
     <div id="pane-tra" class="hide"><div class="card"><p class="kicker">Bảng tra cứu thời hạn tố tụng dân sự</p><input id="mq" placeholder="Lọc: 15 ngày, trả đơn, giám đốc thẩm, Điều 280…" /><div id="matrix" style="margin-top:10px"></div></div></div>
+    </div>
+    <div id="sec-khac" class="hide">
+      <div id="pane-khac"></div>
+      <div class="row no-print" id="tabs-khac">
+        <button class="tab on" data-tab-khac="noidung" type="button">Phương pháp kiểm sát</button>
+        <button class="tab" data-tab-khac="hanhc" data-i18n="ks.ands.hanhc" type="button">Tính hạn hành chính</button>
+      </div>
+      <div id="pane-hanhc" class="hide" data-no-i18n></div>
+    </div>
 
     <p class="foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
   </div>
@@ -887,28 +901,46 @@ var KsDs = (() => {
   }
   function renderPp() {
     const warn = '<div class="card" style="background:#fffbeb;border-color:#fcd34d"><p class="kicker">' + esc(S.QD436) + "</p><p class='muted'>" + esc(S.QD436_NOTE) + "</p></div>";
-    const DS_PP_CAM = ["ds-tuan-thu", "ds-tham-gia", "ds-pt-gdt", "ds-tu-don", "ds-chuan-bi", "ds-phien", "ds-kn-pt", "ds-gdt", "ds-khong-hc"];
-    const DS_KHUNG_CAM = ["", "ds-phan-cong", "ds-ks-don", "ds-khung-tg", "ds-kien-nghi", "ds-hc-kdtm"];
-    const cards = S.PHUONG_PHAP.map(function (c, i) {
+    const DS_PP_CAM = ["ds-tuan-thu", "ds-tham-gia", "ds-pt-gdt", "ds-tu-don", "ds-chuan-bi", "ds-phien", "ds-kn-pt", "ds-gdt"];
+    const DS_KHUNG_CAM = ["", "ds-phan-cong", "ds-ks-don", "ds-khung-tg", "ds-kien-nghi"];
+    const cards = S.PHUONG_PHAP.filter(function (c) { return c.title !== "Không lấy hạn này cho án hành chính"; }).map(function (c, i) {
       return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + "</p><p class='muted'>" + esc(c.body) + '</p><div class="row no-print"><button class="btn" type="button" data-cam-nang="' + DS_PP_CAM[i] + '">Tài liệu tham khảo</button></div></div>';
     }).join("");
-    const khung = S.KHUNG_BLTTDS.map(function (c, i) {
+    const khung = S.KHUNG_BLTTDS.filter(function (c) { return c.title !== "Hành chính, kinh doanh, lao động, việc khác"; }).map(function (c, i) {
       const btn = DS_KHUNG_CAM[i] ? '<div class="row no-print"><button class="btn" type="button" data-cam-nang="' + DS_KHUNG_CAM[i] + '">Tài liệu tham khảo</button></div>' : "";
       return '<div class="card teal" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + "</p><p class='muted'>" + esc(c.body) + "</p>" + btn + "</div>";
     }).join("");
     const DS_EXTRA = [
-      { id: "ds-hanh-chinh", title: "Hành chính — Khiếu kiện, quyết định hành chính", body: "Câu hỏi – đáp về khiếu kiện, quyết định hành chính và thi hành án hành chính trong Cẩm nang tra cứu, bản 01/11/2026." },
       { id: "ds-dat-dai", title: "DÂN SỰ • Đất đai, GCN, chuyển nhượng", body: "Câu hỏi – đáp về đất đai, giấy chứng nhận và chuyển nhượng trong Cẩm nang tra cứu, bản 01/11/2026." },
       { id: "ds-hon-nhan", title: "DÂN SỰ • Hôn nhân, ly hôn, cấp dưỡng", body: "Câu hỏi – đáp về hôn nhân, ly hôn và cấp dưỡng trong Cẩm nang tra cứu, bản 01/11/2026." },
       { id: "ds-thua-ke", title: "DÂN SỰ • Thừa kế, di chúc, di sản", body: "Câu hỏi – đáp về thừa kế, di chúc và di sản trong Cẩm nang tra cứu, bản 01/11/2026." },
       { id: "ds-tranh-chap", title: "DÂN SỰ • Tranh chấp, hợp đồng, tài sản", body: "Câu hỏi – đáp về tranh chấp, hợp đồng và tài sản trong Cẩm nang tra cứu, bản 01/11/2026." },
-      { id: "ds-boi-thuong", title: "DÂN SỰ • Bồi thường, hợp đồng, tài sản", body: "Câu hỏi – đáp về bồi thường thiệt hại và hợp đồng trong Cẩm nang tra cứu, bản 01/11/2026." },
-      { id: "ds-lao-dong", title: "DÂN SỰ • Lao động, BHXH", body: "Câu hỏi – đáp về lao động và bảo hiểm xã hội trong Cẩm nang tra cứu, bản 01/11/2026." }
+      { id: "ds-boi-thuong", title: "DÂN SỰ • Bồi thường, hợp đồng, tài sản", body: "Câu hỏi – đáp về bồi thường thiệt hại và hợp đồng trong Cẩm nang tra cứu, bản 01/11/2026." }
     ];
     const extra = DS_EXTRA.map(function (c) {
       return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + '</p><p class="muted">' + esc(c.body) + '</p><div class="row no-print"><button class="btn" type="button" data-cam-nang="' + c.id + '">Tài liệu tham khảo</button></div></div>';
     }).join("");
-    el("pane-phuongphap").innerHTML = warn + '<div class="grid g2" style="margin-top:10px">' + cards + '</div><div class="grid g2" style="margin-top:10px">' + khung + '</div><div class="grid g2" style="margin-top:10px">' + extra + "</div>";
+    el("pane-phuongphap").innerHTML = warn + '<p class="muted" style="margin-top:10px">Án kinh doanh thương mại, hành chính, lao động và các việc khác theo pháp luật nằm ở mục thứ hai của trang này. Hạn tố tụng dân sự không dùng để áp cho án hành chính.</p><div class="grid g2" style="margin-top:10px">' + cards + '</div><div class="grid g2" style="margin-top:10px">' + khung + '</div><div class="grid g2" style="margin-top:10px">' + extra + "</div>";
+  }
+  function renderKhac() {
+    const moved = S.PHUONG_PHAP.filter(function (c) { return c.title === "Không lấy hạn này cho án hành chính"; }).concat(S.KHUNG_BLTTDS.filter(function (c) { return c.title === "Hành chính, kinh doanh, lao động, việc khác"; }));
+    const cards = [
+      { title: "Phạm vi mục này", body: "Mục này gồm kiểm sát việc giải quyết vụ án kinh doanh thương mại, vụ án hành chính, vụ việc lao động và các việc khác theo quy định pháp luật. Án dân sự, hôn nhân và gia đình nằm ở mục thứ nhất. Luật Tổ chức Viện kiểm sát nhân dân (văn bản hợp nhất 14/VBHN-VPQH ngày 06/02/2026) ghi kiểm sát việc giải quyết các vụ án hành chính, vụ việc dân sự, hôn nhân và gia đình, kinh doanh, thương mại, lao động và những việc khác theo quy định của pháp luật." },
+      { title: "Kinh doanh thương mại và lao động", body: "Quyết định số 436/QĐ-VKSTC ngày 28/11/2025 ban hành Quy chế công tác kiểm sát việc giải quyết các vụ việc dân sự. Bài của Tạp chí Kiểm sát và Báo Bảo vệ pháp luật nêu phạm vi gồm dân sự, hôn nhân và gia đình, kinh doanh, thương mại, lao động. Không có quy chế kinh doanh thương mại hoặc lao động riêng. Toàn văn chưa công bố nên không trích điều. Quyết định số 436/QĐ-VKSTC ngày 09/12/2020 là quy trình kiểm sát giải quyết phá sản, không phải quy chế ngày 28/11/2025. Chuẩn bị xét xử vụ án kinh doanh thương mại và lao động: 02 tháng kể từ thụ lý, gia hạn không quá 01 tháng (điểm b khoản 1 Điều 203 Bộ luật Tố tụng dân sự, văn bản hợp nhất 99/VBHN-VPQH). Thời hiệu tranh chấp thương mại: 02 năm, trừ điểm e khoản 1 Điều 237 Luật Thương mại (văn bản hợp nhất 113/VBHN-VPQH). Thời hiệu lao động: 06 tháng yêu cầu hòa giải viên, 09 tháng Hội đồng trọng tài, 01 năm Tòa án (Điều 190 Bộ luật Lao động, văn bản hợp nhất 125/VBHN-VPQH). Thông tư liên tịch 07/2026/TTLT-VKSNDTC-TANDTC áp dụng cho dân sự, kinh doanh thương mại, lao động; hiệu lực 01/5/2026." },
+      { title: "Vụ án hành chính", body: "Quyết định 11/QĐ-VKSTC ngày 30/6/2026 ban hành Quy chế kiểm sát việc giải quyết các vụ án hành chính, thay Quy chế 282/QĐ-VKSTC ngày 01/8/2017, hiệu lực từ ngày ký. Toàn văn chưa công bố. Bài của VKSND tỉnh Đắk Lắk (cập nhật 14/7/2026) nêu Điều 9, 15, 16, 18 và 22: kiểm sát quyết định công nhận hoặc không công nhận đối thoại thành; kiểm sát thu thập chứng cứ, dẫn Điều 23 Thông tư liên tịch 08/2026; kiểm sát quyết định công nhận đối thoại thành theo các điều 134 đến 140 Luật Tố tụng hành chính; nghiên cứu hồ sơ và yêu cầu Tòa án thu thập chứng cứ. Không trích điều ngoài các điều đã công bố. Thời hạn tố tụng hành chính xem bảng tính hạn của mục này, không lấy hạn Bộ luật Tố tụng dân sự." },
+      { title: "Các việc khác theo pháp luật", body: "Hướng dẫn số 28/HD-VKSTC ngày 24/10/2025 của VKSND tối cao (Vụ 10) về công tác kiểm sát việc giải quyết vụ án hành chính, vụ việc kinh doanh thương mại, lao động, phá sản và các việc khác theo quy định của pháp luật năm 2026. Bài của Tạp chí Kiểm sát ngày 28/10/2025 nêu hướng dẫn yêu cầu kiểm sát viên nắm hồ sơ, phát biểu tại phiên tòa, kiến nghị, kháng nghị có căn cứ; vụ việc phức tạp, liên quan lợi ích Nhà nước, lợi ích công cộng hoặc nhóm yếu thế thì Viện trưởng nghe báo cáo trước khi kháng nghị. Toàn văn hướng dẫn chưa có trong ứng dụng nên không trích điều. Biện pháp xử lý hành chính dùng Pháp lệnh 09/2014 và mẫu 01/PL09–21/PL09 kèm Quyết định 410, chỉ để tham khảo vì Quyết định 195 đã thay hệ thống biểu mẫu và chưa có tệp mẫu hành chính, hòa giải, đối thoại." }
+    ].concat(moved);
+    const html = cards.map(function (c) {
+      return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + '</p><p class="muted">' + esc(c.body) + "</p></div>";
+    }).join("");
+    const extra = [
+      { id: "ds-hanh-chinh", title: "Hành chính — Khiếu kiện, quyết định hành chính", body: "Câu hỏi – đáp về khiếu kiện, quyết định hành chính và thi hành án hành chính trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-hc-kdtm", title: "Hành chính, kinh doanh thương mại", body: "Câu hỏi – đáp về hành chính và kinh doanh thương mại trong Cẩm nang tra cứu, bản 01/11/2026." },
+      { id: "ds-lao-dong", title: "Lao động, BHXH", body: "Câu hỏi – đáp về lao động và bảo hiểm xã hội trong Cẩm nang tra cứu, bản 01/11/2026." }
+    ].map(function (c) {
+      return '<div class="card" style="margin-top:0"><p style="font-weight:800;color:var(--navy);margin:0">' + esc(c.title) + '</p><p class="muted">' + esc(c.body) + '</p><div class="row no-print"><button class="btn" type="button" data-cam-nang="' + c.id + '">Tài liệu tham khảo</button></div></div>';
+    }).join("");
+    el("pane-khac").innerHTML = '<div class="card" style="background:#fffbeb;border-color:#fcd34d"><p class="kicker">' + esc(S.QD436) + '</p><p class="muted">' + esc(S.QD436_NOTE) + '</p></div><div class="grid g2" style="margin-top:10px">' + html + '</div><div class="grid g2" style="margin-top:10px">' + extra + "</div>";
   }
   const BIEU_195 = [{"id": "qd", "label": "Quyết định", "items": [{"so": "01/DS", "title": "Quyết định phân công Kiểm sát viên (Kiểm tra viên) kiểm sát việc tuân theo pháp luật trong tố tụng dân sự", "file": "qd195/mau-ds-01.docx"}, {"so": "02/DS", "title": "Quyết định thay đổi Kiểm sát viên (Kiểm tra viên) kiểm sát việc tuân theo pháp luật trong tố tụng dân sự", "file": "qd195/mau-ds-02.docx"}, {"so": "03/DS", "title": "Quyết định phân công Kiểm sát viên tham gia phiên tòa (phiên họp)", "file": "qd195/mau-ds-03.docx"}, {"so": "04/DS", "title": "Quyết định thay đổi Kiểm sát viên tham gia phiên tòa (phiên họp)", "file": "qd195/mau-ds-04.docx"}, {"so": "14/DS", "title": "Quyết định giám định lại", "file": "qd195/mau-ds-14.docx"}, {"so": "20/DS", "title": "Quyết định kháng nghị phúc thẩm đối với bản án (quyết định)", "file": "qd195/mau-ds-20.docx"}, {"so": "21/DS", "title": "Quyết định kháng nghị phúc thẩm đối với quyết định của Tòa án nhân dân", "file": "qd195/mau-ds-21.docx"}, {"so": "22/DS", "title": "Quyết định kháng nghị phúc thẩm đối với quyết định của Tòa án nhân dân giải quyết việc xét đơn yêu cầu", "file": "qd195/mau-ds-22.docx"}, {"so": "23/DS", "title": "Quyết định thay đổi (bổ sung) quyết định kháng nghị phúc thẩm", "file": "qd195/mau-ds-23.docx"}, {"so": "24/DS", "title": "Quyết định rút toàn bộ (một phần) quyết định kháng nghị phúc thẩm", "file": "qd195/mau-ds-24.docx"}, {"so": "57/DS", "title": "Quyết định kháng nghị giám đốc thẩm (tái thẩm) đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-57.docx"}, {"so": "58/DS", "title": "Quyết định thay đổi (bổ sung) quyết định kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-58.docx"}, {"so": "59/DS", "title": "Quyết định rút toàn bộ (một phần) quyết định kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-59.docx"}]}, {"id": "kn", "label": "Kiến nghị", "items": [{"so": "05/DS", "title": "Kiến nghị khắc phục vi phạm pháp luật trong việc giải quyết vụ án (việc)", "file": "qd195/mau-ds-05.docx"}, {"so": "06/DS", "title": "Kiến nghị tổng hợp vi phạm", "file": "qd195/mau-ds-06.docx"}, {"so": "07/DS", "title": "Kiến nghị khắc phục, phòng ngừa vi phạm pháp luật", "file": "qd195/mau-ds-07.docx"}, {"so": "25/DS", "title": "Kiến nghị quyết định (thông báo về việc không ra quyết định) áp dụng (thay đổi, hủy bỏ) biện pháp khẩn cấp tạm thời", "file": "qd195/mau-ds-25.docx"}, {"so": "29/DS", "title": "Kiến nghị việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-29.docx"}, {"so": "31/DS", "title": "Kiến nghị đối với quyết định giải quyết khiếu nại (kiến nghị) về việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-31.docx"}, {"so": "33/DS", "title": "Kiến nghị về việc chuyển (không chuyển) hồ sơ vụ án (việc)", "file": "qd195/mau-ds-33.docx"}, {"so": "34/DS", "title": "Kiến nghị quyết định đưa vụ án ra xét xử sơ thẩm theo thủ tục rút gọn", "file": "qd195/mau-ds-34.docx"}, {"so": "67/DS", "title": "Kiến nghị về việc xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-67.docx"}]}, {"id": "bc", "label": "Báo cáo, tờ trình", "items": [{"so": "08/DS", "title": "Báo cáo thỉnh thị đường lối giải quyết vụ án (việc)", "file": "qd195/mau-ds-08.docx"}, {"so": "12/DS", "title": "Báo cáo (thông báo) kết quả phiên tòa (phiên họp)", "file": "qd195/mau-ds-12.docx"}, {"so": "35/DS", "title": "Báo cáo đề xuất về việc giải quyết vụ án (việc) theo thủ tục sơ thẩm", "file": "qd195/mau-ds-35.docx"}, {"so": "38/DS", "title": "Báo cáo đề nghị kháng nghị phúc thẩm đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-38.docx"}, {"so": "44/DS", "title": "Báo cáo đề xuất việc giải quyết vụ án (việc) theo thủ tục phúc thẩm", "file": "qd195/mau-ds-44.docx"}, {"so": "53/DS", "title": "Báo cáo đề xuất việc giải quyết đơn (thông báo, kiến nghị) đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-53.docx"}, {"so": "54/DS", "title": "Báo cáo đề xuất quan điểm của Viện kiểm sát đối với quyết định kháng nghị giám đốc thẩm (tái thẩm) của Chánh án Tòa án nhân dân cấp tỉnh (tối cao)", "file": "qd195/mau-ds-54.docx"}, {"so": "55/DS", "title": "Tờ trình về việc đề nghị kháng nghị giám đốc thẩm (tái thẩm) đối với bản án (quyết định)", "file": "qd195/mau-ds-55.docx"}, {"so": "63/DS", "title": "Báo cáo đề xuất việc xem xét kiến nghị theo thủ tục đặc biệt đối với quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-63.docx"}, {"so": "64/DS", "title": "Tờ trình đề nghị ban hành kiến nghị xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao theo thủ tục đặc biệt", "file": "qd195/mau-ds-64.docx"}, {"so": "65/DS", "title": "Báo cáo đề xuất về quan điểm của Viện kiểm sát nhân dân tối cao đối với kiến nghị của Ủy ban Pháp luật và Tư pháp của Quốc hội (đề nghị của Chánh án Tòa án nhân dân tối cao)", "file": "qd195/mau-ds-65.docx"}]}, {"id": "pb", "label": "Phát biểu", "items": [{"so": "30/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xem xét, giải quyết kiến nghị (khiếu nại) về việc trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-30.docx"}, {"so": "36/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa (phiên họp) sơ thẩm", "file": "qd195/mau-ds-36.docx"}, {"so": "39/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xét kháng cáo quá hạn", "file": "qd195/mau-ds-39.docx"}, {"so": "41/DS", "title": "Phát biểu của Kiểm sát viên tại phiên họp xét chậm nộp biên lai thu tiền tạm ứng án phí phúc thẩm", "file": "qd195/mau-ds-41.docx"}, {"so": "45/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa (phiên họp) phúc thẩm", "file": "qd195/mau-ds-45.docx"}, {"so": "60/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa giám đốc thẩm (tái thẩm) (trường hợp Chánh án Tòa án nhân dân tối cao (cấp tỉnh) kháng nghị)", "file": "qd195/mau-ds-60.docx"}, {"so": "61/DS", "title": "Phát biểu của Kiểm sát viên tại phiên tòa giám đốc thẩm (tái thẩm) (trường hợp Viện trưởng Viện kiểm sát nhân dân tối cao (cấp tỉnh) kháng nghị)", "file": "qd195/mau-ds-61.docx"}, {"so": "68/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét kiến nghị của Viện trưởng Viện kiểm sát nhân dân tối cao theo thủ tục đặc biệt", "file": "qd195/mau-ds-68.docx"}, {"so": "69/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét kiến nghị của Ủy ban Pháp luật và Tư pháp của Quốc hội (đề nghị của Chánh án Tòa án nhân dân tối cao)", "file": "qd195/mau-ds-69.docx"}, {"so": "70/DS", "title": "Phát biểu của Viện trưởng Viện kiểm sát nhân dân tối cao tại phiên họp xem xét lại quyết định giám đốc thẩm (tái thẩm) của Hội đồng Thẩm phán Tòa án nhân dân tối cao", "file": "qd195/mau-ds-70.docx"}]}, {"id": "pk", "label": "Phiếu kiểm sát, phiếu chuyển", "items": [{"so": "18/DS", "title": "Phiếu chuyển trả hồ sơ vụ án (việc)", "file": "qd195/mau-ds-18.docx"}, {"so": "27/DS", "title": "Phiếu kiểm sát thông báo trả lại đơn khởi kiện (đơn yêu cầu)", "file": "qd195/mau-ds-27.docx"}, {"so": "32/DS", "title": "Phiếu kiểm sát thông báo về việc thụ lý vụ án (thông báo thụ lý việc dân sự)", "file": "qd195/mau-ds-32.docx"}, {"so": "37/DS", "title": "Phiếu kiểm sát bản án (quyết định) của Tòa án cấp sơ thẩm", "file": "qd195/mau-ds-37.docx"}, {"so": "40/DS", "title": "Phiếu kiểm sát quyết định chấp nhận (không chấp nhận) việc kháng cáo quá hạn", "file": "qd195/mau-ds-40.docx"}, {"so": "42/DS", "title": "Phiếu kiểm sát quyết định chấp nhận (không chấp nhận) việc chậm nộp biên lai tạm ứng án phí phúc thẩm", "file": "qd195/mau-ds-42.docx"}, {"so": "43/DS", "title": "Phiếu kiểm sát thông báo về việc thụ lý vụ án (việc) để xét xử (giải quyết) phúc thẩm", "file": "qd195/mau-ds-43.docx"}, {"so": "46/DS", "title": "Phiếu kiểm sát bản án (quyết định) của Tòa án cấp phúc thẩm", "file": "qd195/mau-ds-46.docx"}, {"so": "62/DS", "title": "Phiếu kiểm sát quyết định giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-62.docx"}]}, {"id": "yc", "label": "Yêu cầu", "items": [{"so": "15/DS", "title": "Yêu cầu cung cấp tài liệu, chứng cứ", "file": "qd195/mau-ds-15.docx"}, {"so": "16/DS", "title": "Yêu cầu chuyển hồ sơ vụ án (việc)", "file": "qd195/mau-ds-16.docx"}, {"so": "17/DS", "title": "Yêu cầu chuyển hồ sơ vụ án (việc) (lần 2)", "file": "qd195/mau-ds-17.docx"}, {"so": "26/DS", "title": "Yêu cầu xác minh, thu thập tài liệu, chứng cứ", "file": "qd195/mau-ds-26.docx"}, {"so": "28/DS", "title": "Yêu cầu sao chụp bản sao đơn khởi kiện (đơn yêu cầu) và tài liệu, chứng cứ", "file": "qd195/mau-ds-28.docx"}, {"so": "47/DS", "title": "Yêu cầu hoãn thi hành án", "file": "qd195/mau-ds-47.docx"}]}, {"id": "tb", "label": "Thông báo, công văn", "items": [{"so": "09/DS", "title": "Công văn trả lời báo cáo thỉnh thị đường lối giải quyết vụ án (việc)", "file": "qd195/mau-ds-09.docx"}, {"so": "10/DS", "title": "Thông báo rút kinh nghiệm về kiểm sát việc giải quyết vụ án (việc)", "file": "qd195/mau-ds-10.docx"}, {"so": "11/DS", "title": "Thông báo đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm) đối với bản án (quyết định) của Tòa án nhân dân", "file": "qd195/mau-ds-11.docx"}, {"so": "48/DS", "title": "Thông báo về xử lý đơn (thông báo, kiến nghị) đề nghị kháng nghị theo thủ tục giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-48.docx"}, {"so": "49/DS", "title": "Công văn về việc thông báo kết quả xử lý đơn đề nghị giám đốc thẩm", "file": "qd195/mau-ds-49.docx"}, {"so": "50/DS", "title": "Công văn về việc xác minh, thu thập tài liệu, chứng cứ", "file": "qd195/mau-ds-50.docx"}, {"so": "51/DS", "title": "Công văn về việc phối hợp công tác", "file": "qd195/mau-ds-51.docx"}, {"so": "56/DS", "title": "Thông báo về việc không kháng nghị giám đốc thẩm (tái thẩm)", "file": "qd195/mau-ds-56.docx"}, {"so": "66/DS", "title": "Thông báo về việc không kiến nghị theo thủ tục đặc biệt", "file": "qd195/mau-ds-66.docx"}]}, {"id": "bb", "label": "Biên bản", "items": [{"so": "13/DS", "title": "Biên bản kiểm sát biên bản phiên tòa (phiên họp)", "file": "qd195/mau-ds-13.docx"}, {"so": "19/DS", "title": "Biên bản bàn giao hồ sơ vụ án (việc)", "file": "qd195/mau-ds-19.docx"}, {"so": "52/DS", "title": "Biên bản làm việc", "file": "qd195/mau-ds-52.docx"}]}];
   const BIEU_195_PACKS = [{"href":"qd-195.pdf","label":"Tải Quyết định 195 (PDF)"},{"href":"qd195/bo-70-ds.docx","label":"Tải cả bộ 70 mẫu dân sự (Word)"}];
@@ -1011,7 +1043,7 @@ var KsDs = (() => {
   }
   function show(tab) {
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === tab); });
-    ["phuongphap","bieu","tinh","hanhc","tra"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
+    ["phuongphap","bieu","tinh","tra"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
     if (tab === "bieu") { renderBieu(); renderCourtForms(); }
     if (tab === "tra") renderMatrix();
     if (tab === "tinh") { renderTracks(); renderOpts(); renderOut(); }
@@ -1099,7 +1131,25 @@ var KsDs = (() => {
       if ((window.KNKS_I18N && KNKS_I18N.isEn) || n > 40) { clearInterval(t); fn(); }
     }, 50);
   }
-  renderPp(); renderBieu(); renderTracks(); renderOpts(); renderOut(); renderMatrix();
+  renderPp(); renderKhac(); renderBieu(); renderTracks(); renderOpts(); renderOut(); renderMatrix(); renderHanHc();
+  document.getElementById("secs").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-sec]");
+    if (!b) return;
+    const id = b.getAttribute("data-sec");
+    document.querySelectorAll("[data-sec]").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-sec") === id); });
+    el("sec-ds").classList.toggle("hide", id !== "ds");
+    el("sec-khac").classList.toggle("hide", id !== "khac");
+    if (id === "khac") { renderKhac(); renderHanHc(); }
+  });
+  document.getElementById("tabs-khac").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-tab-khac]");
+    if (!b) return;
+    const tab = b.getAttribute("data-tab-khac");
+    document.querySelectorAll("[data-tab-khac]").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab-khac") === tab); });
+    el("pane-khac").classList.toggle("hide", tab !== "noidung");
+    el("pane-hanhc").classList.toggle("hide", tab !== "hanhc");
+    if (tab === "hanhc") renderHanHc();
+  });
   whenI18n(paintBilingual);
   window.addEventListener("knks-lang", paintBilingual);
   if (window.KNKS_I18N && KNKS_I18N.onChange) KNKS_I18N.onChange(paintBilingual);
