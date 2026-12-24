@@ -10832,15 +10832,16 @@ var VanBanPl = (() => {
     { key: "tc", label: MANG.tc },
     { key: "ps", label: MANG.ps }
   ];
-  function splitByMang(prefix, kindLabel, type, data, base) {
+  function splitByMang(prefix, kindLabel, type, data, base, childKind) {
     const children = [
       { id: prefix, label: kindLabel, type, data, filter: base }
     ];
     for (const mang of MANGS) {
       if (!data.some((item) => base(item) && hitMang(item, mang.label))) continue;
+      const childLabel = typeof childKind === "function" ? childKind(mang, kindLabel) : (childKind || kindLabel);
       children.push({
         id: `${prefix}-${mang.key}`,
-        label: `${kindLabel} \xB7 ${mang.label}`,
+        label: `${childLabel} \xB7 ${mang.label}`,
         type,
         data,
         filter: (item) => base(item) && hitMang(item, mang.label)
@@ -10854,7 +10855,7 @@ var VanBanPl = (() => {
       num: "I",
       title: "V\u0102N B\u1EA2N PH\xC1P LU\u1EACT",
       children: [
-        ...splitByMang("vb-bl", "B\u1ED9 lu\u1EADt & Lu\u1EADt", "vb", DOCS, (d) => ["b\u1ED9 lu\u1EADt", "lu\u1EADt"].includes(normLoai(d.loai))),
+        ...splitByMang("vb-bl", "B\u1ED9 lu\u1EADt & Lu\u1EADt", "vb", DOCS, (d) => ["b\u1ED9 lu\u1EADt", "lu\u1EADt"].includes(normLoai(d.loai)), (mang) => (mang.key === "hs" || mang.key === "ds" ? "B\u1ED9 lu\u1EADt & Lu\u1EADt" : "Lu\u1EADt")),
         ...splitByMang("vb-nd", "Ngh\u1ECB \u0111\u1ECBnh", "vb", DOCS, (d) => normLoai(d.loai) === "ngh\u1ECB \u0111\u1ECBnh"),
         ...splitByMang("vb-tt", "Th\xF4ng t\u01B0", "vb", DOCS, (d) => normLoai(d.loai) === "th\xF4ng t\u01B0"),
         ...splitByMang("vb-ttlt", "Th\xF4ng t\u01B0 li\xEAn t\u1ECBch", "vb", DOCS, (d) => normLoai(d.loai) === "th\xF4ng t\u01B0 li\xEAn t\u1ECBch"),
