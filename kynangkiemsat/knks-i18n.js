@@ -144,6 +144,8 @@
   add("tool.so-sanh-van-ban.desc", "Đối chiếu hai văn bản theo dòng hoặc theo từ, đánh dấu phần thêm, xóa, sửa. Dán chữ hoặc mở tệp Word, PDF, TXT, Markdown trên máy.", "Compare two documents by line or by word, and mark additions, deletions and edits. Paste text or open Word, PDF, TXT or Markdown files on the device.");
   add("tool.tra-cuu-linh-vuc.title", "Tra cứu tội danh & tranh chấp", "Offenses & disputes index");
   add("tool.tra-cuu-linh-vuc.desc", "Mục lục tội danh theo chương Bộ luật Hình sự 2015 và nhóm tranh chấp, việc kiểm sát. Tìm không dấu, lọc văn bản từ kho của ứng dụng, mở trang kỹ năng tương ứng.", "Index of offences by chapter of the 2015 Criminal Code, plus dispute and supervision groups. Search without diacritics, filter instruments from the app library, and open the matching skills page.");
+  add("tool.tu-dien-thuat-ngu.title", "Từ điển thuật ngữ & viết tắt", "Glossary & abbreviations");
+  add("tool.tu-dien-thuat-ngu.desc", "Tra cứu thuật ngữ và viết tắt kiểm sát, tố tụng. Tìm không dấu, lọc theo chữ cái và nhóm lĩnh vực, sao chép nhanh và mở trang kỹ năng liên quan.", "Look up procuracy and procedure terms and abbreviations. Search without diacritics, filter by letter and field, copy an entry, and open the related skills page.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -977,6 +979,7 @@
     var list = ["i18n/pack-core.js"];
     if (/CoSoVanBanPhapLuat|TraCuuLinhVuc/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
     if (/TraCuuLinhVuc/.test(path)) list.push("i18n/pack-tra-cuu.js");
+    if (/TuDienThuatNgu/.test(path)) list.push("i18n/pack-tu-dien.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
     else if (/KiemSat|GiaiQuyetKnTc/.test(path)) {
       list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
@@ -1260,7 +1263,8 @@
     /[0-9A-Za-zĐđ.…]*\d[0-9A-Za-zĐđ.…]*(?:[\/\-][0-9A-Za-zĐđ&.…]+)*\/[0-9A-Za-zĐđ&.…]+(?:[\/\-][0-9A-Za-zĐđ&.…]+)*/g,
     /\/[A-ZĐ][A-ZĐ0-9]*(?:-[A-ZĐ0-9…]+)+/g,
     /\b[A-ZĐ]{1,6}(?:-[A-ZĐ]{1,6})*-\d{1,3}\b/g,
-    /[^\s"«»()]+\.(?:pdf|htm|html|docx?|xlsx?|txt|zip|apk|exe|md|json|png|jpe?g)\b/gi
+    /[^\s"«»()]+\.(?:pdf|htm|html|docx?|xlsx?|txt|zip|apk|exe|md|json|png|jpe?g)\b/gi,
+    /\b(?:Chương|Chuong|Chapter)\s+[IVXLCDM]+\b/gi
   ];
   /* \b của JS không nhận Đ/Í… là chữ: đổi \b đầu mẫu thành nhóm tiền tố, các \b khác thành lookahead (không dùng lookbehind cho Safari cũ) */
   /* Trang kiểm sát án / thống kê: «KN» là kháng nghị (protest); trang KN-TC: khiếu nại (complaint) */
@@ -1514,6 +1518,7 @@
     "Tool/BienBanHop/index.html": "stt.title",
     "Tool/SoSanhVanBan/index.html": "cmp.title",
     "Tool/TraCuuLinhVuc/index.html": "tc.title",
+    "Tool/TuDienThuatNgu/index.html": "td.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
@@ -1800,7 +1805,16 @@
   add("stt.doc.chair", "CHỦ TRÌ", "CHAIR");
   add("stt.doc.sign", "(Ký, ghi rõ họ và tên)", "(Sign and write your full name)");
 
-  add("tc.title", "Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát", "Offenses and disputes index — procuratorial Skills");
+  add("td.title", "Từ điển thuật ngữ và viết tắt — Kỹ năng Kiểm sát", "Glossary and abbreviations — Procuratorial Skills");
+  add("td.h1.html", "Từ điển <span>thuật ngữ và viết tắt</span>", "Glossary of <span>terms and abbreviations</span>");
+  add("td.sub", "Tra cứu nhanh thuật ngữ nghiệp vụ kiểm sát và tố tụng", "Quick lookup of procuracy and procedure terms");
+  add("td.lead", "Gõ viết tắt hoặc từ khóa, kể cả khi không dấu. Lọc theo chữ cái và nhóm lĩnh vực. Mỗi thẻ có giải thích ngắn, nút sao chép và lối tắt sang trang kỹ năng khi có.", "Type an abbreviation or keyword, with or without diacritics. Filter by letter and field. Each card has a short explanation, a copy button, and a shortcut to a skills page when one exists.");
+  add("td.searchLbl", "Tìm viết tắt hoặc thuật ngữ", "Search an abbreviation or term");
+  add("td.searchPh", "Ví dụ: ksv, thqct, kldt, khang nghi, tam giam", "Example: procurator, protest, custody, complaint");
+  add("td.az", "Chỉ mục chữ cái", "Letter index");
+  add("td.groups", "Nhóm lĩnh vực", "Field groups");
+  add("td.empty", "Không có mục khớp.", "No matching entry.");
+  add("tc.title", "Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát", "Offenses and disputes index — Procuratorial Skills");
   add("tc.h1.html", "Tra cứu <span>tội danh và tranh chấp</span>", "Index of <span>offences and disputes</span>");
   add("tc.sub", "Mục lục nghiệp vụ gắn với thư viện văn bản của ứng dụng", "Working index linked to the app document library");
   add("tc.lead", "Gõ không dấu hoặc số Điều. Chọn một tội danh hoặc nhóm tranh chấp để xem căn cứ đã đối chiếu, văn bản lọc từ kho của ứng dụng và lối tắt sang trang kỹ năng.", "Type without diacritics or an article number. Choose an offence or a dispute group to see the checked legal basis, instruments filtered from the app library, and shortcuts to skills pages.");
@@ -1814,7 +1828,7 @@
   add("tc.core", "Văn bản nền cốt lõi", "Core instruments");
   add("tc.sparse", "Chưa có văn bản hướng dẫn riêng trong kho; xem thêm ở CSDL.", "No dedicated guidance instrument is in the library yet; see also the legal database.");
 
-  add("cmp.title", "So sánh văn bản — Kỹ năng Kiểm sát", "Compare documents — procuratorial Skills");
+  add("cmp.title", "So sánh văn bản — Kỹ năng Kiểm sát", "Compare documents — Procuratorial Skills");
   add("cmp.h1.html", "So sánh <span>văn bản</span>", "Compare <span>documents</span>");
   add("cmp.lead", "Dán văn bản hoặc mở tệp Word (.docx), PDF có lớp chữ, TXT hoặc Markdown. Đối chiếu hai bản ngay trên máy, đánh dấu phần thêm, xóa và sửa.", "Paste text or open a Word (.docx) file, a PDF with a text layer, TXT or Markdown. Compare the two versions on this device and mark additions, deletions and edits.");
   add("cmp.limit", "Mỗi tệp tối đa 20 MB. Tệp hỏng hoặc quá lớn sẽ báo lỗi rõ ràng.", "Each file may be up to 20 MB. A damaged or oversized file shows a clear error.");

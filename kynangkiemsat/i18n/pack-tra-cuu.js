@@ -2,7 +2,7 @@
 (function (g) {
   var P = {
     phrases: {
-      "Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát": "Offenses and disputes index — procuratorial Skills",
+      "Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát": "Offenses and disputes index — Procuratorial Skills",
       "Tra cứu tội danh và tranh chấp": "Offenses and disputes index",
       "Mục lục nghiệp vụ gắn với thư viện văn bản của ứng dụng": "Working index linked to the app document library",
       "Hình sự — tội danh": "Criminal — offences",

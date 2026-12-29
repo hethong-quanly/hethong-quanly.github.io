@@ -243,7 +243,10 @@
 
   function renderList() {
     var rows = currentList();
-    document.getElementById("countLine").textContent = L(rows.length + " mục", rows.length + " items");
+    document.getElementById("countLine").textContent = L(
+      rows.length + " mục",
+      rows.length + (rows.length === 1 ? " item" : " items")
+    );
     var box = document.getElementById("list");
     if (!rows.length) {
       box.innerHTML = '<p class="muted empty">' + L("Không có mục khớp.", "No matching item.") + "</p>";

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Từ điển thuật ngữ và viết tắt — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <link rel="stylesheet" href="tu-dien.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">Aa</div>
+    <div>
+      <h1 data-i18n-html="td.h1.html">Từ điển <span>thuật ngữ và viết tắt</span></h1>
+      <p data-i18n="td.sub">Tra cứu nhanh thuật ngữ nghiệp vụ kiểm sát và tố tụng</p>
+    </div>
+    <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+        <span data-i18n="theme.light">Sáng</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+        <span data-i18n="theme.dark">Tối</span>
+      </button>
+    </div>
+  </header>
+  <div class="wrap wrap-td">
+    <p class="muted lead" data-i18n="td.lead">Gõ viết tắt hoặc từ khóa, kể cả khi không dấu. Lọc theo chữ cái và nhóm lĩnh vực. Mỗi thẻ có giải thích ngắn, nút sao chép và lối tắt sang trang kỹ năng khi có.</p>
+
+    <div class="card search-box">
+      <label for="q" data-i18n="td.searchLbl">Tìm viết tắt hoặc thuật ngữ</label>
+      <input id="q" type="search" autocomplete="off" data-i18n-placeholder="td.searchPh" placeholder="Ví dụ: ksv, thqct, kldt, khang nghi, tam giam" />
+      <p class="kicker az-kicker" data-i18n="td.az">Chỉ mục chữ cái</p>
+      <div class="az" id="az" role="toolbar" aria-label="Chỉ mục chữ cái" data-i18n-aria="td.az"></div>
+      <p class="kicker grp-kicker" data-i18n="td.groups">Nhóm lĩnh vực</p>
+      <div class="chips" id="groups"></div>
+      <p class="muted count-line" id="countLine"></p>
+    </div>
+
+    <div class="cards" id="cards"></div>
+    <p class="muted empty" id="empty" hidden data-i18n="td.empty">Không có mục khớp.</p>
+    <p class="toast" id="toast" hidden></p>
+
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <script src="tu-dien-data.js"></script>
+  <script src="tu-dien.js"></script>
+</body>
+</html>

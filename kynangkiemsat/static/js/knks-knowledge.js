@@ -636,6 +636,7 @@
     ["docx-to-md-tool", ["docx to markdown", "word to markdown", "markdown converter"]],
     ["so-sanh-van-ban", ["so sanh van ban", "compare documents", "document comparison", "diff two texts"]],
     ["tra-cuu-linh-vuc", ["tra cuu toi danh", "tra cuu tranh chap", "offenses disputes index", "offence index", "dispute index"]],
+    ["tu-dien-thuat-ngu", ["tu dien thuat ngu", "viet tat", "glossary", "abbreviations", "glossary and abbreviations"]],
     ["file-renamer-tool", ["doi ten file", "batch rename", "file renamer", "rename files"]],
     ["hoi-dap-nghiep-vu", ["hoi dap nghiep vu", "questions and answers", "professional q a", "professional questions"]]
   ];
