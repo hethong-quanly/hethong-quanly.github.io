@@ -92,7 +92,8 @@
     "Hành chính — Khiếu kiện, quyết định hành chính": "Administrative — lawsuits and administrative decisions",
     "Câu hỏi – đáp về khiếu kiện, quyết định hành chính và thi hành án hành chính trong Cẩm nang tra cứu, bản 01/11/2026.": "Questions and answers on administrative lawsuits, administrative decisions and administrative judgment enforcement in the reference handbook, edition 01/11/2026.",
     "DÂN SỰ • Lao động, BHXH": "CIVIL • Labour and social insurance",
-    "Câu hỏi – đáp về lao động và bảo hiểm xã hội trong Cẩm nang tra cứu, bản 01/11/2026.": "Questions and answers on labour and social insurance in the reference handbook, edition 01/11/2026."
+    "Câu hỏi – đáp về lao động và bảo hiểm xã hội trong Cẩm nang tra cứu, bản 01/11/2026.": "Questions and answers on labour and social insurance in the reference handbook, edition 01/11/2026.",
+    "Quyết định số 436/QĐ-VKSTC ngày 28/11/2025 ban hành Quy chế công tác kiểm sát việc giải quyết các vụ việc dân sự, hôn nhân và gia đình, thay Quyết định 364/QĐ-VKSTC ngày 02/10/2017. Toàn văn Quy chế 436 chưa công bố, nên không trích điều. Quyết định số 436/QĐ-VKSTC ngày 09/12/2020 là quy trình kiểm sát giải quyết phá sản, không phải quy chế ngày 28/11/2025.": "Decision No. 436/QD-VKSTC of 28/11/2025 issues the Regulation on supervising the settlement of civil, marriage and family cases, and replaces Decision 364/QD-VKSTC of 02/10/2017. The full text of Regulation 436 is not public, so its articles are not quoted. Decision No. 436/QD-VKSTC of 09/12/2020 is the bankruptcy supervision procedure, not the regulation of 28/11/2025."
   } };
   if (g.KNKS_I18N && g.KNKS_I18N.addPhrases) g.KNKS_I18N.addPhrases(P.phrases);
   else { g.__KNKS_PHRASE_QUEUE = g.__KNKS_PHRASE_QUEUE || []; g.__KNKS_PHRASE_QUEUE.push(P); }
