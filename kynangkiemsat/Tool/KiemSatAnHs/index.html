@@ -1772,6 +1772,24 @@ var KsHs = (() => {
 </script>
 <script src="binh-luan-muc-luc.js"></script>
 <script src="binh-luan.js"></script>
+<script>
+(function () {
+  function openBinhLuanDeepLink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    var tab = sp.get("tab") || "";
+    var dieu = parseInt(sp.get("dieu") || "", 10);
+    if (tab !== "binhluan" && !dieu) return;
+    var btn = document.querySelector('.tab[data-tab="binhluan"]');
+    if (btn) btn.click();
+    if (dieu && window.KNKS_BINH_LUAN_UI) {
+      setTimeout(function () { KNKS_BINH_LUAN_UI.openArticle(dieu); }, 80);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openBinhLuanDeepLink);
+  else openBinhLuanDeepLink();
+})();
+</script>
 <!-- KNKS: Trợ lý ảo Kiểm sát văn bản tư pháp + Soạn QĐ phân công KSV (module dùng chung, lĩnh vực anhs) -->
 <script src="../../static/js/knks-cam-nang.js"></script>
 <script src="../../static/js/knks-linh-vuc.js"></script>

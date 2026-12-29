@@ -206,11 +206,29 @@
     renderAll();
     return true;
   }
+  function applyDeepLink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    var id = sp.get("id") || "";
+    var q = sp.get("q") || "";
+    if (q) document.getElementById("q").value = q;
+    if (id) {
+      var item = DATA.muc.filter(function (m) { return m.id === id; })[0];
+      if (item && !q) document.getElementById("q").value = item.abbr || item.ten;
+    }
+    renderAll();
+    if (id) {
+      var card = document.querySelector('.term[data-id="' + id + '"]');
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
     bindI18n();
+    applyDeepLink();
   });
   renderAll();
+  applyDeepLink();
   if (!bindI18n()) {
     var tries = 0;
     var timer = setInterval(function () {

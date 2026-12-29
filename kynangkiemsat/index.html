@@ -41,6 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/knks-tim-nhanh.css">
     <style>
         :root {
             --sky: #5da9d9; --sky-light: #a8d4f0; --sky-dark: #1e5a8a;
@@ -636,6 +637,17 @@
                 <button type="button" class="btn-x" onclick="dismissPwaBanner()" aria-label="Đóng" data-i18n-aria="pwa.close">✕</button>
             </div>
         </div>
+        <div class="qs-wrap" id="qs-wrap">
+            <div class="qs-box">
+                <span class="qs-ico" aria-hidden="true">⌕</span>
+                <input id="qs-q" type="text" autocomplete="off" data-i18n-placeholder="qs.placeholder" placeholder="Tìm công cụ, văn bản, tội danh, thuật ngữ…" aria-label="Tìm nhanh toàn ứng dụng" data-i18n-aria="qs.aria" />
+                <span class="qs-kbd" data-i18n="qs.kbd">Ctrl K</span>
+                <button type="button" class="qs-clear" id="qs-clear" hidden aria-label="Xóa" data-i18n-aria="qs.clear">×</button>
+                <button type="button" class="qs-close" id="qs-close" hidden aria-label="Đóng" data-i18n-aria="qs.close">Esc</button>
+            </div>
+            <div class="qs-panel" id="qs-panel" role="listbox" aria-label="Tìm nhanh toàn ứng dụng" data-i18n-aria="qs.aria" data-no-i18n></div>
+        </div>
+        <div class="pin-bar" id="pin-bar" aria-label="Lối tắt đã ghim" data-i18n-aria="pin.bar"></div>
         <div class="bento-grid" id="tools-grid"></div>
         <footer class="site-footer" id="knks-ban-quyen">
             <p class="footer-author">Thiên Phúc &copy; 2026</p>
@@ -690,6 +702,8 @@
         </div>
     </div>
 
+    <script src="static/js/knks-ca-nhan.js"></script>
+    <script src="static/js/knks-tim-nhanh.js"></script>
     <script>
         var ILLUST = {
             chartWave: '<svg viewBox="0 0 60 30" fill="none" style="width:60px;height:30px;"><path class="anim-chart-path" d="M5,25 Q15,5 30,18 T55,5" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/><circle class="anim-pulse-dot" cx="55" cy="5" r="3" fill="#14b8a6"/></svg>',
@@ -729,6 +743,7 @@
             { id:'co-so-van-ban-pl', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Thư viện Pháp luật', desc:'Tra cứu Bộ luật, Luật, Nghị định, Thông tư, Nghị quyết, Quyết định; quy trình nghiệp vụ hình sự, dân sự, hành chính; án lệ TANDTC; thông báo rút kinh nghiệm; nghị định, thông tư, nghị quyết, quy trình và rút kinh nghiệm đã tách hình sự, dân sự, tố tụng hành chính, kinh doanh thương mại, thi hành án. Bộ luật và Luật lấy theo chỉ mục Cổng vbpl ngày 14/4/2026, cộng văn bản ngành đã rà.', illust:ILLUST.lawBook, url:'Tool/CoSoVanBanPhapLuat/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tra-cuu-linh-vuc', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Tra cứu tội danh & tranh chấp', desc:'Mục lục tội danh theo chương Bộ luật Hình sự 2015 và nhóm tranh chấp, việc kiểm sát. Tìm không dấu, lọc văn bản từ kho của ứng dụng, mở trang kỹ năng tương ứng.', illust:ILLUST.lawBook, url:'Tool/TraCuuLinhVuc/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tu-dien-thuat-ngu', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Từ điển thuật ngữ & viết tắt', desc:'Tra cứu thuật ngữ và viết tắt kiểm sát, tố tụng. Tìm không dấu, lọc theo chữ cái và nhóm lĩnh vực, sao chép nhanh và mở trang kỹ năng liên quan.', illust:ILLUST.lawBook, url:'Tool/TuDienThuatNgu/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'goc-ca-nhan', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Góc cá nhân', desc:'Ghim công cụ, xem mục mở gần đây, ghi chú nhanh và sao lưu dữ liệu trên máy.', illust:ILLUST.shield, url:'Tool/GocCaNhan/index.html', accent:'', footer:'', mode:'offline' },
             { id:'khoi-kien-cong-ich', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Khởi kiện công ích về Nghị quyết số 205', desc:'Hướng dẫn nghiệp vụ, 32 biểu mẫu và soạn thảo theo Nghị quyết 205 và Thông tư liên tịch 09/2025: tiếp nhận, thu thập chứng cứ, kiến nghị, khởi kiện vụ án dân sự bảo vệ quyền lợi công ích.', illust:ILLUST.scales, url:'Tool/KhoiKienCongIch/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tinh-lai-suat', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Tính lãi suất', desc:'Tự động tính tiền lãi trong hạn, lãi quá hạn, lãi chậm trả trong giao dịch dân sự.', illust:ILLUST.chartWave, url:'Tool/App_tinh_lai_suat/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tinh-an-phi', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Phương pháp tính án phí, lệ phí và phí THADS', desc:'Án phí, lệ phí Tòa án theo Nghị quyết 326/2016; phí thi hành án dân sự theo Thông tư 72/2026; mức chi phí tố tụng có công thức trong Pháp lệnh.', illust:ILLUST.bars, url:'Tool/App_DS/index.html', accent:'', footer:'', mode:'offline' },
@@ -851,8 +866,29 @@
             } catch (e) {}
         }
 
+        function isHiddenTool(id){
+            for(var i=0;i<TOOLS.length;i++){ if(TOOLS[i].id===id) return !!TOOLS[i].hidden; }
+            return true;
+        }
+        function renderPinBar(){
+            var bar=document.getElementById('pin-bar');
+            if(!bar || !window.KNKS_CA_NHAN) return;
+            var ids=KNKS_CA_NHAN.visiblePins(isHiddenTool);
+            if(!ids.length){ bar.classList.remove('show'); bar.innerHTML=''; return; }
+            var html='';
+            for(var i=0;i<ids.length;i++){
+                var tool=null;
+                for(var j=0;j<TOOLS.length;j++){ if(TOOLS[j].id===ids[i]){ tool=TOOLS[j]; break; } }
+                if(!tool) continue;
+                html+='<button type="button" class="pin-chip" data-pin-open="'+tool.id+'"><span>'+toolText(tool,'title')+'</span></button>';
+            }
+            bar.innerHTML=html;
+            bar.classList.toggle('show', !!html);
+        }
         function refreshLang(){
             renderToolCards();
+            renderPinBar();
+            if(window.KNKS_TIM) KNKS_TIM.refresh();
             updateOnlineUi();
             if(currentToolId){
                 var tool=null;
@@ -863,8 +899,19 @@
             updateClock();
         }
         window.addEventListener('knks-lang', refreshLang);
+        window.addEventListener('knks-i18n', refreshLang);
         function init(){
-            renderToolCards(); startClock(); registerPwa();
+            renderToolCards(); renderPinBar(); startClock(); registerPwa();
+            if(window.KNKS_TIM){
+                KNKS_TIM.init({ tools:TOOLS, openTool:openTool, toolText:toolText, tr:tr });
+            }
+            var pinBar=document.getElementById('pin-bar');
+            if(pinBar) pinBar.addEventListener('click', function(e){
+                var b=e.target.closest('[data-pin-open]');
+                if(b) openTool(b.getAttribute('data-pin-open'));
+            });
+            window.addEventListener('knks-ca-nhan', function(){ renderPinBar(); renderToolCards(); });
+            window.addEventListener('storage', function(e){ if(e.key==='knks-ca-nhan'){ renderPinBar(); renderToolCards(); } });
             var skip=isStandalone() || /(?:^|[?&])vao=1(?:&|$)/.test(location.search);
             if(skip){
                 landing.style.display='none'; landing.style.opacity='0';
@@ -899,7 +946,9 @@
                 if(t.hidden) continue;
                 var k=kindMeta(t.mode);
                 var netCls=(!navigator.onLine && t.mode==='online') ? ' needs-net' : '';
+                var pinned=window.KNKS_CA_NHAN && KNKS_CA_NHAN.isPinned(t.id);
                 html+='<div class="bento-card '+t.span+' '+t.accent+netCls+'" data-tool-id="'+t.id+'" data-mode="'+(t.mode||'offline')+'" onclick="openTool(\''+t.id+'\')">';
+                html+='<button type="button" class="bento-pin'+(pinned?' on':'')+'" data-pin-tool="'+t.id+'" data-i18n-aria="'+(pinned?'pin.off':'pin.on')+'" data-i18n-title="'+(pinned?'pin.off':'pin.on')+'" aria-label="'+(pinned?tr('pin.off'):tr('pin.on'))+'" title="'+(pinned?tr('pin.off'):tr('pin.on'))+'">'+(pinned?'★':'☆')+'</button>';
                 html+='<div>';
                 html+='<div class="bento-card-top"><div>';
                 html+='<div class="bento-badges"><span class="bento-card-badge '+t.badgeClass+'">'+badgeText(t.badge)+'</span>';
@@ -912,6 +961,14 @@
                 html+='</div>';
             }
             toolsGrid.innerHTML=html;
+            toolsGrid.querySelectorAll('[data-pin-tool]').forEach(function(btn){
+                btn.addEventListener('click', function(e){
+                    e.preventDefault(); e.stopPropagation();
+                    if(!window.KNKS_CA_NHAN) return;
+                    KNKS_CA_NHAN.togglePin(btn.getAttribute('data-pin-tool'));
+                    renderToolCards(); renderPinBar();
+                });
+            });
         }
 
         function confirmExternal(tool){
@@ -935,6 +992,7 @@
             if(tool.extWarn && !confirmExternal(tool)) return;
             if(tool.newTab){ window.open(tool.url,'_blank'); return; }
             currentToolId=toolId; activeToolTitle=toolText(tool,'title'); isInToolView=true;
+            if(window.KNKS_CA_NHAN && !tool.hidden) KNKS_CA_NHAN.touchRecent(toolId);
             dashboard.style.opacity='0'; dashboard.style.display='none'; dashboard.classList.remove('visible-layout');
             osLoading.classList.add('visible'); osWorkspace.style.display='block'; osTaskbar.classList.add('visible');
             winTitle.textContent=activeToolTitle; updateBreadcrumb();
@@ -952,7 +1010,7 @@
             } catch(e) {}
             return false;
         }
-        function closeTool(){ if(closeToolInternal()===false) return; dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; }
+        function closeTool(){ if(closeToolInternal()===false) return; dashboard.style.display='flex'; dashboard.classList.add('visible-layout'); setTimeout(function(){ dashboard.style.opacity='1'; },50); isDashboardVisible=true; renderPinBar(); renderToolCards(); }
         function closeToolInternal(){
             if(isInToolView && toolHasUnsaved() && !window.confirm(tr('tool.unsaved'))) return false;
             isInToolView=false; currentToolId=null; osWorkspace.classList.remove('visible'); osWorkspace.style.display='none';
@@ -973,7 +1031,11 @@
 
         window.addEventListener('message',function(e){});
         setInterval(function(){ if(!isInToolView) return; try{ var d=toolIframe.contentDocument||toolIframe.contentWindow.document; if(d&&d.body){} }catch(e){} },2000);
-        document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isInToolView) closeTool(); });
+        document.addEventListener('keydown',function(e){
+            if(e.key!=='Escape') return;
+            if(window.KNKS_TIM && KNKS_TIM.isOpen()){ KNKS_TIM.close(true); return; }
+            if(isInToolView) closeTool();
+        });
         window.addEventListener('beforeunload',function(e){
             if(isInToolView && toolHasUnsaved()){ e.preventDefault(); e.returnValue=''; }
         });

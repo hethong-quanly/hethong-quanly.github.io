@@ -146,6 +146,24 @@
   add("tool.tra-cuu-linh-vuc.desc", "Mục lục tội danh theo chương Bộ luật Hình sự 2015 và nhóm tranh chấp, việc kiểm sát. Tìm không dấu, lọc văn bản từ kho của ứng dụng, mở trang kỹ năng tương ứng.", "Index of offences by chapter of the 2015 Criminal Code, plus dispute and supervision groups. Search without diacritics, filter instruments from the app library, and open the matching skills page.");
   add("tool.tu-dien-thuat-ngu.title", "Từ điển thuật ngữ & viết tắt", "Glossary & abbreviations");
   add("tool.tu-dien-thuat-ngu.desc", "Tra cứu thuật ngữ và viết tắt kiểm sát, tố tụng. Tìm không dấu, lọc theo chữ cái và nhóm lĩnh vực, sao chép nhanh và mở trang kỹ năng liên quan.", "Look up procuracy and procedure terms and abbreviations. Search without diacritics, filter by letter and field, copy an entry, and open the related skills page.");
+  add("tool.goc-ca-nhan.title", "Góc cá nhân", "Personal workspace");
+  add("tool.goc-ca-nhan.desc", "Ghim công cụ, xem mục mở gần đây, ghi chú nhanh và sao lưu dữ liệu trên máy.", "Pin tools, review recently opened items, keep quick notes and back up data on this device.");
+  add("qs.aria", "Tìm nhanh toàn ứng dụng", "Search the whole app");
+  add("qs.placeholder", "Tìm công cụ, văn bản, tội danh, thuật ngữ…", "Search tools, instruments, offences, terms…");
+  add("qs.kbd", "Ctrl K", "Ctrl K");
+  add("qs.clear", "Xóa", "Clear");
+  add("qs.close", "Đóng", "Close");
+  add("qs.loading", "Đang tải nguồn tìm kiếm…", "Loading search sources…");
+  add("qs.empty", "Không có kết quả khớp.", "No matching results.");
+  add("qs.more", "Xem thêm", "Show more");
+  add("qs.groupTools", "Công cụ và kỹ năng", "Tools and skills");
+  add("qs.groupDocs", "Văn bản pháp luật", "Legal instruments");
+  add("qs.groupLinhVuc", "Tội danh và tranh chấp", "Offences and disputes");
+  add("qs.groupTuDien", "Thuật ngữ và viết tắt", "Terms and abbreviations");
+  add("qs.groupBinhLuan", "Bình luận khoa học hình sự", "Criminal Law Commentary");
+  add("pin.bar", "Lối tắt đã ghim", "Pinned shortcuts");
+  add("pin.on", "Ghim công cụ", "Pin tool");
+  add("pin.off", "Bỏ ghim công cụ", "Unpin tool");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -980,6 +998,7 @@
     if (/CoSoVanBanPhapLuat|TraCuuLinhVuc/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
     if (/TraCuuLinhVuc/.test(path)) list.push("i18n/pack-tra-cuu.js");
     if (/TuDienThuatNgu/.test(path)) list.push("i18n/pack-tu-dien.js");
+    if (/GocCaNhan/.test(path)) list.push("i18n/pack-ca-nhan.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
     else if (/KiemSat|GiaiQuyetKnTc/.test(path)) {
       list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
@@ -1427,7 +1446,7 @@
   function skipTranslate(node) {
     var el = node.nodeType === 1 ? node : node.parentElement;
     if (!el || !el.closest) return true;
-    if (el.closest("script,style,noscript,textarea,input,svg,[data-no-i18n],[data-knks-lang]")) return true;
+    if (el.closest("script,style,noscript,textarea,input,svg,[data-no-i18n],[translate='no'],[data-knks-lang]")) return true;
     return false;
   }
 
@@ -1519,6 +1538,7 @@
     "Tool/SoSanhVanBan/index.html": "cmp.title",
     "Tool/TraCuuLinhVuc/index.html": "tc.title",
     "Tool/TuDienThuatNgu/index.html": "td.title",
+    "Tool/GocCaNhan/index.html": "cn.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
@@ -1805,6 +1825,35 @@
   add("stt.doc.chair", "CHỦ TRÌ", "CHAIR");
   add("stt.doc.sign", "(Ký, ghi rõ họ và tên)", "(Sign and write your full name)");
 
+  add("cn.title", "Góc cá nhân — Kỹ năng Kiểm sát", "Personal workspace — Procuratorial Skills");
+  add("cn.h1.html", "Góc <span>cá nhân</span>", "Personal <span>workspace</span>");
+  add("cn.sub", "Ghim công cụ, ghi chú và sao lưu trên máy này", "Pin tools, keep notes and back up on this device");
+  add("cn.local", "Dữ liệu lưu trên trình duyệt máy này, không gửi lên mạng.", "Data stays in this browser on this device and is not sent over the network.");
+  add("cn.tabPins", "Mục đã ghim", "Pinned items");
+  add("cn.tabRecent", "Mở gần đây", "Recently opened");
+  add("cn.tabNotes", "Ghi chú nhanh", "Quick notes");
+  add("cn.tabBackup", "Sao lưu", "Backup");
+  add("cn.pinsLead", "Chọn công cụ để ghim lên trang chủ. Mục đang ẩn không hiện trong danh sách.", "Choose tools to pin on the home page. Hidden items are not listed.");
+  add("cn.clearRecent", "Xóa lịch sử", "Clear history");
+  add("cn.recentEmpty", "Chưa có công cụ mở gần đây.", "No recently opened tools.");
+  add("cn.noteSearch", "Tìm ghi chú", "Search notes");
+  add("cn.noteSearchPh", "Tìm không dấu theo tiêu đề, nhóm hoặc nội dung", "Search titles, groups or content, with or without diacritics");
+  add("cn.noteTitle", "Tiêu đề", "Title");
+  add("cn.noteTitlePh", "Tiêu đề ghi chú", "Note title");
+  add("cn.noteGroup", "Nhóm lĩnh vực", "Field group");
+  add("cn.gHs", "Hình sự", "Criminal");
+  add("cn.gDs", "Dân sự", "Civil");
+  add("cn.gTha", "Thi hành án", "Judgment enforcement");
+  add("cn.gVp", "Văn phòng", "Office");
+  add("cn.gOther", "Khác", "Other");
+  add("cn.noteBody", "Nội dung", "Content");
+  add("cn.noteBodyPh", "Nội dung ghi chú", "Note content");
+  add("cn.saveNote", "Lưu ghi chú", "Save note");
+  add("cn.newNote", "Ghi chú mới", "New note");
+  add("cn.noteEmpty", "Chưa có ghi chú.", "No notes yet.");
+  add("cn.backupLead", "Xuất hoặc nhập tệp JSON của Góc cá nhân. Tệp không hợp lệ sẽ bị từ chối, dữ liệu hiện tại được giữ nguyên.", "Export or import the Personal workspace JSON file. An invalid file is rejected and current data is kept.");
+  add("cn.export", "Xuất tệp JSON", "Export JSON file");
+  add("cn.import", "Nhập tệp JSON", "Import JSON file");
   add("td.title", "Từ điển thuật ngữ và viết tắt — Kỹ năng Kiểm sát", "Glossary and abbreviations — Procuratorial Skills");
   add("td.h1.html", "Từ điển <span>thuật ngữ và viết tắt</span>", "Glossary of <span>terms and abbreviations</span>");
   add("td.sub", "Tra cứu nhanh thuật ngữ nghiệp vụ kiểm sát và tố tụng", "Quick lookup of procuracy and procedure terms");
@@ -1957,7 +2006,7 @@
   function isSimpleChrome(el) {
     if (!el || el.nodeType !== 1) return false;
     if (el.hasAttribute("data-i18n") || el.hasAttribute("data-i18n-html") || el.hasAttribute("data-no-i18n") || el.hasAttribute("data-i") || el.closest("[data-i]")) return false;
-    if (el.closest("script,style,pre,code,textarea,option,[data-no-i18n],.preview,.law,.dieu,table")) return false;
+    if (el.closest("script,style,pre,code,textarea,option,[data-no-i18n],[translate='no'],.preview,.law,.dieu,table")) return false;
     /* Bảng án phí / điều luật giữ nguyên tiếng Việt */
     var kids = el.children;
     for (var i = 0; i < kids.length; i++) {

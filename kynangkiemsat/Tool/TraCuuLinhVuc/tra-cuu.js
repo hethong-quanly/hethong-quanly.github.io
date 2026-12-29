@@ -406,7 +406,25 @@
     docs: function () { return docs; }
   };
 
+  function applyDeepLink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    var id = sp.get("id") || "";
+    var q = sp.get("q") || "";
+    if (q) document.getElementById("q").value = q;
+    if (!id) {
+      if (q) renderAll();
+      return;
+    }
+    var hs = CAT.toi.filter(function (t) { return t.id === id; })[0];
+    var lv = CAT.tranhChap.filter(function (t) { return t.id === id; })[0];
+    if (hs) { tab = "hs"; pick("hs", hs.id); }
+    else if (lv) { tab = "lv"; pick("lv", lv.id); }
+    else if (q) renderAll();
+  }
+
   if (window.KNKS_I18N && KNKS_I18N.onChange) KNKS_I18N.onChange(function () { renderAll(); });
-  document.addEventListener("DOMContentLoaded", renderAll);
+  document.addEventListener("DOMContentLoaded", function () { renderAll(); applyDeepLink(); });
   renderAll();
+  applyDeepLink();
 })();

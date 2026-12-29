@@ -1,0 +1,72 @@
+/* English for Personal workspace and homepage quick search leftovers. */
+(function (g) {
+  var P = {
+    phrases: {
+      "Góc cá nhân — Kỹ năng Kiểm sát": "Personal workspace — Procuratorial Skills",
+      "Góc cá nhân": "Personal workspace",
+      "Ghim công cụ, ghi chú và sao lưu trên máy này": "Pin tools, keep notes and back up on this device",
+      "Dữ liệu lưu trên trình duyệt máy này, không gửi lên mạng.": "Data stays in this browser on this device and is not sent over the network.",
+      "Mục đã ghim": "Pinned items",
+      "Mở gần đây": "Recently opened",
+      "Ghi chú nhanh": "Quick notes",
+      "Sao lưu": "Backup",
+      "Chọn công cụ để ghim lên trang chủ. Mục đang ẩn không hiện trong danh sách.": "Choose tools to pin on the home page. Hidden items are not listed.",
+      "Xóa lịch sử": "Clear history",
+      "Chưa có công cụ mở gần đây.": "No recently opened tools.",
+      "Tìm ghi chú": "Search notes",
+      "Tìm không dấu theo tiêu đề, nhóm hoặc nội dung": "Search titles, groups or content, with or without diacritics",
+      "Tiêu đề": "Title",
+      "Tiêu đề ghi chú": "Note title",
+      "Nhóm lĩnh vực": "Field group",
+      "Hình sự": "Criminal",
+      "Dân sự": "Civil",
+      "Thi hành án": "Judgment enforcement",
+      "Văn phòng": "Office",
+      "Khác": "Other",
+      "Nội dung": "Content",
+      "Nội dung ghi chú": "Note content",
+      "Lưu ghi chú": "Save note",
+      "Ghi chú mới": "New note",
+      "Chưa có ghi chú.": "No notes yet.",
+      "Xuất hoặc nhập tệp JSON của Góc cá nhân. Tệp không hợp lệ sẽ bị từ chối, dữ liệu hiện tại được giữ nguyên.": "Export or import the Personal workspace JSON file. An invalid file is rejected and current data is kept.",
+      "Xuất tệp JSON": "Export JSON file",
+      "Nhập tệp JSON": "Import JSON file",
+      "Ghim": "Pin",
+      "Bỏ ghim": "Unpin",
+      "Mở": "Open",
+      "Sửa": "Edit",
+      "Xóa": "Delete",
+      "Ghim lên đầu": "Pin to top",
+      "Đã ghim": "Pinned",
+      "(Không tiêu đề)": "(Untitled)",
+      "Đã xóa lịch sử mở gần đây.": "Recent history cleared.",
+      "Nhập tiêu đề hoặc nội dung.": "Enter a title or content.",
+      "Đã lưu ghi chú.": "Note saved.",
+      "Đã xóa ghi chú.": "Note deleted.",
+      "Đã xuất tệp JSON.": "JSON file exported.",
+      "Tệp không phải JSON hợp lệ.": "The file is not valid JSON.",
+      "Tệp sao lưu không hợp lệ. Dữ liệu hiện tại được giữ nguyên.": "The backup file is not valid. Current data was kept.",
+      "Đã nhập dữ liệu Góc cá nhân.": "Personal workspace data imported.",
+      "Tìm nhanh toàn ứng dụng": "Search the whole app",
+      "Tìm công cụ, văn bản, tội danh, thuật ngữ…": "Search tools, instruments, offences, terms…",
+      "Xóa": "Clear",
+      "Đóng": "Close",
+      "Đang tải nguồn tìm kiếm…": "Loading search sources…",
+      "Không có kết quả khớp.": "No matching results.",
+      "Xem thêm": "Show more",
+      "Công cụ và kỹ năng": "Tools and skills",
+      "Văn bản pháp luật": "Legal instruments",
+      "Tội danh và tranh chấp": "Offences and disputes",
+      "Thuật ngữ và viết tắt": "Terms and abbreviations",
+      "Bình luận khoa học hình sự": "Criminal Law Commentary",
+      "Lối tắt đã ghim": "Pinned shortcuts",
+      "Ghim công cụ": "Pin tool",
+      "Bỏ ghim công cụ": "Unpin tool"
+    }
+  };
+  if (g.KNKS_I18N && g.KNKS_I18N.addPhrases) g.KNKS_I18N.addPhrases(P.phrases);
+  else {
+    g.__KNKS_PHRASE_QUEUE = g.__KNKS_PHRASE_QUEUE || [];
+    g.__KNKS_PHRASE_QUEUE.push(P);
+  }
+})(typeof window !== "undefined" ? window : globalThis);

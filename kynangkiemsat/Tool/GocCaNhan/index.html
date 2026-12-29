@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Góc cá nhân — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <link rel="stylesheet" href="goc-ca-nhan.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">★</div>
+    <div>
+      <h1 data-i18n-html="cn.h1.html">Góc <span>cá nhân</span></h1>
+      <p data-i18n="cn.sub">Ghim công cụ, ghi chú và sao lưu trên máy này</p>
+    </div>
+    <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+        <span data-i18n="theme.light">Sáng</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+        <span data-i18n="theme.dark">Tối</span>
+      </button>
+    </div>
+  </header>
+  <div class="wrap wrap-cn">
+    <p class="muted lead" data-i18n="cn.local">Dữ liệu lưu trên trình duyệt máy này, không gửi lên mạng.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="pins" data-i18n="cn.tabPins">Mục đã ghim</button>
+      <button type="button" class="tab" data-tab="recent" data-i18n="cn.tabRecent">Mở gần đây</button>
+      <button type="button" class="tab" data-tab="notes" data-i18n="cn.tabNotes">Ghi chú nhanh</button>
+      <button type="button" class="tab" data-tab="backup" data-i18n="cn.tabBackup">Sao lưu</button>
+    </div>
+
+    <section class="card pane" id="pane-pins">
+      <p class="kicker" data-i18n="cn.tabPins">Mục đã ghim</p>
+      <p class="muted" data-i18n="cn.pinsLead">Chọn công cụ để ghim lên trang chủ. Mục đang ẩn không hiện trong danh sách.</p>
+      <div class="tool-list" id="pinList"></div>
+    </section>
+
+    <section class="card pane hide" id="pane-recent">
+      <div class="pane-head">
+        <p class="kicker" data-i18n="cn.tabRecent">Mở gần đây</p>
+        <button type="button" class="btn btn-ghost" id="btnClearRecent" data-i18n="cn.clearRecent">Xóa lịch sử</button>
+      </div>
+      <div class="tool-list" id="recentList"></div>
+      <p class="muted empty" id="recentEmpty" hidden data-i18n="cn.recentEmpty">Chưa có công cụ mở gần đây.</p>
+    </section>
+
+    <section class="card pane hide" id="pane-notes">
+      <p class="kicker" data-i18n="cn.tabNotes">Ghi chú nhanh</p>
+      <label for="noteQ" data-i18n="cn.noteSearch">Tìm ghi chú</label>
+      <input id="noteQ" type="search" autocomplete="off" data-i18n-placeholder="cn.noteSearchPh" placeholder="Tìm không dấu theo tiêu đề, nhóm hoặc nội dung" />
+      <form id="noteForm" class="note-form">
+        <input type="hidden" id="noteId" />
+        <label for="noteTitle" data-i18n="cn.noteTitle">Tiêu đề</label>
+        <input id="noteTitle" maxlength="200" data-i18n-placeholder="cn.noteTitlePh" placeholder="Tiêu đề ghi chú" />
+        <label for="noteGroup" data-i18n="cn.noteGroup">Nhóm lĩnh vực</label>
+        <select id="noteGroup">
+          <option value="hs" data-i18n="cn.gHs">Hình sự</option>
+          <option value="ds" data-i18n="cn.gDs">Dân sự</option>
+          <option value="tha" data-i18n="cn.gTha">Thi hành án</option>
+          <option value="vp" data-i18n="cn.gVp">Văn phòng</option>
+          <option value="khac" data-i18n="cn.gOther">Khác</option>
+        </select>
+        <label for="noteBody" data-i18n="cn.noteBody">Nội dung</label>
+        <textarea id="noteBody" maxlength="20000" data-i18n-placeholder="cn.noteBodyPh" placeholder="Nội dung ghi chú"></textarea>
+        <div class="row">
+          <button type="submit" class="btn btn-primary" id="btnSaveNote" data-i18n="cn.saveNote">Lưu ghi chú</button>
+          <button type="button" class="btn btn-ghost" id="btnNewNote" data-i18n="cn.newNote">Ghi chú mới</button>
+        </div>
+      </form>
+      <div class="note-list" id="noteList"></div>
+      <p class="muted empty" id="noteEmpty" hidden data-i18n="cn.noteEmpty">Chưa có ghi chú.</p>
+    </section>
+
+    <section class="card pane hide" id="pane-backup">
+      <p class="kicker" data-i18n="cn.tabBackup">Sao lưu</p>
+      <p class="muted" data-i18n="cn.backupLead">Xuất hoặc nhập tệp JSON của Góc cá nhân. Tệp không hợp lệ sẽ bị từ chối, dữ liệu hiện tại được giữ nguyên.</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" id="btnExport" data-i18n="cn.export">Xuất tệp JSON</button>
+        <label class="btn btn-ghost file-btn" for="importFile" data-i18n="cn.import">Nhập tệp JSON</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </div>
+      <p class="muted" id="backupMsg" hidden></p>
+    </section>
+
+    <p class="toast" id="toast" hidden></p>
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <script src="../../static/js/knks-ca-nhan.js"></script>
+  <script src="goc-ca-nhan.js"></script>
+</body>
+</html>
