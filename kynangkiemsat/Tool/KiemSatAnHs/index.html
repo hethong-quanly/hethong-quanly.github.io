@@ -57,6 +57,37 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
 .msg.bot { background:#f8fafc; border:1px solid #e2e8f0; }
 .msg.me { background:var(--navy); color:#fff; margin-left:28px; }
 #chat { max-height:58vh; overflow:auto; min-height:280px; }
+.bl-ch { padding:12px 14px; }
+.bl-sum { cursor:pointer; list-style:none; display:flex; flex-direction:column; gap:4px; }
+.bl-sum::-webkit-details-marker { display:none; }
+.bl-sum-title { font-weight:800; color:var(--navy); font-size:15px; }
+.bl-meta { font-size:12px; color:var(--muted); font-weight:600; }
+.bl-actions { margin-top:10px; }
+.bl-sum .bl-actions { margin-top:8px; }
+.bl-arts { margin-top:8px; }
+.bl-art { display:grid; grid-template-columns:88px 1fr auto; gap:8px; width:100%; text-align:left; border:0; border-top:1px solid #f1f5f9; background:transparent; padding:10px 0; font:inherit; color:inherit; }
+.bl-art-so { font-weight:800; color:var(--navy); font-size:13px; }
+.bl-art-ten { font-size:13px; line-height:1.45; }
+.bl-art-trang { font-size:11px; color:var(--muted); white-space:nowrap; }
+.bl-viewer { position:fixed; inset:0; z-index:80; background:rgba(12,35,64,.55); display:flex; flex-direction:column; }
+.bl-viewer.hide { display:none; }
+.bl-viewer-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; background:#fff; border-bottom:1px solid var(--line); }
+.bl-jump { display:flex; align-items:center; gap:6px; margin:0; font-size:12px; }
+.bl-jump input { width:72px; min-height:42px; }
+.bl-pageinfo { font-size:12px; font-weight:700; color:var(--muted); }
+.bl-viewer-title { margin:0; padding:8px 12px; background:#fff; font-size:13px; font-weight:700; color:var(--navy); }
+.bl-stage { flex:1; overflow:auto; padding:8px; background:#e8eef4; text-align:center; }
+.bl-stage canvas { max-width:100%; height:auto; background:#fff; box-shadow:0 4px 18px rgba(15,23,42,.18); }
+body.bl-lock { overflow:hidden; }
+html[data-theme="dark"] .bl-sum-title, html[data-theme="dark"] .bl-art-so, html[data-theme="dark"] .bl-viewer-title { color:#9ec5e8; }
+html[data-theme="dark"] .bl-art { border-color:#243140; }
+html[data-theme="dark"] .bl-viewer-bar, html[data-theme="dark"] .bl-viewer-title { background:#182430; border-color:#2c3d4e; }
+html[data-theme="dark"] .bl-stage { background:#0b141c; }
+@media (max-width:430px) {
+  .bl-art { grid-template-columns:76px 1fr; }
+  .bl-art-trang { grid-column:2; }
+  .bl-viewer-bar .btn { min-height:40px; padding:0 10px; font-size:12px; }
+}
 @media print {
   .hdr, .no-print, .foot { display:none !important; }
   body { background:#fff; }
@@ -80,6 +111,7 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
       <button class="tab" data-tab="bieu" type="button">Biểu mẫu TT 03</button>
       <button class="tab" data-tab="tinh" type="button">Tính hạn</button>
       <button class="tab" data-tab="tra" type="button">Bảng tra cứu</button>
+      <button class="tab" data-tab="binhluan" type="button">Bình luận khoa học hình sự</button>
       <button class="tab" data-tab="so" type="button">Sổ việc</button>
     </div>
     <div id="pane-phuongphap"></div>
@@ -109,6 +141,7 @@ td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
       <div id="out"></div>
     </div>
     <div id="pane-tra" class="hide"><div class="card"><p class="kicker">Bảng tra cứu thời hạn — biểu mẫu</p><input id="mq" placeholder="Lọc: 12 giờ, 03 ngày, cáo trạng, kháng nghị, Mẫu 31/HS…" /><div class="grid g2" id="matrix" style="margin-top:10px"></div><div class="grid g2" id="mau" style="margin-top:14px"></div></div></div>
+    <div id="pane-binhluan" class="hide"></div>
     <div id="pane-so" class="hide"><div class="card"><p class="kicker">Sổ việc trên máy này</p><div id="soList"></div></div></div>
 
     <p class="foot">Công cụ hỗ trợ nghiệp vụ — không thay thế đối chiếu văn bản gốc và ý kiến lãnh đạo Viện.</p>
@@ -1682,7 +1715,7 @@ var KsHs = (() => {
     track = b.getAttribute("data-sample");
     el("moc").value = today();
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === "tinh"); });
-    ["phuongphap","hoso","bieu","tinh","tra","so"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== "tinh"); });
+    ["phuongphap","hoso","bieu","tinh","tra","binhluan","so"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== "tinh"); });
     renderTracks(); renderOpts(); renderOut();
   });
   el("pane-hoso").addEventListener("change", function (e) {
@@ -1727,15 +1760,18 @@ var KsHs = (() => {
     if (!b) return;
     const tab = b.getAttribute("data-tab");
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-tab") === tab); });
-    ["phuongphap","hoso","bieu","tinh","tra","so"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
+    ["phuongphap","hoso","bieu","tinh","tra","binhluan","so"].forEach(function (p) { el("pane-" + p).classList.toggle("hide", p !== tab); });
     if (tab === "so") renderSo();
     if (tab === "tra") renderMatrix();
     if (tab === "hoso") renderHs();
     if (tab === "bieu") renderBieu();
+    if (tab === "binhluan" && window.KNKS_BINH_LUAN_UI) KNKS_BINH_LUAN_UI.renderList();
   });
   renderPp(); renderTracks(); renderOpts(); renderOut(); renderMatrix(); renderHs(); renderBieu();
 })();
 </script>
+<script src="binh-luan-muc-luc.js"></script>
+<script src="binh-luan.js"></script>
 <!-- KNKS: Trợ lý ảo Kiểm sát văn bản tư pháp + Soạn QĐ phân công KSV (module dùng chung, lĩnh vực anhs) -->
 <script src="../../static/js/knks-cam-nang.js"></script>
 <script src="../../static/js/knks-linh-vuc.js"></script>

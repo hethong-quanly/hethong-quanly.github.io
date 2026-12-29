@@ -978,7 +978,10 @@
     if (/CoSoVanBanPhapLuat|TraCuuLinhVuc/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
     if (/TraCuuLinhVuc/.test(path)) list.push("i18n/pack-tra-cuu.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
-    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
+    else if (/KiemSat|GiaiQuyetKnTc/.test(path)) {
+      list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
+      if (/KiemSatAnHs/.test(path)) list.push("i18n/pack-binh-luan.js");
+    }
     else if (/\/Tool\/|\/Data\/|\/AnDanh\//.test(path) || /TinhTuoiThoiHan|HuongDan|Slide|SoanQd|TroLyAo|App_DS|App_tinh|FileRenamer|DocxToMd|PdfToMd|AnDanh/.test(path)) {
       list.push("i18n/pack-tools.js", "i18n/pack-2026-12.js");
     }
