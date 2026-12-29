@@ -1,7 +1,7 @@
 /* Kỹ năng Kiểm sát — service worker.
    Cache HTML tools + static assets so the installed app works offline.
    Skip large Windows zips, Tesseract, video. CDN fonts/css cached at runtime. */
-const CACHE = "knks-v86";
+const CACHE = "knks-v88";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
@@ -26,6 +26,8 @@ const PRECACHE = [
   "./i18n/pack-abbr.js",
   "./i18n/pack-qd195.js",
   "./i18n/pack-muc-moi.js",
+  "./i18n/pack-tra-cuu.js",
+  "./i18n/pack-2026-12.js",
   "./theme-tool.css",
   "./static/js/knks-linh-vuc.js",
   "./static/js/knks-cam-nang.js",
@@ -110,6 +112,10 @@ const PRECACHE = [
   "./Tool/SoSanhVanBan/index.html",
   "./Tool/SoSanhVanBan/so-sanh.js",
   "./Tool/SoSanhVanBan/so-sanh.css",
+  "./Tool/TraCuuLinhVuc/index.html",
+  "./Tool/TraCuuLinhVuc/tra-cuu.js",
+  "./Tool/TraCuuLinhVuc/tra-cuu.css",
+  "./Tool/TraCuuLinhVuc/muc-luc.js",
   "./static/vendor/transformers/transformers.min.js",
   "./static/vendor/pdf-lib.min.js",
   "./static/vendor/fontkit.umd.min.js",

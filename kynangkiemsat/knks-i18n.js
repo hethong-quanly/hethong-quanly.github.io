@@ -142,6 +142,8 @@
   add("tool.bien-ban-hop.desc", "Ghi âm hoặc đưa tệp âm thanh, video vào; nhận tiếng Việt, tiếng Anh, tiếng Trung và các ngôn ngữ phổ biến trên máy; xuất biên bản Word. Âm thanh không gửi đi trừ khi bạn tự bật chế độ nhanh.", "Record or import an audio or video file; recognize Vietnamese, English, Chinese and other common languages on the device; export Word minutes. Audio is not uploaded unless you turn on fast mode yourself.");
   add("tool.so-sanh-van-ban.title", "So sánh văn bản", "Compare documents");
   add("tool.so-sanh-van-ban.desc", "Đối chiếu hai văn bản theo dòng hoặc theo từ, đánh dấu phần thêm, xóa, sửa. Dán chữ hoặc mở tệp Word, PDF, TXT, Markdown trên máy.", "Compare two documents by line or by word, and mark additions, deletions and edits. Paste text or open Word, PDF, TXT or Markdown files on the device.");
+  add("tool.tra-cuu-linh-vuc.title", "Tra cứu tội danh & tranh chấp", "Offenses & disputes index");
+  add("tool.tra-cuu-linh-vuc.desc", "Mục lục tội danh theo chương Bộ luật Hình sự 2015 và nhóm tranh chấp, việc kiểm sát. Tìm không dấu, lọc văn bản từ kho của ứng dụng, mở trang kỹ năng tương ứng.", "Index of offences by chapter of the 2015 Criminal Code, plus dispute and supervision groups. Search without diacritics, filter instruments from the app library, and open the matching skills page.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -973,7 +975,8 @@
 
   function packsForPath(path) {
     var list = ["i18n/pack-core.js"];
-    if (/CoSoVanBanPhapLuat/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
+    if (/CoSoVanBanPhapLuat|TraCuuLinhVuc/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
+    if (/TraCuuLinhVuc/.test(path)) list.push("i18n/pack-tra-cuu.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
     else if (/KiemSat|GiaiQuyetKnTc/.test(path)) list.push("i18n/pack-kiemsat.js", "i18n/pack-2026-12.js", "i18n/pack-muc-moi.js");
     else if (/\/Tool\/|\/Data\/|\/AnDanh\//.test(path) || /TinhTuoiThoiHan|HuongDan|Slide|SoanQd|TroLyAo|App_DS|App_tinh|FileRenamer|DocxToMd|PdfToMd|AnDanh/.test(path)) {
@@ -1507,6 +1510,7 @@
     "Tool/ScanPdfWord/index.html": "scan.title",
     "Tool/BienBanHop/index.html": "stt.title",
     "Tool/SoSanhVanBan/index.html": "cmp.title",
+    "Tool/TraCuuLinhVuc/index.html": "tc.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
@@ -1792,6 +1796,20 @@
   add("stt.doc.clerk", "THƯ KÝ", "SECRETARY");
   add("stt.doc.chair", "CHỦ TRÌ", "CHAIR");
   add("stt.doc.sign", "(Ký, ghi rõ họ và tên)", "(Sign and write your full name)");
+
+  add("tc.title", "Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát", "Offenses and disputes index — procuratorial Skills");
+  add("tc.h1.html", "Tra cứu <span>tội danh và tranh chấp</span>", "Index of <span>offences and disputes</span>");
+  add("tc.sub", "Mục lục nghiệp vụ gắn với thư viện văn bản của ứng dụng", "Working index linked to the app document library");
+  add("tc.lead", "Gõ không dấu hoặc số Điều. Chọn một tội danh hoặc nhóm tranh chấp để xem căn cứ đã đối chiếu, văn bản lọc từ kho của ứng dụng và lối tắt sang trang kỹ năng.", "Type without diacritics or an article number. Choose an offence or a dispute group to see the checked legal basis, instruments filtered from the app library, and shortcuts to skills pages.");
+  add("tc.searchLbl", "Tìm tội danh, số Điều, nhóm tranh chấp", "Search offences, article numbers or dispute groups");
+  add("tc.searchPh", "Ví dụ: trom cap, 173, thua ke, dat dai, ma tuy", "Example: trom cap, 173, thua ke, dat dai, ma tuy");
+  add("tc.tabHs", "Hình sự — tội danh", "Criminal — offences");
+  add("tc.tabLv", "Lĩnh vực khác — tranh chấp", "Other fields — disputes");
+  add("tc.list", "Danh mục", "Catalogue");
+  add("tc.pick", "Chọn một mục bên danh sách để xem căn cứ, văn bản liên quan và lối tắt.", "Choose an item in the list to see the legal basis, related instruments and shortcuts.");
+  add("tc.guide", "Văn bản hướng dẫn chuyên sâu", "Specialized guidance");
+  add("tc.core", "Văn bản nền cốt lõi", "Core instruments");
+  add("tc.sparse", "Chưa có văn bản hướng dẫn riêng trong kho; xem thêm ở CSDL.", "No dedicated guidance instrument is in the library yet; see also the legal database.");
 
   add("cmp.title", "So sánh văn bản — Kỹ năng Kiểm sát", "Compare documents — procuratorial Skills");
   add("cmp.h1.html", "So sánh <span>văn bản</span>", "Compare <span>documents</span>");

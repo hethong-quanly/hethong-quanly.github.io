@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Tra cứu tội danh và tranh chấp — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <link rel="stylesheet" href="tra-cuu.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">§</div>
+    <div>
+      <h1 data-i18n-html="tc.h1.html">Tra cứu <span>tội danh và tranh chấp</span></h1>
+      <p data-i18n="tc.sub">Mục lục nghiệp vụ gắn với thư viện văn bản của ứng dụng</p>
+    </div>
+    <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+        <span data-i18n="theme.light">Sáng</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+        <span data-i18n="theme.dark">Tối</span>
+      </button>
+    </div>
+  </header>
+  <div class="wrap wrap-tc">
+    <p class="muted lead" data-i18n="tc.lead">Gõ không dấu hoặc số Điều. Chọn một tội danh hoặc nhóm tranh chấp để xem căn cứ đã đối chiếu, văn bản lọc từ kho của ứng dụng và lối tắt sang trang kỹ năng.</p>
+    <p class="muted src-note" id="srcNote"></p>
+
+    <div class="card search-box">
+      <label for="q" data-i18n="tc.searchLbl">Tìm tội danh, số Điều, nhóm tranh chấp</label>
+      <input id="q" type="search" autocomplete="off" data-i18n-placeholder="tc.searchPh" placeholder="Ví dụ: trom cap, 173, thua ke, dat dai, ma tuy" />
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="hs" id="tabHs" data-i18n="tc.tabHs">Hình sự — tội danh</button>
+        <button type="button" class="tab" data-tab="lv" id="tabLv" data-i18n="tc.tabLv">Lĩnh vực khác — tranh chấp</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="muted store-wait" id="storeStat"></p>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <p class="kicker" id="listKicker" data-i18n="tc.list">Danh mục</p>
+        <p class="muted" id="countLine"></p>
+        <div class="list" id="list"></div>
+      </section>
+      <section class="card detail" id="detail">
+        <p class="muted empty" data-i18n="tc.pick">Chọn một mục bên danh sách để xem căn cứ, văn bản liên quan và lối tắt.</p>
+      </section>
+    </div>
+
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <iframe id="vb-store" title="library" src="../CoSoVanBanPhapLuat/index.html" hidden aria-hidden="true"></iframe>
+  <script src="muc-luc.js"></script>
+  <script src="tra-cuu.js"></script>
+</body>
+</html>
