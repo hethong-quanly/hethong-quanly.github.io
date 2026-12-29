@@ -148,6 +148,25 @@
   add("tool.tu-dien-thuat-ngu.desc", "Tra cứu thuật ngữ và viết tắt kiểm sát, tố tụng. Tìm không dấu, lọc theo chữ cái và nhóm lĩnh vực, sao chép nhanh và mở trang kỹ năng liên quan.", "Look up procuracy and procedure terms and abbreviations. Search without diacritics, filter by letter and field, copy an entry, and open the related skills page.");
   add("tool.goc-ca-nhan.title", "Góc cá nhân", "Personal workspace");
   add("tool.goc-ca-nhan.desc", "Ghim công cụ, xem mục mở gần đây, ghi chú nhanh và sao lưu dữ liệu trên máy.", "Pin tools, review recently opened items, keep quick notes and back up data on this device.");
+  add("tool.huong-dan-su-dung.title", "Hướng dẫn sử dụng", "User guide");
+  add("tool.huong-dan-su-dung.desc", "Hướng dẫn từng bước dùng phần mềm, tải bản Word và in hoặc xuất PDF.", "Step-by-step guide to the app, with a Word download and print or PDF export.");
+  add("home.guide", "Hướng dẫn", "Guide");
+  add("home.guideTitle", "Mở hướng dẫn sử dụng", "Open the user guide");
+  add("hdsd.title", "Hướng dẫn sử dụng — Kỹ năng Kiểm sát", "User guide — Procuratorial Skills");
+  add("hdsd.kicker", "Kỹ năng Kiểm sát", "Procuratorial Skills");
+  add("hdsd.h1", "Hướng dẫn sử dụng", "User guide");
+  add("hdsd.logoAlt", "Logo Kỹ năng Kiểm sát", "Procuratorial Skills logo");
+  add("hdsd.heroKicker", "Tài liệu dành cho người mới và người đang dùng", "A guide for new and returning users");
+  add("hdsd.heroTitle", "KN Kiểm sát — bộ công cụ nghiệp vụ trên trình duyệt", "Procuracy Skills — professional tools in the browser");
+  add("hdsd.heroLead", "Phần mềm tập hợp kỹ năng kiểm sát theo lĩnh vực, kho văn bản, tra cứu và các công cụ tính toán. Hầu hết thao tác chạy trên máy của bạn. Địa chỉ truy cập: https://kynangkiemsat.web.app", "The app gathers field-by-field supervision skills, a legal library, lookup tools and calculators. Most actions run on your device. Address: https://kynangkiemsat.web.app");
+  add("hdsd.dlDocx", "Tải bản Word (.docx)", "Download Word file (.docx)");
+  add("hdsd.print", "In / Xuất PDF", "Print / Export PDF");
+  add("hdsd.tocAria", "Mục lục hướng dẫn", "Guide contents");
+  add("hdsd.tocToggle", "Mục lục", "Contents");
+  add("hdsd.tocTitle", "Mục lục", "Contents");
+  add("hdsd.searchLbl", "Tìm trong hướng dẫn", "Search this guide");
+  add("hdsd.searchPh", "Gõ không dấu, ví dụ: ghim, thoi han, so sanh", "Type with or without diacritics, e.g. pin, time limit, compare");
+  add("hdsd.empty", "Không có mục khớp với từ khóa.", "No section matches this keyword.");
   add("qs.aria", "Tìm nhanh toàn ứng dụng", "Search the whole app");
   add("qs.placeholder", "Tìm công cụ, văn bản, tội danh, thuật ngữ…", "Search tools, instruments, offences, terms…");
   add("qs.kbd", "Ctrl K", "Ctrl K");
@@ -998,6 +1017,7 @@
     if (/CoSoVanBanPhapLuat|TraCuuLinhVuc/.test(path)) list.push("i18n/pack-vbpl.js", "i18n/pack-vbpl-2026.js", "i18n/pack-vbpl-2026-lib.js", "i18n/pack-2026-12.js");
     if (/TraCuuLinhVuc/.test(path)) list.push("i18n/pack-tra-cuu.js");
     if (/TuDienThuatNgu/.test(path)) list.push("i18n/pack-tu-dien.js");
+    if (/HuongDanSuDung/.test(path)) list.push("i18n/pack-huong-dan.js");
     if (/GocCaNhan/.test(path)) list.push("i18n/pack-ca-nhan.js");
     else if (/NghiepVuVanPhong/.test(path)) list.push("i18n/pack-vanphong.js");
     else if (/KiemSat|GiaiQuyetKnTc/.test(path)) {
@@ -1539,6 +1559,7 @@
     "Tool/TraCuuLinhVuc/index.html": "tc.title",
     "Tool/TuDienThuatNgu/index.html": "td.title",
     "Tool/GocCaNhan/index.html": "cn.title",
+    "Tool/HuongDanSuDung/index.html": "hdsd.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",

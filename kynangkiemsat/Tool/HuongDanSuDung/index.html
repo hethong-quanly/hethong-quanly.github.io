@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>Hướng dẫn sử dụng — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="huong-dan.css" />
+</head>
+<body>
+  <header class="hd-top">
+    <div class="hd-brand">
+      <img src="../../static/logo_moi.png" alt="Logo Kỹ năng Kiểm sát" data-i18n-alt="hdsd.logoAlt" />
+      <div>
+        <p class="hd-kicker" data-i18n="hdsd.kicker">Kỹ năng Kiểm sát</p>
+        <h1 data-i18n="hdsd.h1">Hướng dẫn sử dụng</h1>
+      </div>
+    </div>
+    <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+        <span data-i18n="theme.light">Sáng</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+        <span data-i18n="theme.dark">Tối</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hd-hero">
+    <p class="hd-hero-kicker" data-i18n="hdsd.heroKicker">Tài liệu dành cho người mới và người đang dùng</p>
+    <h2 data-i18n="hdsd.heroTitle">KN Kiểm sát — bộ công cụ nghiệp vụ trên trình duyệt</h2>
+    <p class="hd-hero-lead" data-i18n="hdsd.heroLead">Phần mềm tập hợp kỹ năng kiểm sát theo lĩnh vực, kho văn bản, tra cứu và các công cụ tính toán. Hầu hết thao tác chạy trên máy của bạn. Địa chỉ truy cập: https://kynangkiemsat.web.app</p>
+    <div class="hd-hero-actions">
+      <a class="hd-btn hd-btn-primary" id="btnDocx" href="Huong-dan-su-dung-KN-Kiem-sat.docx" download data-i18n="hdsd.dlDocx">Tải bản Word (.docx)</a>
+      <button type="button" class="hd-btn hd-btn-ghost" id="btnPrint" data-i18n="hdsd.print">In / Xuất PDF</button>
+    </div>
+  </section>
+
+  <div class="hd-shell">
+    <aside class="hd-toc" id="hdToc" aria-label="Mục lục hướng dẫn" data-i18n-aria="hdsd.tocAria">
+      <button type="button" class="hd-toc-toggle" id="tocToggle" aria-expanded="false" data-i18n="hdsd.tocToggle">Mục lục</button>
+      <p class="hd-toc-title" data-i18n="hdsd.tocTitle">Mục lục</p>
+      <nav id="tocNav"></nav>
+    </aside>
+
+    <main class="hd-main">
+      <div class="hd-search card-like">
+        <label for="hdQ" data-i18n="hdsd.searchLbl">Tìm trong hướng dẫn</label>
+        <input id="hdQ" type="search" autocomplete="off" data-i18n-placeholder="hdsd.searchPh" placeholder="Gõ không dấu, ví dụ: ghim, thoi han, so sanh" />
+        <p class="hd-search-status" id="hdStatus" hidden></p>
+      </div>
+      <div id="hdContent"></div>
+      <p class="hd-empty" id="hdEmpty" hidden data-i18n="hdsd.empty">Không có mục khớp với từ khóa.</p>
+      <p class="hd-foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+    </main>
+  </div>
+
+  <script src="huong-dan-data.js"></script>
+  <script src="huong-dan.js"></script>
+</body>
+</html>

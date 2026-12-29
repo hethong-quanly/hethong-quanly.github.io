@@ -532,6 +532,12 @@
         html[data-theme="dark"] .theme-switch:not(.compact) .theme-btn[aria-pressed="true"] {
             background: #1e5a8a; color: #fff;
         }
+        .btn-guide {
+            min-height: 44px; padding: 0 14px; border-radius: 12px;
+            border: 1px solid rgba(30,90,138,.35); background: #fff; color: #1e5a8a;
+            font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap;
+        }
+        html[data-theme="dark"] .btn-guide { background: rgba(255,255,255,.06); color: #7cc4ff; border-color: rgba(124,196,255,.35); }
         html[data-theme="dark"] .btn-install {
             background: linear-gradient(135deg, #2a7ab8, #8a3a52);
         }
@@ -619,6 +625,7 @@
                         <span data-i18n="theme.dark">Tối</span>
                     </button>
                 </div>
+                <button type="button" class="btn-guide" id="btn-guide" onclick="openTool('huong-dan-su-dung')" title="Mở hướng dẫn sử dụng" data-i18n="home.guide" data-i18n-title="home.guideTitle">Hướng dẫn</button>
                 <button type="button" class="btn-dv" data-mo-don-vi title="Chọn đơn vị công tác" data-i18n="unit.btn" data-i18n-title="unit.btnTitle">Đơn vị công tác</button>
                 <button type="button" class="btn-install" id="btn-install" onclick="promptInstall()" data-i18n="install.btn">Cài đặt</button>
             </div>
@@ -744,6 +751,7 @@
             { id:'tra-cuu-linh-vuc', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Tra cứu tội danh & tranh chấp', desc:'Mục lục tội danh theo chương Bộ luật Hình sự 2015 và nhóm tranh chấp, việc kiểm sát. Tìm không dấu, lọc văn bản từ kho của ứng dụng, mở trang kỹ năng tương ứng.', illust:ILLUST.lawBook, url:'Tool/TraCuuLinhVuc/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tu-dien-thuat-ngu', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Từ điển thuật ngữ & viết tắt', desc:'Tra cứu thuật ngữ và viết tắt kiểm sát, tố tụng. Tìm không dấu, lọc theo chữ cái và nhóm lĩnh vực, sao chép nhanh và mở trang kỹ năng liên quan.', illust:ILLUST.lawBook, url:'Tool/TuDienThuatNgu/index.html', accent:'', footer:'', mode:'offline' },
             { id:'goc-ca-nhan', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Góc cá nhân', desc:'Ghim công cụ, xem mục mở gần đây, ghi chú nhanh và sao lưu dữ liệu trên máy.', illust:ILLUST.shield, url:'Tool/GocCaNhan/index.html', accent:'', footer:'', mode:'offline' },
+            { id:'huong-dan-su-dung', span:'span-4', badge:'HƯỚNG DẪN', badgeClass:'badge-emerald', title:'Hướng dẫn sử dụng', desc:'Hướng dẫn từng bước dùng phần mềm, tải bản Word và in hoặc xuất PDF.', illust:ILLUST.lawBook, url:'Tool/HuongDanSuDung/index.html', accent:'', footer:'', mode:'offline' },
             { id:'khoi-kien-cong-ich', span:'span-4', badge:'KỸ NĂNG', badgeClass:'badge-teal', title:'Khởi kiện công ích về Nghị quyết số 205', desc:'Hướng dẫn nghiệp vụ, 32 biểu mẫu và soạn thảo theo Nghị quyết 205 và Thông tư liên tịch 09/2025: tiếp nhận, thu thập chứng cứ, kiến nghị, khởi kiện vụ án dân sự bảo vệ quyền lợi công ích.', illust:ILLUST.scales, url:'Tool/KhoiKienCongIch/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tinh-lai-suat', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Tính lãi suất', desc:'Tự động tính tiền lãi trong hạn, lãi quá hạn, lãi chậm trả trong giao dịch dân sự.', illust:ILLUST.chartWave, url:'Tool/App_tinh_lai_suat/index.html', accent:'', footer:'', mode:'offline' },
             { id:'tinh-an-phi', span:'span-4', badge:'CÔNG CỤ', badgeClass:'badge-teal', title:'Phương pháp tính án phí, lệ phí và phí THADS', desc:'Án phí, lệ phí Tòa án theo Nghị quyết 326/2016; phí thi hành án dân sự theo Thông tư 72/2026; mức chi phí tố tụng có công thức trong Pháp lệnh.', illust:ILLUST.bars, url:'Tool/App_DS/index.html', accent:'', footer:'', mode:'offline' },

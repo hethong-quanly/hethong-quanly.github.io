@@ -14,6 +14,7 @@
     { id: "tra-cuu-linh-vuc", vi: "Tra cứu tội danh & tranh chấp", en: "Offenses & disputes index" },
     { id: "tu-dien-thuat-ngu", vi: "Từ điển thuật ngữ & viết tắt", en: "Glossary & abbreviations" },
     { id: "goc-ca-nhan", vi: "Góc cá nhân", en: "Personal workspace" },
+    { id: "huong-dan-su-dung", vi: "Hướng dẫn sử dụng", en: "User guide" },
     { id: "khoi-kien-cong-ich", vi: "Khởi kiện công ích", en: "Public-interest lawsuits" },
     { id: "tinh-lai-suat", vi: "Tính lãi suất", en: "Interest calculator" },
     { id: "tinh-an-phi", vi: "Án phí, lệ phí và phí THADS", en: "Court fees and enforcement fees" },
