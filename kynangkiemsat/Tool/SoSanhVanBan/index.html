@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png" />
+  <title>So sánh văn bản — Kỹ năng Kiểm sát</title>
+  <script src="../../theme.js" data-knks-theme></script>
+  <link rel="stylesheet" href="../../theme-tool.css" />
+  <link rel="stylesheet" href="../../static/css/cong-cu.css" />
+  <link rel="stylesheet" href="so-sanh.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-icon">AB</div>
+    <div>
+      <h1 data-i18n-html="cmp.h1.html">So sánh <span>văn bản</span></h1>
+      <p data-i18n="common.runsLocal">Chạy trên trình duyệt, không gửi tệp đi</p>
+    </div>
+    <div class="theme-switch compact" role="group" aria-label="Chọn giao diện" data-i18n-aria="theme.group">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true" title="Giao diện sáng" data-i18n-title="theme.lightTitle">
+        <span data-i18n="theme.light">Sáng</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Giao diện tối" data-i18n-title="theme.darkTitle">
+        <span data-i18n="theme.dark">Tối</span>
+      </button>
+    </div>
+  </header>
+  <div class="wrap wrap-cmp">
+    <p class="muted" data-i18n="cmp.lead">Dán văn bản hoặc mở tệp Word (.docx), PDF có lớp chữ, TXT hoặc Markdown. Đối chiếu hai bản ngay trên máy, đánh dấu phần thêm, xóa và sửa.</p>
+    <p class="limit-note" data-i18n="cmp.limit">Mỗi tệp tối đa 20 MB. Tệp hỏng hoặc quá lớn sẽ báo lỗi rõ ràng.</p>
+
+    <div class="pair">
+      <section class="card pane" data-side="a">
+        <div class="pane-top">
+          <p class="kicker" data-i18n="cmp.docA">Văn bản gốc A</p>
+          <span class="file-name muted" id="nameA" data-no-i18n></span>
+        </div>
+        <div class="drop" id="dropA">
+          <p data-i18n="cmp.drop">Kéo thả tệp vào đây, hoặc chọn tệp</p>
+          <div class="row" style="justify-content:center;margin-top:8px">
+            <button class="btn btn-ghost" type="button" id="btnPickA" data-i18n="cmp.pick">Chọn tệp</button>
+          </div>
+          <input type="file" id="fileA" accept=".docx,.pdf,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden />
+        </div>
+        <label for="textA" data-i18n="cmp.pasteA">Nội dung văn bản A</label>
+        <textarea id="textA" data-no-i18n data-i18n-placeholder="cmp.phA" placeholder="Dán văn bản gốc vào đây"></textarea>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnClearA" data-i18n="cmp.clearA">Xóa A</button>
+        </div>
+      </section>
+
+      <section class="card pane" data-side="b">
+        <div class="pane-top">
+          <p class="kicker" data-i18n="cmp.docB">Văn bản đối chiếu B</p>
+          <span class="file-name muted" id="nameB" data-no-i18n></span>
+        </div>
+        <div class="drop" id="dropB">
+          <p data-i18n="cmp.drop">Kéo thả tệp vào đây, hoặc chọn tệp</p>
+          <div class="row" style="justify-content:center;margin-top:8px">
+            <button class="btn btn-ghost" type="button" id="btnPickB" data-i18n="cmp.pick">Chọn tệp</button>
+          </div>
+          <input type="file" id="fileB" accept=".docx,.pdf,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden />
+        </div>
+        <label for="textB" data-i18n="cmp.pasteB">Nội dung văn bản B</label>
+        <textarea id="textB" data-no-i18n data-i18n-placeholder="cmp.phB" placeholder="Dán văn bản đối chiếu vào đây"></textarea>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="btnClearB" data-i18n="cmp.clearB">Xóa B</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="card">
+      <div class="row toolbar">
+        <button class="btn btn-primary" type="button" id="btnCompare" data-i18n="cmp.run">So sánh</button>
+        <button class="btn btn-ghost" type="button" id="btnSwap" data-i18n="cmp.swap">Đổi chỗ A ↔ B</button>
+        <button class="btn btn-ghost" type="button" id="btnSample" data-i18n="cmp.sample">Nạp văn bản mẫu</button>
+        <button class="btn btn-ghost" type="button" id="btnClearAll" data-i18n="cmp.clearAll">Xóa nhanh</button>
+      </div>
+      <p class="muted sample-hint" data-i18n="cmp.sampleHint">Văn bản mẫu là dữ liệu giả định để thử công cụ, không phải văn bản thật.</p>
+
+      <p class="kicker" style="margin-top:14px" data-i18n="cmp.opts">Tùy chọn so sánh</p>
+      <div class="opts">
+        <label class="chk"><input type="radio" name="gran" id="granLine" value="line" checked /> <span data-i18n="cmp.granLine">So theo dòng</span></label>
+        <label class="chk"><input type="radio" name="gran" id="granWord" value="word" /> <span data-i18n="cmp.granWord">So chi tiết theo từ trong dòng thay đổi</span></label>
+        <label class="chk"><input type="checkbox" id="optWs" checked /> <span data-i18n="cmp.optWs">Bỏ qua khoảng trắng thừa</span></label>
+        <label class="chk"><input type="checkbox" id="optCase" /> <span data-i18n="cmp.optCase">Bỏ qua chữ hoa / chữ thường</span></label>
+        <label class="chk"><input type="radio" name="filter" id="filterAll" value="all" checked /> <span data-i18n="cmp.filterAll">Hiện toàn bộ văn bản</span></label>
+        <label class="chk"><input type="radio" name="filter" id="filterDiff" value="diff" /> <span data-i18n="cmp.filterDiff">Chỉ hiện đoạn khác biệt (kèm ngữ cảnh)</span></label>
+        <label class="chk"><input type="radio" name="view" id="viewSplit" value="split" checked /> <span data-i18n="cmp.viewSplit">Xem song song</span></label>
+        <label class="chk"><input type="radio" name="view" id="viewUni" value="unified" /> <span data-i18n="cmp.viewUni">Xem gộp một cột</span></label>
+      </div>
+    </div>
+
+    <p class="errbox" id="errBox" hidden></p>
+    <p class="muted" id="status" hidden></p>
+
+    <div class="card" id="outCard" hidden>
+      <div class="stats" id="stats" data-no-i18n></div>
+      <div class="legend">
+        <span class="lg lg-eq" data-i18n="cmp.lgEq">Giống</span>
+        <span class="lg lg-add" data-i18n="cmp.lgAdd">Thêm mới</span>
+        <span class="lg lg-del" data-i18n="cmp.lgDel">Bị xóa</span>
+        <span class="lg lg-chg" data-i18n="cmp.lgChg">Sửa đổi</span>
+      </div>
+      <div class="row toolbar">
+        <button class="btn btn-ghost" type="button" id="btnPrev" data-i18n="cmp.prev">Khác biệt trước</button>
+        <button class="btn btn-ghost" type="button" id="btnNext" data-i18n="cmp.next">Khác biệt sau</button>
+        <span class="muted" id="navPos" data-no-i18n></span>
+      </div>
+      <div class="row toolbar">
+        <button class="btn btn-ghost" type="button" id="btnCopy" data-i18n="cmp.copySum">Sao chép tóm tắt</button>
+        <button class="btn btn-ok" type="button" id="btnHtml" data-i18n="cmp.exportHtml">Xuất tệp HTML</button>
+        <button class="btn btn-ghost" type="button" id="btnPrint" data-i18n="cmp.print">In / lưu PDF</button>
+      </div>
+      <div id="report" class="report" data-no-i18n></div>
+    </div>
+
+    <p class="foot" data-i18n="common.supportFoot">Công cụ hỗ trợ — kiểm tra lại nội dung trước khi sử dụng.</p>
+  </div>
+  <script src="../../static/js/cong-cu.js"></script>
+  <script src="so-sanh.js"></script>
+</body>
+</html>

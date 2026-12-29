@@ -634,6 +634,7 @@
     ["scan-pdf-word", ["nhan dang chu", "ocr vietnamese", "pdf to word", "photo to pdf", "scan to word"]],
     ["bien-ban-hop", ["bien ban hop", "giong noi", "speech to text", "meeting minutes", "transcribe speech"]],
     ["docx-to-md-tool", ["docx to markdown", "word to markdown", "markdown converter"]],
+    ["so-sanh-van-ban", ["so sanh van ban", "compare documents", "document comparison", "diff two texts"]],
     ["file-renamer-tool", ["doi ten file", "batch rename", "file renamer", "rename files"]],
     ["hoi-dap-nghiep-vu", ["hoi dap nghiep vu", "questions and answers", "professional q a", "professional questions"]]
   ];

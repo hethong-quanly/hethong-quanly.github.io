@@ -140,6 +140,8 @@
   add("tool.scan-pdf-word.desc", "Chụp liên tiếp bằng camera, nắn bốn góc, chọn bộ lọc, nhận dạng chữ tiếng Việt, rồi xuất PDF, Word, Markdown hoặc TXT trên máy.", "Capture a batch with the camera, straighten with four corners, pick a filter, run Vietnamese text recognition, then export PDF, Word, Markdown or TXT on the device.");
   add("tool.bien-ban-hop.title", "Chuyển giọng nói thành văn bản", "Speech to text");
   add("tool.bien-ban-hop.desc", "Ghi âm hoặc đưa tệp âm thanh, video vào; nhận tiếng Việt, tiếng Anh, tiếng Trung và các ngôn ngữ phổ biến trên máy; xuất biên bản Word. Âm thanh không gửi đi trừ khi bạn tự bật chế độ nhanh.", "Record or import an audio or video file; recognize Vietnamese, English, Chinese and other common languages on the device; export Word minutes. Audio is not uploaded unless you turn on fast mode yourself.");
+  add("tool.so-sanh-van-ban.title", "So sánh văn bản", "Compare documents");
+  add("tool.so-sanh-van-ban.desc", "Đối chiếu hai văn bản theo dòng hoặc theo từ, đánh dấu phần thêm, xóa, sửa. Dán chữ hoặc mở tệp Word, PDF, TXT, Markdown trên máy.", "Compare two documents by line or by word, and mark additions, deletions and edits. Paste text or open Word, PDF, TXT or Markdown files on the device.");
 
   /* Đơn vị công tác */
   add("dv.title", "Đơn vị công tác", "Work unit");
@@ -1504,6 +1506,7 @@
     "Tool/PdfToMd/index.html": "pdf.title",
     "Tool/ScanPdfWord/index.html": "scan.title",
     "Tool/BienBanHop/index.html": "stt.title",
+    "Tool/SoSanhVanBan/index.html": "cmp.title",
     "Tool/TroLyAoKiemSat/index.html": "troly.title",
     "Tool/SoanQdPhanCong/index.html": "soanqd.title",
     "Data/TinhTuoiThoiHan.html": "tuoi.title",
@@ -1789,6 +1792,71 @@
   add("stt.doc.clerk", "THƯ KÝ", "SECRETARY");
   add("stt.doc.chair", "CHỦ TRÌ", "CHAIR");
   add("stt.doc.sign", "(Ký, ghi rõ họ và tên)", "(Sign and write your full name)");
+
+  add("cmp.title", "So sánh văn bản — Kỹ năng Kiểm sát", "Compare documents — procuratorial Skills");
+  add("cmp.h1.html", "So sánh <span>văn bản</span>", "Compare <span>documents</span>");
+  add("cmp.lead", "Dán văn bản hoặc mở tệp Word (.docx), PDF có lớp chữ, TXT hoặc Markdown. Đối chiếu hai bản ngay trên máy, đánh dấu phần thêm, xóa và sửa.", "Paste text or open a Word (.docx) file, a PDF with a text layer, TXT or Markdown. Compare the two versions on this device and mark additions, deletions and edits.");
+  add("cmp.limit", "Mỗi tệp tối đa 20 MB. Tệp hỏng hoặc quá lớn sẽ báo lỗi rõ ràng.", "Each file may be up to 20 MB. A damaged or oversized file shows a clear error.");
+  add("cmp.docA", "Văn bản gốc A", "Source document A");
+  add("cmp.docB", "Văn bản đối chiếu B", "Comparison document B");
+  add("cmp.drop", "Kéo thả tệp vào đây, hoặc chọn tệp", "Drop a file here, or choose a file");
+  add("cmp.pick", "Chọn tệp", "Choose file");
+  add("cmp.pasteA", "Nội dung văn bản A", "Document A text");
+  add("cmp.pasteB", "Nội dung văn bản B", "Document B text");
+  add("cmp.phA", "Dán văn bản gốc vào đây", "Paste the source document here");
+  add("cmp.phB", "Dán văn bản đối chiếu vào đây", "Paste the comparison document here");
+  add("cmp.clearA", "Xóa A", "Clear A");
+  add("cmp.clearB", "Xóa B", "Clear B");
+  add("cmp.run", "So sánh", "Compare");
+  add("cmp.swap", "Đổi chỗ A ↔ B", "Swap A ↔ B");
+  add("cmp.sample", "Nạp văn bản mẫu", "Load sample text");
+  add("cmp.clearAll", "Xóa nhanh", "Clear all");
+  add("cmp.sampleHint", "Văn bản mẫu là dữ liệu giả định để thử công cụ, không phải văn bản thật.", "Sample text is hypothetical data for trying the tool, not a real document.");
+  add("cmp.opts", "Tùy chọn so sánh", "Comparison options");
+  add("cmp.granLine", "So theo dòng", "Compare by line");
+  add("cmp.granWord", "So chi tiết theo từ trong dòng thay đổi", "Compare words inside changed lines");
+  add("cmp.optWs", "Bỏ qua khoảng trắng thừa", "Ignore extra whitespace");
+  add("cmp.optCase", "Bỏ qua chữ hoa / chữ thường", "Ignore letter case");
+  add("cmp.filterAll", "Hiện toàn bộ văn bản", "Show the full documents");
+  add("cmp.filterDiff", "Chỉ hiện đoạn khác biệt (kèm ngữ cảnh)", "Show only differences (with context)");
+  add("cmp.viewSplit", "Xem song song", "Side-by-side view");
+  add("cmp.viewUni", "Xem gộp một cột", "Unified one-column view");
+  add("cmp.lgEq", "Giống", "Unchanged");
+  add("cmp.lgAdd", "Thêm mới", "Added");
+  add("cmp.lgDel", "Bị xóa", "Deleted");
+  add("cmp.lgChg", "Sửa đổi", "Changed");
+  add("cmp.prev", "Khác biệt trước", "Previous difference");
+  add("cmp.next", "Khác biệt sau", "Next difference");
+  add("cmp.copySum", "Sao chép tóm tắt", "Copy summary");
+  add("cmp.exportHtml", "Xuất tệp HTML", "Export HTML file");
+  add("cmp.print", "In / lưu PDF", "Print / save PDF");
+  add("cmp.stSame", "Dòng giống", "Unchanged lines");
+  add("cmp.stAdd", "Dòng thêm", "Added lines");
+  add("cmp.stDel", "Dòng xóa", "Deleted lines");
+  add("cmp.stChg", "Dòng sửa", "Changed lines");
+  add("cmp.stSim", "Tỷ lệ tương đồng", "Similarity");
+  add("cmp.colA", "Văn bản A", "Document A");
+  add("cmp.colB", "Văn bản B", "Document B");
+  add("cmp.colUni", "Nội dung gộp", "Unified text");
+  add("cmp.gap", "… đoạn giống nhau đã ẩn …", "… matching passage hidden …");
+  add("cmp.navPos", "Khác biệt {i}/{n}", "Difference {i}/{n}");
+  add("cmp.navNone", "Không có khác biệt", "No differences");
+  add("cmp.sumTitle", "Tóm tắt khác biệt", "Difference summary");
+  add("cmp.pasted", "Văn bản dán", "Pasted text");
+  add("cmp.reportTitle", "Báo cáo so sánh văn bản", "Document comparison report");
+  add("cmp.sampleName", "Dữ liệu mẫu", "Sample data");
+  add("cmp.reading", "Đang đọc tệp…", "Reading file…");
+  add("cmp.copied", "Đã sao chép tóm tắt.", "Summary copied.");
+  add("cmp.errEmpty", "Hãy dán văn bản hoặc mở tệp cho ít nhất một bên trước khi so sánh.", "Paste text or open a file on at least one side before comparing.");
+  add("cmp.errSize", "Tệp vượt quá giới hạn 20 MB.", "The file is larger than the 20 MB limit.");
+  add("cmp.errType", "Chỉ nhận tệp .docx, .pdf, .txt hoặc .md.", "Only .docx, .pdf, .txt or .md files are accepted.");
+  add("cmp.errDoc", "Tệp .doc cũ: hãy lưu lại thành .docx rồi chọn lại.", "Old .doc files: save as .docx, then choose the file again.");
+  add("cmp.errDocx", "Không đọc được tệp .docx. Tệp có thể bị hỏng hoặc không đúng định dạng.", "Could not read the .docx file. It may be damaged or not a valid Word file.");
+  add("cmp.errPdf", "Không đọc được tệp PDF. Tệp có thể bị hỏng hoặc không đúng định dạng.", "Could not read the PDF file. It may be damaged or not a valid PDF.");
+  add("cmp.errPdfEmpty", "Tệp PDF không có lớp chữ để trích. Hãy dùng công cụ chuyển scan nếu đây là bản scan.", "This PDF has no text layer to extract. Use the scan conversion tool if it is a scanned file.");
+  add("cmp.errRead", "Không đọc được tệp.", "Could not read the file.");
+  add("cmp.errCopy", "Không sao chép được tóm tắt.", "Could not copy the summary.");
+  add("cmp.errLines", "Văn bản quá dài để so sánh (tối đa {n} dòng mỗi bên).", "The text is too long to compare (at most {n} lines on each side).");
 
   function dict() { return isEn() ? EN : VI; }
 
